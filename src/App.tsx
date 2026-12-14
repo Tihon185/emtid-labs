@@ -1,0 +1,150 @@
+import { Component, ErrorInfo, ReactNode, useEffect, useState } from 'react';
+import { Footer } from './components/layout/Footer';
+import { Navbar } from './components/layout/Navbar';
+import { CapabilitiesPage } from './pages/CapabilitiesPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
+import { LegalPage } from './pages/LegalPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { StudioPage } from './pages/StudioPage';
+import { WorkPage } from './pages/WorkPage';
+import { RoutePath } from './types/studio';
+
+class ViewErrorBoundary extends Component<
+  { children: ReactNode; onReset: () => void },
+  { hasError: boolean }
+> {
+  constructor(props: { children: ReactNode; onReset: () => void }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    // Keep page visible with fallback UI
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="max-w-2xl mx-auto px-6 py-32 text-center space-y-4">
+          <h1 className="font-display text-3xl font-semibold text-[#F2F0EC]">
+            EMTID Labs
+          </h1>
+          <p className="text-sm text-[#A3A3A3]">
+            A view failed to render in this browser context.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              this.setState({ hasError: false });
+              this.props.onReset();
+            }}
+            className="px-5 py-2.5 rounded-full bg-[#F2F0EC] text-[#0A0A0A] text-xs font-semibold cursor-pointer"
+          >
+            Reload View
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const VALID_ROUTES: RoutePath[] = [
+  '/',
+  '/work',
+  '/work/amp',
+  '/work/zenith',
+  '/work/vitalis',
+  '/capabilities',
+  '/studio',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/cookies',
+];
+
+function getInitialRoute(): RoutePath {
+  const hash = window.location.hash.replace(/^#/, '') as RoutePath;
+  if (VALID_ROUTES.includes(hash)) return hash;
+  const path = window.location.pathname as RoutePath;
+  if (VALID_ROUTES.includes(path)) return path;
+  return '/';
+}
+
+export default function App() {
+  const [route, setRoute] = useState<RoutePath>(getInitialRoute);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const navigate = (nextRoute: RoutePath) => {
+    setRoute(nextRoute);
+    window.location.hash = nextRoute === '/' ? '' : nextRoute;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, '') as RoutePath;
+      setRoute(VALID_ROUTES.includes(hash) ? hash : '/');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    let pending = false;
+    const updateScroll = () => {
+      pending = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+    };
+    const onScroll = () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(updateScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [route]);
+
+  return (
+    <div className="min-h-screen bg-[#0A0A0A] text-[#EDEDED] relative flex flex-col">
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 h-[2px] z-[60] bg-gradient-to-r from-[#EDEDED] to-[#FFB7C5] pointer-events-none"
+        style={{ width: `${scrollProgress}%` }}
+      />
+
+      <div
+        aria-hidden="true"
+        className="studio-grain fixed inset-0 pointer-events-none z-40 opacity-[0.025]"
+      />
+
+      <Navbar currentRoute={route} onNavigate={navigate} />
+
+      <main className="flex-1">
+        <ViewErrorBoundary onReset={() => navigate('/')}>
+          {route === '/' && <HomePage onNavigate={navigate} />}
+          {route === '/work' && <WorkPage onNavigate={navigate} />}
+          {route === '/work/amp' && <ProductDetailPage productId="amp" onNavigate={navigate} />}
+          {route === '/work/zenith' && <ProductDetailPage productId="zenith" onNavigate={navigate} />}
+          {route === '/work/vitalis' && <ProductDetailPage productId="vitalis" onNavigate={navigate} />}
+          {route === '/capabilities' && <CapabilitiesPage onNavigate={navigate} />}
+          {route === '/studio' && <StudioPage onNavigate={navigate} />}
+          {route === '/contact' && <ContactPage />}
+          {route === '/privacy' && <LegalPage kind="privacy" onNavigate={navigate} />}
+          {route === '/terms' && <LegalPage kind="terms" onNavigate={navigate} />}
+          {route === '/cookies' && <LegalPage kind="cookies" onNavigate={navigate} />}
+        </ViewErrorBoundary>
+      </main>
+
+      <Footer onNavigate={navigate} />
+    </div>
+  );
+}
