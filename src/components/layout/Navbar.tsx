@@ -37,10 +37,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 h-[72px] border-b transition-[background-color,border-color] duration-300 ${
         scrolled
-          ? 'h-[66px] bg-[#0A0A0A]/94 border-white/10 backdrop-blur-lg'
-          : 'h-[76px] bg-[#0A0A0A]/78 border-white/[0.07] backdrop-blur-lg'
+          ? 'bg-[#0A0A0A] border-white/10'
+          : 'bg-[#0A0A0A]/96 border-white/[0.07]'
       }`}
     >
       <nav
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 type="button"
                 onClick={() => handleLinkClick(item.route)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative text-[12px] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                className={`group relative min-h-[44px] flex items-center text-[12px] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   active ? 'text-[#EDEDED]' : 'text-[#AAAAAA] hover:text-[#EDEDED]'
                 }`}
               >
@@ -89,9 +89,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <button
             type="button"
             onClick={() => handleLinkClick('/contact')}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[38px] sm:min-h-[40px] px-4 border border-white/[0.23] rounded-full bg-white/[0.025] text-[#EDEDED] text-[11px] font-medium whitespace-nowrap transition-all duration-300 hover:bg-white/[0.085] hover:border-white/[0.46] hover:-translate-y-[1px] cursor-pointer"
+            className="studio-button"
           >
-            <span>Let&apos;s talk</span>
+            <span>Start a project</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
@@ -127,9 +127,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <button
             type="button"
             onClick={() => handleLinkClick('/contact')}
-            className="mt-4 mb-2 py-3 px-4 rounded-full border border-white/25 text-center text-[12px] text-[#EDEDED] cursor-pointer"
+            className="mt-4 mb-2 studio-button"
           >
-            Start a project ↗
+            Start a project
           </button>
         </div>
       )}
