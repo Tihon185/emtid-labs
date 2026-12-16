@@ -90,6 +90,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
+              <span className="text-[#EDEDED]">01 / ONE FOUNDER</span>
+              <span className="h-px w-5 bg-[#3A3A3A]" aria-hidden="true" />
+              <span>Direct collaboration from brief to build</span>
+            </div>
           </div>
 
           {/* Unboxed 3D crystal stage integrated straight into obsidian canvas */}
