@@ -28,7 +28,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           background: `radial-gradient(ellipse 55% 45% at 80% 15%, ${product.accentHex}10, transparent 72%)`,
         }}
       >
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -71,7 +71,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Product Overview + Highlights */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[0.65fr_1.35fr] gap-12 lg:gap-20">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[0.65fr_1.35fr] gap-12 lg:gap-20">
           <aside className="space-y-5">
             {product.highlights.map((h) => (
               <div key={h.label} className="pt-3.5 border-t border-[#333333]">
@@ -101,7 +101,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Interactive Experience Study */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
           <div className="space-y-5">
             <span className="eyebrow-rule">02 — Live interaction study</span>
             <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
@@ -123,7 +123,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Architecture Pillars */}
       <section className="py-20 sm:py-24 border-t border-[#262626]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">03 — Design decisions</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
             Precision pillars.
@@ -150,7 +150,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Product Navigation */}
       <section className="py-12 border-t border-[#262626]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div className="site-container flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => onNavigate(prevProduct.route)}
