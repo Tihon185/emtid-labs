@@ -199,6 +199,21 @@
   color: var(--sakura);
 }
 
+.footer-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  color: #9a9a9a;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.footer-link:hover {
+  color: var(--paper);
+}
+
 /* Consistent, accessible form controls */
 .studio-field {
   width: 100%;
