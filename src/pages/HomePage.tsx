@@ -54,7 +54,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         onPointerMove={handleHeroPointerMove}
         className="relative min-h-[min(900px,100svh)] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-[radial-gradient(ellipse_52%_43%_at_75%_24%,rgba(220,215,212,0.035),transparent_72%)]"
       >
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-6">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-6">
           <div className="relative z-10">
             <div className="mb-8">
               <span className="eyebrow-rule">
@@ -109,7 +109,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* Editorial Index Bar */}
       <section aria-label="Studio details" className="border-y border-[#262626] py-4 bg-[#0A0A0A]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
+        <div className="site-container flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
           <span>EMTID LABS / INDEPENDENT PRODUCT STUDIO</span>
           <a href="#statement" className="text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors">
             SCROLL TO EXPLORE ↓
@@ -120,7 +120,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 01. Scroll-Driven Word-Fill Manifesto */}
       <section id="statement" ref={manifestoRef} className="py-24 sm:py-32">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <span className="eyebrow-rule">01 — A point of view</span>
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
@@ -158,7 +158,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 02. Studio Snapshot Panel */}
       <section className="pb-24 sm:pb-28">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div
             onPointerMove={handleSpotlightMove}
             onPointerLeave={handleSpotlightLeave}
@@ -214,7 +214,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 03. Asymmetric Product Portfolio Stage */}
       <section className="py-24 sm:py-28">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="eyebrow-rule">03 — Flagship labs & proof</span>
@@ -344,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 04. Client Engagement Models */}
       <section className="py-24 sm:py-28 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="eyebrow-rule">04 — Working together</span>
@@ -408,7 +408,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 05. Studio Bridge */}
       <section className="py-24 border-t border-[#262626] bg-[radial-gradient(ellipse_52%_100%_at_20%_50%,rgba(255,255,255,0.03),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="site-container flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <span className="eyebrow-rule">05 — Founder-led studio</span>
             <h2 className="font-display font-medium text-[clamp(40px,6vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
