@@ -13,26 +13,26 @@ const PROCESS_STEPS = [
   {
     index: '01 / DISCOVER',
     title: 'Pinpoint the lever',
-    detail: 'Audit the market problem, sharpen the core product thesis, and cut everything that slows v1 down.',
-    note: 'Week 1 · Alignment',
+    detail: 'Understand the audience and the problem, define the outcome, and agree what the first release needs to do.',
+    note: 'DISCOVERY · SCOPE',
   },
   {
     index: '02 / ARCHITECT',
     title: 'Shape the system',
-    detail: 'Define interaction choreography, technical stack, and visual hierarchy before production engineering begins.',
-    note: 'Week 1–2 · Blueprint',
+    detail: 'Map the key journeys, define the interface direction, and choose a technical approach that fits the scope.',
+    note: 'DESIGN · ARCHITECTURE',
   },
   {
     index: '03 / ENGINEER',
     title: 'Build with craft',
-    detail: 'Write clean Kotlin/Compose, React/WebGL, and structured AI pipelines tested continuously on real hardware.',
-    note: 'Weeks 2–7 · Execution',
+    detail: 'Build the agreed experience in visible increments, review it together, and address edge cases as they appear.',
+    note: 'BUILD · REVIEW',
   },
   {
     index: '04 / LAUNCH',
     title: 'Ship & hand off',
-    detail: 'Production hardening, store or cloud rollout, performance telemetry, and clean documentation for your team.',
-    note: 'Final Week · Release',
+    detail: 'Prepare the release, check the key flows, and hand over the code, access, and practical notes your team needs.',
+    note: 'LAUNCH · HANDOVER',
   },
 ];
 
@@ -60,7 +60,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <span className="outline-stroke">&amp; native execution.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            Four integrated capabilities designed to take products from sharp early concept to distinctive, fast production software.
+            Four practical capabilities: product discovery, web design and development, native Android apps, and AI integrations or automations.
           </p>
         </div>
       </section>
@@ -134,8 +134,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="shrink-0 w-10 h-10 grid place-items-center rounded-full border border-white/25 text-[#EDEDED] hover:border-[#FFB7C5] hover:text-[#FFB7C5] transition-colors cursor-pointer"
-                aria-label="Inquire about this capability"
+                className="studio-button shrink-0" aria-label="Inquire about this capability"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -186,9 +185,9 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="inline-flex items-center justify-center gap-4 min-h-[46px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
+              className="studio-button"
             >
-              <span>Book a scoping call</span>
+              <span>Discuss a project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
