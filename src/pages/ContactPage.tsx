@@ -48,7 +48,7 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !/^\\S+@\\S+\\.\\S+$/.test(email.trim())) {
+    if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
       setError('Please enter your name and a valid email address.');
       return;
     }
