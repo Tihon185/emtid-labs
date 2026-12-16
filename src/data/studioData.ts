@@ -4,12 +4,10 @@ export const STUDIO_INFO = {
   brand: 'EMTID Labs',
   founder: 'Tihon Mateushuk',
   email: 'hello@emtidlabs.com',
-  location: 'Based in Europe · Working Worldwide',
-  availability: 'Booking selected client projects for 2027',
+  location: 'Independent · Founder-led',
+  availability: 'Project enquiries welcome',
   socials: [
-    { label: 'X / Twitter', href: 'https://x.com/emtidlabs' },
     { label: 'GitHub', href: 'https://github.com/Tihon185' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/emtidlabs' },
   ],
 };
 
