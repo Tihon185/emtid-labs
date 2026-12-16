@@ -148,7 +148,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
         <div className="site-container">
           <span className="eyebrow-rule">Execution rhythm</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
-            From zero to live in four steps.
+            A clear process, from brief to handover.
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -179,7 +179,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <div>
               <span className="eyebrow-rule">Ways to engage</span>
               <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4">
-                Clear scope. Fixed velocity.
+                Clear scope. Steady progress.
               </h2>
             </div>
             <button
