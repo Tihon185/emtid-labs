@@ -62,7 +62,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </span>
             </div>
 
-            <h1 className="font-display font-medium text-[clamp(54px,8.2vw,126px)] leading-[0.87] tracking-[-0.075em] text-[#F2F0EF] max-w-[820px]">
+            <h1 className="font-display font-medium text-[clamp(40px,10.5vw,126px)] leading-[0.87] tracking-[-0.075em] text-[#F2F0EF] max-w-[820px]">
               <span className="block">Ideas into</span>
               <span className="block outline-stroke">sharp products.</span>
             </h1>
@@ -217,7 +217,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="eyebrow-rule">03 — Flagship labs & proof</span>
+              <span className="eyebrow-rule">03 — In-house products & experiments</span>
               <h2 className="font-display font-medium text-[clamp(40px,5.8vw,74px)] leading-[0.95] tracking-[-0.065em] text-[#EDEDED] mt-4">
                 Different problems.
                 <br />
@@ -271,7 +271,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(amp.route)}
-                    className="mt-3 inline-flex items-center gap-2 text-[11px] text-[#A7A7A7] hover:text-[#C8FF00] transition-colors cursor-pointer"
+                    className="mt-3 studio-text-link"
                   >
                     <span>Explore the Amp project</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/work')}
-                  className="inline-flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors cursor-pointer"
+                  className="studio-text-link"
                 >
                   <span>View complete product portfolio</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -421,11 +421,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
               onClick={() => onNavigate('/studio')}
-              className="studio-button"
+              className="studio-text-link"
             >
               <span>Meet the studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
