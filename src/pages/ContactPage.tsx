@@ -72,7 +72,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <section className="pt-36 sm:pt-40 pb-24">
-      <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-14 lg:gap-24 items-start">
+      <div className="site-container grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-14 lg:gap-24 items-start">
         {/* Left Editorial Lead & FAQ */}
         <div>
           <span className="eyebrow-rule">Start a project · {STUDIO_INFO.availability}</span>
