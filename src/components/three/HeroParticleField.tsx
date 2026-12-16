@@ -47,13 +47,13 @@ const VERTEX_SHADER = /* glsl */ `
       float strength = samplePoint.w * ageFade;
       vec2 delta = p.xy - samplePoint.xy;
       float distanceToPointer = length(delta);
-      float influence = exp(-distanceToPointer * distanceToPointer * 7.5) * strength;
+      float influence = exp(-distanceToPointer * distanceToPointer * 5.2) * strength;
 
       vec2 tangent = vec2(-delta.y, delta.x) / max(distanceToPointer, 0.045);
       vec2 radial = delta / max(distanceToPointer, 0.045);
-      p.xy += tangent * influence * 0.19;
-      p.xy += radial * influence * 0.045;
-      p.z += sin(distanceToPointer * 12.0 - uTime * 2.1 + aSeed) * influence * 0.105;
+      p.xy += tangent * influence * 0.28;
+      p.xy += radial * influence * 0.07;
+      p.z += sin(distanceToPointer * 12.0 - uTime * 2.1 + aSeed) * influence * 0.13;
     }
 
     vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
@@ -186,8 +186,8 @@ export const HeroParticleField: React.FC = () => {
     }
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0, 4.45);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    camera.position.set(0, 0, 4.2);
     camera.lookAt(0, 0, 0);
 
     const pixelRatio = softwareRenderer ? 1 : Math.min(window.devicePixelRatio || 1, 1.75);
@@ -208,7 +208,7 @@ export const HeroParticleField: React.FC = () => {
       uniforms: {
         uTime: { value: 0 },
         uPixelRatio: { value: pixelRatio },
-        uPointScale: { value: 3.35 },
+        uPointScale: { value: 3.8 },
         uPointerTrail: { value: pointerTrail },
       },
       transparent: true,
@@ -241,17 +241,36 @@ export const HeroParticleField: React.FC = () => {
       camera.updateProjectionMatrix();
       halfViewHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
       halfViewWidth = halfViewHeight * camera.aspect;
+
+      // Scale the sculpture to the viewport instead of keeping it inside a fixed side panel.
+      const visibleWidth = halfViewWidth * 2;
+      const visibleHeight = halfViewHeight * 2;
+      const formScaleX = THREE.MathUtils.clamp((visibleWidth * 0.8) / 1.85, 0.58, 2.65);
+      const formScaleY = THREE.MathUtils.clamp((visibleHeight * 0.82) / 1.7, 0.72, 1.55);
+      particles.scale.set(formScaleX, formScaleY, 1);
+      particles.position.set(width < 760 ? 0.025 : 0, 0.025, 0);
+      particles.rotation.z = -0.18;
+
       renderer.setSize(width, height);
     };
 
     const pushPointerSample = (clientX: number, clientY: number) => {
       const rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
+      if (
+        clientX < rect.left ||
+        clientX > rect.right ||
+        clientY < rect.top ||
+        clientY > rect.bottom
+      ) {
+        lastPointer.time = 0;
+        return;
+      }
 
       const normalizedX = (clientX - rect.left) / rect.width;
       const normalizedY = (clientY - rect.top) / rect.height;
-      const localX = (normalizedX * 2 - 1) * halfViewWidth;
-      const localY = (1 - normalizedY * 2) * halfViewHeight;
+      const localX = ((normalizedX * 2 - 1) * halfViewWidth) / particles.scale.x;
+      const localY = ((1 - normalizedY * 2) * halfViewHeight) / particles.scale.y;
       const now = performance.now();
 
       if (lastPointer.time > 0) {
@@ -383,23 +402,23 @@ export const HeroParticleField: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[580px] pointer-events-none select-none">
+    <div className="absolute inset-0 h-full w-full pointer-events-none select-none" aria-hidden="true">
       <div ref={mountRef} className="h-full w-full" />
       {webglFailed && (
         <svg
-          viewBox="0 0 640 580"
+          viewBox="0 0 1200 800"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full opacity-90"
         >
-          <g transform="translate(320 290) rotate(-18)" fill="none">
-            <ellipse cx="0" cy="0" rx="182" ry="148" stroke="#E7E5E3" strokeWidth="13" strokeDasharray="1 9" opacity=".58" />
-            <ellipse cx="0" cy="0" rx="154" ry="124" stroke="#FFB7C5" strokeWidth="4" strokeDasharray="1 15" opacity=".48" />
-            <path d="M 130 -95 C 205 -34 200 60 132 112" stroke="#E7E5E3" strokeWidth="2" strokeDasharray="1 8" opacity=".75" />
-            <path d="M -132 92 C -205 30 -194 -70 -116 -124" stroke="#A89BFF" strokeWidth="2" strokeDasharray="1 10" opacity=".68" />
+          <g transform="translate(600 400) rotate(-18)" fill="none">
+            <ellipse cx="0" cy="0" rx="390" ry="286" stroke="#E7E5E3" strokeWidth="18" strokeDasharray="1 12" opacity=".52" />
+            <ellipse cx="0" cy="0" rx="332" ry="246" stroke="#FFB7C5" strokeWidth="5" strokeDasharray="1 18" opacity=".42" />
+            <path d="M 284 -190 C 430 -68 428 128 290 218" stroke="#E7E5E3" strokeWidth="3" strokeDasharray="1 12" opacity=".7" />
+            <path d="M -286 178 C -430 54 -410 -138 -248 -246" stroke="#A89BFF" strokeWidth="3" strokeDasharray="1 14" opacity=".6" />
           </g>
-          <circle cx="455" cy="160" r="3" fill="#FFB7C5" />
-          <circle cx="176" cy="394" r="2" fill="#E7E5E3" />
-          <circle cx="488" cy="370" r="2" fill="#A89BFF" />
+          <circle cx="955" cy="180" r="4" fill="#FFB7C5" />
+          <circle cx="286" cy="634" r="3" fill="#E7E5E3" />
+          <circle cx="1018" cy="590" r="3" fill="#A89BFF" />
         </svg>
       )}
     </div>
