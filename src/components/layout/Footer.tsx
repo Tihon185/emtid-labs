@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       aria-label="EMTID Labs site footer"
       className="border-t border-[#262626] pt-[76px] pb-7 bg-[radial-gradient(ellipse_55%_60%_at_50%_110%,rgba(255,255,255,0.028),transparent_72%)]"
     >
-      <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+      <div className="site-container">
         {/* Top Conversion CTA */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-[#262626]">
           <div>
@@ -26,12 +26,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="max-w-[280px] text-[12px] leading-[1.8] text-[#888888]">
-            Need a native Android app, an applied AI product, or a sharp 3D launch flagship? Let&apos;s scope your build.
+            Need a website, a native Android app, or a practical AI workflow? Let&apos;s clarify the scope and the right next step.
             <div>
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="mt-4 inline-flex items-center justify-center gap-4 min-h-[46px] px-5 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold transition-all duration-300 hover:bg-white hover:-translate-y-0.5 cursor-pointer"
+                className="mt-4 studio-button"
               >
                 <span>Start a conversation</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -56,14 +56,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </button>
             <p className="text-[12px] leading-[1.8] text-[#888888] max-w-[270px]">
-              Independent by design. Thoughtful digital products, engineered for founders and built with precision.
+              An independent product studio working directly with founders and small teams on websites, mobile apps, and practical AI integrations.
             </p>
             <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#6E6E6E]">
               {STUDIO_INFO.location}
             </span>
             <a
               href={`mailto:${STUDIO_INFO.email}`}
-              className="inline-block font-display text-[14px] text-[#EDEDED] hover:text-[#FFB7C5] transition-colors"
+              className="footer-link font-display text-[14px]"
             >
               {STUDIO_INFO.email} ↗
             </a>
@@ -73,16 +73,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">
               EXPLORE
             </span>
-            <button type="button" onClick={() => onNavigate('/')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/')} className="footer-link">
               Home
             </button>
-            <button type="button" onClick={() => onNavigate('/work')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/work')} className="footer-link">
               Work
             </button>
-            <button type="button" onClick={() => onNavigate('/capabilities')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/capabilities')} className="footer-link">
               Capabilities
             </button>
-            <button type="button" onClick={() => onNavigate('/studio')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/studio')} className="footer-link">
               Studio
             </button>
           </nav>
@@ -91,13 +91,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">
               PRODUCTS
             </span>
-            <button type="button" onClick={() => onNavigate('/work/amp')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#C8FF00] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/work/amp')} className="footer-link">
               Amp
             </button>
-            <button type="button" onClick={() => onNavigate('/work/zenith')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#A89BFF] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/work/zenith')} className="footer-link">
               Zenith
             </button>
-            <button type="button" onClick={() => onNavigate('/work/vitalis')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#DFA16F] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/work/vitalis')} className="footer-link">
               Vitalis
             </button>
           </nav>
@@ -106,10 +106,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">
               CONNECT
             </span>
-            <button type="button" onClick={() => onNavigate('/contact')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/contact')} className="footer-link">
               Contact
             </button>
-            <a href={`mailto:${STUDIO_INFO.email}`} className="text-[12px] text-[#9A9A9A] hover:text-[#EDEDED]">
+            <a href={`mailto:${STUDIO_INFO.email}`} className="footer-link">
               Email
             </a>
             {STUDIO_INFO.socials.map((s) => (
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[12px] text-[#9A9A9A] hover:text-[#FFB7C5]"
+                className="footer-link"
               >
                 {s.label}
               </a>
@@ -129,13 +129,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">
               LEGAL
             </span>
-            <button type="button" onClick={() => onNavigate('/privacy')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/privacy')} className="footer-link">
               Privacy policy
             </button>
-            <button type="button" onClick={() => onNavigate('/terms')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/terms')} className="footer-link">
               Terms of use
             </button>
-            <button type="button" onClick={() => onNavigate('/cookies')} className="text-left text-[12px] text-[#9A9A9A] hover:text-[#EDEDED] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/cookies')} className="footer-link">
               Cookie notice
             </button>
           </nav>

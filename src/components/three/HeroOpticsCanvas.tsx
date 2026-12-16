@@ -264,10 +264,12 @@ export const HeroOpticsCanvas: React.FC<HeroOpticsCanvasProps> = ({ pointerTarge
         ev.preventDefault();
         contextLost = true;
         setWebglFailed(true);
+        pauseAnimation();
       };
       const handleContextRestored = () => {
         contextLost = false;
         setWebglFailed(false);
+        startAnimation();
       };
       renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
       renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
@@ -276,9 +278,18 @@ export const HeroOpticsCanvas: React.FC<HeroOpticsCanvasProps> = ({ pointerTarge
       const timerIds: number[] = [];
       const clock = new THREE.Clock();
       let disposed = false;
+      let isVisible = !('IntersectionObserver' in window);
+      let pageVisible = !document.hidden;
+
+      const pauseAnimation = () => {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+        timerIds.forEach((id) => clearTimeout(id));
+        timerIds.length = 0;
+      };
 
       const tick = () => {
-        if (disposed || contextLost) return;
+        if (disposed || contextLost || !isVisible || !pageVisible) return;
         const delta = Math.min(clock.getDelta(), 0.1);
         const elapsed = clock.getElapsedTime();
 
@@ -296,12 +307,40 @@ export const HeroOpticsCanvas: React.FC<HeroOpticsCanvasProps> = ({ pointerTarge
         }
       };
 
-      tick();
+      const startAnimation = () => {
+        if (disposed || contextLost || !isVisible || !pageVisible) return;
+        clock.start();
+        tick();
+      };
+
+      const visibilityObserver =
+        typeof IntersectionObserver !== 'undefined'
+          ? new IntersectionObserver(
+              ([entry]) => {
+                isVisible = Boolean(entry?.isIntersecting);
+                if (isVisible) startAnimation();
+                else pauseAnimation();
+              },
+              { rootMargin: '120px 0px', threshold: 0 }
+            )
+          : null;
+
+      visibilityObserver?.observe(container);
+
+      const handlePageVisibility = () => {
+        pageVisible = !document.hidden;
+        if (pageVisible) startAnimation();
+        else pauseAnimation();
+      };
+      document.addEventListener('visibilitychange', handlePageVisibility);
+
+      if (!visibilityObserver && pageVisible) startAnimation();
 
       return () => {
         disposed = true;
-        cancelAnimationFrame(frameId);
-        timerIds.forEach((id) => clearTimeout(id));
+        visibilityObserver?.disconnect();
+        document.removeEventListener('visibilitychange', handlePageVisibility);
+        pauseAnimation();
         resizeObserver.disconnect();
         renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
         renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);

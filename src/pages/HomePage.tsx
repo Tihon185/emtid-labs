@@ -11,7 +11,7 @@ interface HomePageProps {
 }
 
 const MANIFESTO_WORDS =
-  'We build digital products with clear intent, distinctive 3D craft, and the architectural precision founders need to win users from day one.'.split(
+  'Good software starts with a clear problem, a focused scope, and an interface people can understand without instructions.'.split(
     ' '
   );
 
@@ -54,39 +54,39 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         onPointerMove={handleHeroPointerMove}
         className="relative min-h-[min(900px,100svh)] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-[radial-gradient(ellipse_52%_43%_at_75%_24%,rgba(220,215,212,0.035),transparent_72%)]"
       >
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-6">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-6">
           <div className="relative z-10">
             <div className="mb-8">
               <span className="eyebrow-rule">
-                Independent digital studio · {STUDIO_INFO.availability}
+                Independent product studio · {STUDIO_INFO.availability}
               </span>
             </div>
 
-            <h1 className="font-display font-medium text-[clamp(54px,8.2vw,126px)] leading-[0.87] tracking-[-0.075em] text-[#F2F0EF] max-w-[820px]">
+            <h1 className="font-display font-medium text-[clamp(40px,10.5vw,126px)] leading-[0.87] tracking-[-0.075em] text-[#F2F0EF] max-w-[820px]">
               <span className="block">Ideas into</span>
               <span className="block outline-stroke">sharp products.</span>
             </h1>
 
             <p className="mt-8 max-w-[460px] text-[14px] leading-[1.85] text-[#AAAAAA]">
-              EMTID Labs partners with founders and teams to engineer native Android apps, applied AI tools, and interactive 3D web flagships—designed to convert and built to last.
+              EMTID Labs helps founders and small teams plan and build websites, native Android apps, and practical AI-powered workflows. You work directly with the founder, from the first product decisions through design and implementation.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold transition-all duration-300 hover:bg-white hover:-translate-y-0.5 cursor-pointer"
+                className="studio-button"
               >
-                <span>Start a project</span>
+                <span>Tell us what you&apos;re building</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('/work')}
-                className="inline-flex items-center gap-2 text-[12px] text-[#A7A7A7] hover:text-[#FFB7C5] transition-colors cursor-pointer"
+                className="studio-text-link"
               >
-                <span>Explore flagship work</span>
+                <span>Explore selected work</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -109,7 +109,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* Editorial Index Bar */}
       <section aria-label="Studio details" className="border-y border-[#262626] py-4 bg-[#0A0A0A]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
+        <div className="site-container flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
           <span>EMTID LABS / INDEPENDENT PRODUCT STUDIO</span>
           <a href="#statement" className="text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors">
             SCROLL TO EXPLORE ↓
@@ -120,7 +120,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 01. Scroll-Driven Word-Fill Manifesto */}
       <section id="statement" ref={manifestoRef} className="py-24 sm:py-32">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <span className="eyebrow-rule">01 — A point of view</span>
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
@@ -147,7 +147,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-14 pt-8 border-t border-[#262626] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <p className="max-w-[500px] text-[13px] leading-[1.85] text-[#9A9A9A]">
-              Great digital products feel obvious—not because the engineering is simple, but because every friction point has been removed before launch.
+              We align the problem and priorities early, share work as it takes shape, and keep the path from brief to build understandable.
             </p>
             <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#777777] sm:text-right">
               Useful by nature. <span className="text-[#FFB7C5]">Precise by design.</span>
@@ -158,7 +158,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 02. Studio Snapshot Panel */}
       <section className="pb-24 sm:pb-28">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div
             onPointerMove={handleSpotlightMove}
             onPointerLeave={handleSpotlightLeave}
@@ -172,7 +172,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 by design<span className="text-[#FFB7C5]">.</span>
               </h2>
               <p className="mt-5 text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-                When you work with EMTID Labs, you work directly with the founder engineering and designing your product—zero account layers, zero diluted handoffs.
+                You work directly with the founder on product decisions, design, and implementation—without passing the brief between separate teams.
               </p>
             </div>
 
@@ -214,10 +214,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 03. Asymmetric Product Portfolio Stage */}
       <section className="py-24 sm:py-28">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="eyebrow-rule">03 — Flagship labs & proof</span>
+              <span className="eyebrow-rule">03 — In-house products & experiments</span>
               <h2 className="font-display font-medium text-[clamp(40px,5.8vw,74px)] leading-[0.95] tracking-[-0.065em] text-[#EDEDED] mt-4">
                 Different problems.
                 <br />
@@ -225,7 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
             </div>
             <p className="max-w-[340px] text-[12px] leading-[1.85] text-[#8D8D8D]">
-              Our in-house products double as live engineering proofs—click into any project to test its interactive workflow and real-time 3D architecture.
+              Our in-house products are working studies in product thinking, interface design, and engineering. Each project page is clear about what exists today and what is still in progress.
             </p>
           </div>
 
@@ -271,9 +271,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(amp.route)}
-                    className="mt-3 inline-flex items-center gap-2 text-[11px] text-[#A7A7A7] hover:text-[#C8FF00] transition-colors cursor-pointer"
+                    className="mt-3 studio-text-link"
                   >
-                    <span>Explore Amp &amp; Live Console</span>
+                    <span>Explore the Amp project</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -281,7 +281,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   type="button"
                   aria-label="Open Amp detail page"
                   onClick={() => onNavigate(amp.route)}
-                  className="w-9 h-9 shrink-0 grid place-items-center rounded-full border border-[#383838] text-[#AAAAAA] group-hover:text-white group-hover:border-white/50 transition-all cursor-pointer"
+                  className="studio-icon-button shrink-0"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -331,7 +331,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/work')}
-                  className="inline-flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors cursor-pointer"
+                  className="studio-text-link"
                 >
                   <span>View complete product portfolio</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -344,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 04. Client Engagement Models */}
       <section className="py-24 sm:py-28 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="eyebrow-rule">04 — Working together</span>
@@ -355,7 +355,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
             </div>
             <p className="max-w-[330px] text-[12px] leading-[1.85] text-[#8D8D8D]">
-              Three focused engagement paths designed for speed, direct senior ownership, and measurable product outcomes.
+              A few clear ways to work together—from early product decisions to implementation and improvements after release.
             </p>
           </div>
 
@@ -399,7 +399,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/capabilities')}
               className="inline-flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors cursor-pointer"
             >
-              <span>Explore full capabilities</span>
+              <span>See what the studio can build</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -408,7 +408,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 05. Studio Bridge */}
       <section className="py-24 border-t border-[#262626] bg-[radial-gradient(ellipse_52%_100%_at_20%_50%,rgba(255,255,255,0.03),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="site-container flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <span className="eyebrow-rule">05 — Founder-led studio</span>
             <h2 className="font-display font-medium text-[clamp(40px,6vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
@@ -421,11 +421,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
               onClick={() => onNavigate('/studio')}
-              className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full border border-white/25 text-[#EDEDED] text-[11px] font-medium hover:border-white/50 hover:bg-white/[0.05] transition-all cursor-pointer"
+              className="studio-text-link"
             >
               <span>Meet the studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
+              className="studio-button"
             >
               <span>Scope your project</span>
               <ArrowRight className="w-3.5 h-3.5" />
