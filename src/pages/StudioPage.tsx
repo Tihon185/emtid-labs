@@ -12,7 +12,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
     <div>
       {/* Page Hero */}
       <section className="pt-36 sm:pt-40 pb-16 sm:pb-20 border-b border-[#262626] bg-[radial-gradient(ellipse_58%_50%_at_78%_12%,rgba(225,220,216,0.035),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -35,7 +35,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
       {/* Origin Grid */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-24 items-start">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-24 items-start">
           <div>
             <span className="eyebrow-rule">01 — Why the studio exists</span>
             <h2 className="font-display font-medium text-[clamp(38px,5.4vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
@@ -59,7 +59,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Giant Editorial Quote Band */}
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="max-w-[880px] ml-auto mt-20 pt-9 border-t border-[#353535]">
             <span className="block font-mono text-[9px] tracking-[0.15em] uppercase text-[#777777]">
               STUDIO THESIS
@@ -73,7 +73,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
       {/* Studio Principles */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">02 — Operating principles</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-10">
             How we decide what ships.
@@ -125,7 +125,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
       {/* Working Boundaries CTA */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-[radial-gradient(ellipse_55%_100%_at_20%_50%,rgba(255,255,255,0.028),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_0.85fr] gap-10 items-end">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1fr_0.85fr] gap-10 items-end">
           <div>
             <span className="eyebrow-rule">03 — Availability</span>
             <h2 className="font-display font-medium text-[clamp(40px,6vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
