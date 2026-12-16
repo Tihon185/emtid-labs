@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* 5-Column Studio Directory */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-10 py-14">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 py-14">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1 space-y-4">
             <button
               type="button"
@@ -125,20 +125,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             ))}
           </nav>
 
-          <nav aria-label="Legal" className="flex flex-col gap-2.5">
-            <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">
-              LEGAL
-            </span>
-            <button type="button" onClick={() => onNavigate('/privacy')} className="footer-link">
-              Privacy policy
-            </button>
-            <button type="button" onClick={() => onNavigate('/terms')} className="footer-link">
-              Terms of use
-            </button>
-            <button type="button" onClick={() => onNavigate('/cookies')} className="footer-link">
-              Cookie notice
-            </button>
-          </nav>
         </div>
 
         {/* Bottom Copyright */}
@@ -149,6 +135,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-[#777777]">
             Independent by design · Made with intent
           </span>
+          <nav aria-label="Legal links" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <button type="button" onClick={() => onNavigate('/privacy')} className="footer-link">Privacy policy</button>
+            <button type="button" onClick={() => onNavigate('/terms')} className="footer-link">Terms of use</button>
+            <button type="button" onClick={() => onNavigate('/cookies')} className="footer-link">Cookie notice</button>
+          </nav>
         </div>
       </div>
     </footer>
