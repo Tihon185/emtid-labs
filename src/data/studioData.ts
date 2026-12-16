@@ -16,13 +16,13 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'amp',
     route: '/work/amp',
     name: 'Amp',
-    tagline: 'A faster, clearer workout diary for people who train with intent.',
+    tagline: 'Log sets quickly, keep previous weights close, and see your training history in one place.',
     category: 'Fitness · Native Android',
     stage: 'Closed beta preparation',
     platform: 'Android · Kotlin & Jetpack Compose',
     accentHex: '#C8FF00',
     summary:
-      'Amp is a workout diary built around the moments that matter in the gym: recording sets quickly, remembering previous working weights, and seeing how training changes over time. Its direction is to make progress easier to understand—not reduce every decision to adding more weight.',
+      'I’m building Amp for people who want to train with a record, not guesswork. Log sets quickly, keep previous weights close, and use your training history and stats to see what is changing over time.',
     clientProof:
       'A founder-built product study in fast input, clear training history, useful statistics, and an offline-capable mobile experience.',
     highlights: [
@@ -52,13 +52,13 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'zenith',
     route: '/work/zenith',
     name: 'Zenith',
-    tagline: 'A quieter focus tool built around one clear intention at a time.',
+    tagline: 'Choose one task, protect your focus time, and leave yourself a clear next step.',
     category: 'Productivity · Focus concept',
     stage: 'In development',
     platform: 'Digital product experiment',
     accentHex: '#A89BFF',
     summary:
-      'Zenith explores a more deliberate focus session: choose one intention, protect a stretch of attention, and leave a useful note for the next session. AI is considered as a supporting layer—not another chat surface competing for attention.',
+      'I’m developing Zenith around a simple routine: choose one task, stay with it for a focused session, and leave a useful note for when you return. AI only belongs if it helps with that routine instead of interrupting it.',
     clientProof:
       'A product-thinking study in narrowing a complex productivity problem into a simple, understandable core loop.',
     highlights: [
@@ -88,13 +88,13 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'vitalis',
     route: '/work/vitalis',
     name: 'Vitalis',
-    tagline: 'A more practical approach to everyday nutrition awareness.',
+    tagline: 'Log meals with less effort and spot patterns in your everyday eating.',
     category: 'Nutrition · Product prototype',
     stage: 'Early prototype',
     platform: 'Product exploration',
     accentHex: '#DFA16F',
     summary:
-      'Vitalis explores lightweight meal capture and useful nutrition patterns without turning every meal into a demanding data-entry task. The prototype direction puts consistency and understandable feedback ahead of obsessive precision.',
+      'Vitalis is an early prototype for simpler meal logging. The idea is to make it easier to record what you eat and notice patterns over time, without turning every meal into a data-entry task.',
     clientProof:
       'An early product exploration in simplifying personal data and presenting AI-assisted insights in a more approachable interface.',
     highlights: [
