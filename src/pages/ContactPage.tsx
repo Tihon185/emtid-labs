@@ -76,7 +76,7 @@ export const ContactPage: React.FC = () => {
         {/* Left Editorial Lead & FAQ */}
         <div>
           <span className="eyebrow-rule">Start a project · {STUDIO_INFO.availability}</span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,104px)] leading-[0.88] tracking-[-0.075em] text-[#EDEDED] mt-5">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,104px)] leading-[0.88] tracking-[-0.075em] text-[#EDEDED] mt-5">
             Let&apos;s scope
             <br />
             <span className="outline-stroke">your build.</span>
