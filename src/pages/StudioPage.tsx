@@ -22,7 +22,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           </div>
 
           <span className="eyebrow-rule">About EMTID Labs</span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Small by choice.
             <br />
             <span className="outline-stroke">Built to care.</span>
