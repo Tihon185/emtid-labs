@@ -11,7 +11,7 @@ interface HomePageProps {
 }
 
 const MANIFESTO_WORDS =
-  'We build digital products with clear intent, distinctive 3D craft, and the architectural precision founders need to win users from day one.'.split(
+  'Good software starts with a clear problem, a focused scope, and an interface people can understand without instructions.'.split(
     ' '
   );
 
@@ -68,25 +68,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </h1>
 
             <p className="mt-8 max-w-[460px] text-[14px] leading-[1.85] text-[#AAAAAA]">
-              EMTID Labs partners with founders and teams to engineer native Android apps, applied AI tools, and interactive 3D web flagships—designed to convert and built to last.
+              EMTID Labs helps founders and small teams plan and build websites, native Android apps, and practical AI-powered workflows. You work directly with the founder, from the first product decisions through design and implementation.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold transition-all duration-300 hover:bg-white hover:-translate-y-0.5 cursor-pointer"
+                className="studio-button"
               >
-                <span>Start a project</span>
+                <span>Tell us what you&apos;re building</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('/work')}
-                className="inline-flex items-center gap-2 text-[12px] text-[#A7A7A7] hover:text-[#FFB7C5] transition-colors cursor-pointer"
+                className="studio-text-link"
               >
-                <span>Explore flagship work</span>
+                <span>Explore selected work</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -147,7 +147,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-14 pt-8 border-t border-[#262626] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <p className="max-w-[500px] text-[13px] leading-[1.85] text-[#9A9A9A]">
-              Great digital products feel obvious—not because the engineering is simple, but because every friction point has been removed before launch.
+              We align the problem and priorities early, share work as it takes shape, and keep the path from brief to build understandable.
             </p>
             <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#777777] sm:text-right">
               Useful by nature. <span className="text-[#FFB7C5]">Precise by design.</span>
@@ -225,7 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
             </div>
             <p className="max-w-[340px] text-[12px] leading-[1.85] text-[#8D8D8D]">
-              Our in-house products double as live engineering proofs—click into any project to test its interactive workflow and real-time 3D architecture.
+              Our in-house products are working studies in product thinking, interface design, and engineering. Each project page is clear about what exists today and what is still in progress.
             </p>
           </div>
 
@@ -273,7 +273,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate(amp.route)}
                     className="mt-3 inline-flex items-center gap-2 text-[11px] text-[#A7A7A7] hover:text-[#C8FF00] transition-colors cursor-pointer"
                   >
-                    <span>Explore Amp &amp; Live Console</span>
+                    <span>Explore the Amp project</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -355,7 +355,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
             </div>
             <p className="max-w-[330px] text-[12px] leading-[1.85] text-[#8D8D8D]">
-              Three focused engagement paths designed for speed, direct senior ownership, and measurable product outcomes.
+              A few clear ways to work together—from early product decisions to implementation and improvements after release.
             </p>
           </div>
 
@@ -399,7 +399,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/capabilities')}
               className="inline-flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors cursor-pointer"
             >
-              <span>Explore full capabilities</span>
+              <span>See what the studio can build</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -425,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/studio')}
-              className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full border border-white/25 text-[#EDEDED] text-[11px] font-medium hover:border-white/50 hover:bg-white/[0.05] transition-all cursor-pointer"
+              className="studio-button"
             >
               <span>Meet the studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
+              className="studio-button"
             >
               <span>Scope your project</span>
               <ArrowRight className="w-3.5 h-3.5" />
