@@ -42,23 +42,23 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             <span className="outline-stroke">for daily use.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
-            Every studio initiative is engineered end-to-end—testing real-world mobile ergonomics, low-latency offline persistence, and calm AI architectures.
+            This portfolio shows products being explored and built inside the studio. Their current stage is labelled clearly, so concepts and prototypes are not mistaken for launched client work.
           </p>
 
           {/* Architectural Filter Bar */}
           <div className="mt-10 flex flex-wrap items-center gap-2">
             {(
               [
-                { key: 'all', label: 'All Flagships (03)' },
-                { key: 'android', label: 'Native Android & Kotlin' },
-                { key: 'ai', label: 'Applied AI & Focus' },
+                { key: 'all', label: 'All projects (03)' },
+                { key: 'android', label: 'Android' },
+                { key: 'ai', label: 'AI & Productivity' },
               ] as const
             ).map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setFilter(tab.key)}
-                className={`px-4 py-2 font-mono text-[10px] tracking-[0.12em] uppercase border rounded-[2px] transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 font-mono text-[10px] tracking-[0.12em] uppercase border rounded-[2px] transition-colors cursor-pointer ${
                   filter === tab.key
                     ? 'border-[#FFB7C5]/70 bg-[#FFB7C5]/10 text-[#EDEDED]'
                     : 'border-[#2E2E2E] text-[#888888] hover:text-[#EDEDED] hover:border-[#4A4A4A]'
@@ -118,7 +118,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate(amp.route)}
                   className="shrink-0 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#383838] text-[11px] text-[#EDEDED] hover:border-[#C8FF00] hover:text-[#C8FF00] transition-colors cursor-pointer"
                 >
-                  <span>Open study</span>
+                  <span>View project</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -160,7 +160,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate(zenith.route)}
                     className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#A89BFF] transition-colors cursor-pointer"
                   >
-                    <span>Explore focus architecture</span>
+                    <span>View project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -201,7 +201,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate(vitalis.route)}
                     className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#DFA16F] transition-colors cursor-pointer"
                   >
-                    <span>Explore habit model</span>
+                    <span>View project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -223,21 +223,21 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             {[
               {
                 num: '01',
-                title: 'Sub-frame native responsiveness',
+                title: 'Clear, task-led mobile interaction',
                 detail:
-                  'Zero bloated cross-platform lag. Offline-first persistence, crisp spring physics, and gesture-driven UI designed for one-handed speed.',
+                  'We focus on the main task first: readable information, understandable controls, and a flow that does not make everyday actions feel like work.',
               },
               {
                 num: '02',
-                title: 'Interactive WebGL & 3D differentiation',
+                title: 'Web experiences with a point of view',
                 detail:
-                  'Custom shaders and procedural geometry integrated seamlessly into your brand palette—no cookie-cutter SaaS hero illustrations.',
+                  'A considered visual system, responsive layout, and purposeful motion. 3D is used when it strengthens the story rather than as decoration.',
               },
               {
                 num: '03',
-                title: 'Grounded, quiet AI automation',
+                title: 'AI that fits the workflow',
                 detail:
-                  'Structured LLM pipelines that eliminate data-entry drudgery while remaining inspectable, fast, and cost-predictable.',
+                  'Integrations and automations are planned around the actual process, with clear outputs, review points, and sensible failure handling.',
               },
             ].map((row) => (
               <div
