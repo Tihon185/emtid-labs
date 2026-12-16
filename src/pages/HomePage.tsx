@@ -39,35 +39,53 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      {/* 01. Seamless particle-field hero */}
-      <section
-        className="relative min-h-[min(900px,100svh)] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-[radial-gradient(ellipse_52%_43%_at_75%_24%,rgba(220,215,212,0.035),transparent_72%)]"
-      >
-        <div className="site-container grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-6">
-          <div className="relative z-10">
-            <div className="mb-8">
-              <span className="eyebrow-rule">
-                Independent product studio · {STUDIO_INFO.availability}
-              </span>
+      {/* 01. Full-bleed particle-field hero — typography and field share one canvas */}
+      <section className="relative isolate flex min-h-[min(920px,100svh)] flex-col justify-center overflow-hidden bg-[#0A0A0A] pt-28 pb-8 sm:pt-32 sm:pb-10">
+        <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          <HeroParticleField />
+        </div>
+        <div className="hero-field-vignette pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
+
+        <div className="site-container relative z-10 flex w-full flex-1 flex-col justify-between">
+          <div className="flex items-center justify-between gap-6">
+            <span className="eyebrow-rule">
+              Independent product studio · {STUDIO_INFO.availability}
+            </span>
+            <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777] sm:block">
+              EMTID / FIELD STUDY 001
+            </span>
+          </div>
+
+          <div className="relative my-auto py-16 sm:py-20 lg:py-24">
+            <div className="absolute right-0 top-5 hidden items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#777777] lg:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFB7C5]" aria-hidden="true" />
+              Form follows intent
             </div>
 
-            <h1 className="font-display font-medium text-[clamp(40px,10.5vw,126px)] leading-[0.87] tracking-[-0.075em] text-[#F2F0EF] max-w-[820px]">
+            <h1 className="font-display text-[clamp(58px,12.4vw,168px)] font-medium leading-[0.79] tracking-[-0.09em] text-[#F2F0EF]">
               <span className="block">Ideas into</span>
-              <span className="block outline-stroke">sharp products.</span>
+              <span className="hero-outline-type block">
+                sharp products<span className="hero-title-period">.</span>
+              </span>
             </h1>
 
-            <p className="mt-8 max-w-[460px] text-[14px] leading-[1.85] text-[#AAAAAA]">
-              EMTID Labs helps founders and small teams plan and build websites, native Android apps, and practical AI-powered workflows. You work directly with the founder, from the first product decisions through design and implementation.
-            </p>
+            <div className="mt-8 flex items-start gap-4 sm:mt-10 sm:gap-5">
+              <span className="mt-1 h-11 w-px shrink-0 bg-[#FFB7C5]/70" aria-hidden="true" />
+              <p className="max-w-[470px] text-[13px] leading-[1.85] text-[#B0AEAD] sm:text-[14px]">
+                EMTID Labs helps founders and small teams plan and build websites, native Android apps, and practical AI-powered workflows. You work directly with the founder, from the first product decisions through design and implementation.
+              </p>
+            </div>
+          </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+          <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
                 className="studio-button"
               >
                 <span>Tell us what you&apos;re building</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
 
               <button
@@ -76,28 +94,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="studio-text-link"
               >
                 <span>Explore selected work</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
-              <span className="text-[#EDEDED]">01 / ONE FOUNDER</span>
-              <span className="h-px w-5 bg-[#3A3A3A]" aria-hidden="true" />
-              <span>Direct collaboration from brief to build</span>
-            </div>
+            <p className="max-w-[260px] font-mono text-[9px] uppercase leading-[1.8] tracking-[0.14em] text-[#777777] sm:text-right">
+              <span className="text-[#EDEDED]">01 / One founder</span>
+              <br />
+              Direct collaboration from brief to build
+            </p>
           </div>
 
-          {/* Unboxed 3D crystal stage integrated straight into obsidian canvas */}
-          <div className="relative flex flex-col items-center">
-            <HeroParticleField />
-            <div className="w-full flex items-center justify-between px-2 mt-1 pointer-events-none select-none">
-              <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-                EMTID LABS / PARTICLE STUDY 001
-              </span>
-              <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-                MOVE TO DISTURB THE FIELD
-              </span>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[#303030]/80 pt-5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#777777] sm:mt-12 sm:text-[9px]">
+            <span>Strategy / Design / Engineering</span>
+            <span className="text-[#AAAAAA]">Move through the field ↓</span>
+            <span className="hidden sm:inline">Independent by design — built to ship</span>
           </div>
         </div>
       </section>
