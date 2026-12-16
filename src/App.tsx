@@ -43,9 +43,9 @@ class ViewErrorBoundary extends Component<
               this.setState({ hasError: false });
               this.props.onReset();
             }}
-            className="px-5 py-2.5 rounded-full bg-[#F2F0EC] text-[#0A0A0A] text-xs font-semibold cursor-pointer"
+            className="studio-button"
           >
-            Reload View
+            Try again
           </button>
         </div>
       );
@@ -122,7 +122,9 @@ export default function App() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
 
-    const targets = Array.from(main.querySelectorAll<HTMLElement>('section > div'));
+    const targets = Array.from(main.querySelectorAll<HTMLElement>('section > div')).filter(
+      (element) => !Array.from(element.querySelectorAll<HTMLElement>('*')).some((child) => child.classList.contains('sticky'))
+    );
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
