@@ -173,7 +173,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <button
             type="button"
             onClick={() => onNavigate(prevProduct.route)}
-            className="inline-flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#EDEDED] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 py-3 text-[12px] text-[#AAAAAA] hover:text-[#EDEDED] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{prevProduct.name}</span>
@@ -181,7 +181,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <button
             type="button"
             onClick={() => onNavigate('/work')}
-            className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#777777] hover:text-[#FFB7C5] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center py-3 font-mono text-[10px] tracking-[0.16em] uppercase text-[#777777] hover:text-[#FFB7C5] cursor-pointer"
           >
             ALL WORK ↗
           </button>
