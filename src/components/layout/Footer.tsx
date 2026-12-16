@@ -26,12 +26,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="max-w-[280px] text-[12px] leading-[1.8] text-[#888888]">
-            Need a native Android app, an applied AI product, or a sharp 3D launch flagship? Let&apos;s scope your build.
+            Need a website, a native Android app, or a practical AI workflow? Let&apos;s clarify the scope and the right next step.
             <div>
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="mt-4 inline-flex items-center justify-center gap-4 min-h-[46px] px-5 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold transition-all duration-300 hover:bg-white hover:-translate-y-0.5 cursor-pointer"
+                className="mt-4 studio-button"
               >
                 <span>Start a conversation</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </button>
             <p className="text-[12px] leading-[1.8] text-[#888888] max-w-[270px]">
-              Independent by design. Thoughtful digital products, engineered for founders and built with precision.
+              An independent product studio working directly with founders and small teams on websites, mobile apps, and practical AI integrations.
             </p>
             <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#6E6E6E]">
               {STUDIO_INFO.location}
