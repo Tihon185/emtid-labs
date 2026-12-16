@@ -25,6 +25,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const isActive = (item: { route: RoutePath; matchPrefix?: string }) => {
     if (item.matchPrefix) return currentRoute.startsWith(item.matchPrefix);
     return currentRoute === item.route;
@@ -45,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     >
       <nav
         aria-label="Main navigation"
-        className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto h-full flex items-center justify-between gap-6"
+        className="site-container h-full flex items-center justify-between gap-6"
       >
         <button
           type="button"
@@ -91,8 +100,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             onClick={() => handleLinkClick('/contact')}
             className="studio-button"
           >
-            <span>Start a project</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Start a project</span>
+            <span className="sm:hidden">Contact</span>
+            <ArrowUpRight className="hidden sm:block w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
           <button
