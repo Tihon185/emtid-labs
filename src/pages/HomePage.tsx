@@ -281,7 +281,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   type="button"
                   aria-label="Open Amp detail page"
                   onClick={() => onNavigate(amp.route)}
-                  className="w-9 h-9 shrink-0 grid place-items-center rounded-full border border-[#383838] text-[#AAAAAA] group-hover:text-white group-hover:border-white/50 transition-all cursor-pointer"
+                  className="studio-icon-button shrink-0"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
