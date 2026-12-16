@@ -58,7 +58,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="relative z-10">
             <div className="mb-8">
               <span className="eyebrow-rule">
-                Independent digital studio · {STUDIO_INFO.availability}
+                Independent product studio · {STUDIO_INFO.availability}
               </span>
             </div>
 
