@@ -36,7 +36,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
           </div>
 
           <span className="eyebrow-rule">Selected work &amp; studio labs</span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Products shaped
             <br />
             <span className="outline-stroke">for daily use.</span>
