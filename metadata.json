@@ -1,6 +1,6 @@
 {
   "name": "EMTID Labs",
-  "description": "Independent digital product studio crafting flagship Android apps, interactive 3D web experiences, and practical AI products.",
+  "description": "Founder-led product studio helping founders and small teams plan and build websites, native Android apps, and practical AI integrations.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
