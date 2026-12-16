@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       aria-label="EMTID Labs site footer"
       className="border-t border-[#262626] pt-[76px] pb-7 bg-[radial-gradient(ellipse_55%_60%_at_50%_110%,rgba(255,255,255,0.028),transparent_72%)]"
     >
-      <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+      <div className="site-container">
         {/* Top Conversion CTA */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-[#262626]">
           <div>
