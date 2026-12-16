@@ -26,7 +26,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
     <div>
       {/* Page Hero */}
       <section className="pt-36 sm:pt-40 pb-16 sm:pb-20 border-b border-[#262626] bg-[radial-gradient(ellipse_58%_50%_at_78%_12%,rgba(225,220,216,0.035),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -73,7 +73,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
 
       {/* Featured & Secondary Portfolio Index */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto space-y-14">
+        <div className="site-container space-y-14">
           {showAmp && (
             <article className="group">
               <button
@@ -213,7 +213,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
 
       {/* Engineering Principles Index */}
       <section className="py-20 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">Engineering standard</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.6vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-10">
             What carries over to your build.
