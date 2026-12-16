@@ -405,7 +405,7 @@ export const HeroOpticsCanvas: React.FC<HeroOpticsCanvasProps> = ({ pointerTarge
             <path d="M0 -224 24 -180M194 -112 150 -86M194 112 150 86M0 224 24 180M-194 112 -150 86M-194 -112 -150 -86" stroke="#FFFFFF" strokeOpacity=".45" strokeWidth="2" />
           </g>
         </svg>
-      )}}
+      )}
     </div>
   );
 };
