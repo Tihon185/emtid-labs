@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
-import { HeroOpticsCanvas } from '../components/three/HeroOpticsCanvas';
+import { HeroParticleField } from '../components/three/HeroParticleField';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { CLIENT_OUTCOMES, ENGAGEMENTS, PRODUCTS, STUDIO_INFO } from '../data/studioData';
 import { RoutePath } from '../types/studio';
@@ -16,18 +16,8 @@ const MANIFESTO_WORDS =
   );
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const pointerTargetRef = useRef({ x: 0, y: 0 });
   const manifestoRef = useRef<HTMLElement | null>(null);
   const [wordRevealRatio, setWordRevealRatio] = useState(0.38);
-
-  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    pointerTargetRef.current = {
-      x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      y: -(((e.clientY - rect.top) / rect.height) * 2 - 1),
-    };
-  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -49,9 +39,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      {/* 01. Seamless Unboxed Hero with Full-Stage Raymarched 3D Optics */}
+      {/* 01. Seamless particle-field hero */}
       <section
-        onPointerMove={handleHeroPointerMove}
         className="relative min-h-[min(900px,100svh)] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-[radial-gradient(ellipse_52%_43%_at_75%_24%,rgba(220,215,212,0.035),transparent_72%)]"
       >
         <div className="site-container grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-6">
@@ -100,7 +89,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           {/* Unboxed 3D crystal stage integrated straight into obsidian canvas */}
           <div className="relative flex flex-col items-center">
-            <HeroOpticsCanvas pointerTargetRef={pointerTargetRef} />
+            <HeroParticleField />
             <div className="w-full flex items-center justify-between px-2 mt-1 pointer-events-none select-none">
               <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
                 EMTID LABS / OPTICAL STUDY 001
