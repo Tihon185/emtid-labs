@@ -44,7 +44,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <span className="eyebrow-rule">
             {product.stage} · {product.platform}
           </span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,108px)] leading-[0.89] tracking-[-0.075em] text-[#EDEDED] mt-5">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,108px)] leading-[0.89] tracking-[-0.075em] text-[#EDEDED] mt-5">
             {product.name}
             <span style={{ color: product.accentHex }}>.</span>
           </h1>
