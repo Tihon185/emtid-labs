@@ -23,7 +23,7 @@ export interface ProductSpec {
   platform: string;
   accentHex: string;
   summary: string;
-  projectNote: string;
+  clientProof: string;
   highlights: { label: string; value: string }[];
   architecturePillars: { title: string; detail: string }[];
 }
@@ -35,7 +35,7 @@ export interface CapabilityItem {
   headline: string;
   description: string;
   deliverables: string[];
-  scopeNote: string;
+  timeline: string;
   accentHex: string;
 }
 
@@ -43,7 +43,7 @@ export interface EngagementModel {
   id: string;
   index: string;
   title: string;
-  modelLabel: string;
+  duration: string;
   idealFor: string;
   description: string;
   outcomes: string[];
