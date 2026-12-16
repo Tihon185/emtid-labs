@@ -29,8 +29,8 @@ const FAQS = [
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [scope, setScope] = useState<string>(SCOPES[0]);
-  const [timeline, setTimeline] = useState<string>(TIMELINES[1]);
+  const [scope, setScope] = useState<string>('');
+  const [timeline, setTimeline] = useState<string>(TIMELINES[0]);
   const [details, setDetails] = useState('');
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
@@ -41,7 +41,7 @@ export const ContactPage: React.FC = () => {
     `Project Brief — EMTID Labs`,
     `Name: ${name || 'Not specified'}`,
     `Reply Email: ${email || 'Not specified'}`,
-    `Focus Area: ${scope}`,
+    `Focus Area: ${scope || 'Not decided yet'}`,
     `Target Timeline: ${timeline}`,
     `Goal / Context: ${details || 'Initial scoping inquiry'}`,
   ].join('\n');
@@ -67,7 +67,7 @@ export const ContactPage: React.FC = () => {
   };
 
   const mailtoHref = `mailto:${STUDIO_INFO.email}?subject=${encodeURIComponent(
-    `[Project Inquiry] ${scope} — ${name || 'New Client'}`
+    `[Project Inquiry] ${scope || 'New project'} — ${name || 'New Client'}`
   )}&body=${encodeURIComponent(compiledBrief)}`;
 
   return (
