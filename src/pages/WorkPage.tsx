@@ -89,7 +89,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                 <div className="relative z-10 h-full min-h-[340px] sm:min-h-[440px] p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/75 pointer-events-none">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-white/80">
-                      01 / FLAGSHIP · {amp.platform}
+                      01 / IN-HOUSE PRODUCT · {amp.stage}
                     </span>
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#C8FF00]">
                       INTERACTIVE STUDY AVAILABLE ↗
@@ -116,7 +116,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(amp.route)}
-                  className="shrink-0 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#383838] text-[11px] text-[#EDEDED] hover:border-[#C8FF00] hover:text-[#C8FF00] transition-colors cursor-pointer"
+                  className="studio-button shrink-0"
                 >
                   <span>View project</span>
                   <ArrowRight className="w-3.5 h-3.5" />
