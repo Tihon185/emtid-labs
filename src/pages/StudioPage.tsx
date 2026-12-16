@@ -97,7 +97,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
                 num: '03',
                 title: 'Fit-for-purpose engineering',
                 detail:
-                  'The technology is chosen to fit the product: maintainable interfaces, dependable data flows, and performance appropriate to the user's real task.',
+                  "The technology is chosen to fit the product: maintainable interfaces, dependable data flows, and performance appropriate to the user's real task.",
               },
               {
                 num: '04',
