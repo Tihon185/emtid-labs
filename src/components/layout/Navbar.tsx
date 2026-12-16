@@ -98,9 +98,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <button
             type="button"
             aria-expanded={mobileOpen}
+            aria-controls="mobile-primary-navigation"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden w-[40px] h-[40px] grid place-items-center rounded-full border border-[#262626] text-[#EDEDED] cursor-pointer"
+            className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#262626] text-[#EDEDED] cursor-pointer"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -108,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden absolute top-full inset-x-0 bg-[#0A0A0A]/98 border-b border-[#262626] px-5 py-3 flex flex-col">
+        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="md:hidden absolute top-full inset-x-0 bg-[#0A0A0A] border-b border-[#262626] px-5 py-3 flex flex-col">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
@@ -131,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           >
             Start a project
           </button>
-        </div>
+        </nav>
       )}
     </header>
   );
