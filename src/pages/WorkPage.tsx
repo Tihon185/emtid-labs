@@ -9,7 +9,7 @@ interface WorkPageProps {
   onNavigate: (route: RoutePath) => void;
 }
 
-type FilterKey = 'all' | 'android' | 'ai';
+type FilterKey = 'all' | 'android' | 'concepts';
 
 export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
   const [filter, setFilter] = useState<FilterKey>('all');
@@ -19,8 +19,8 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
   const vitalis = PRODUCTS.find((p) => p.id === 'vitalis')!;
 
   const showAmp = filter === 'all' || filter === 'android';
-  const showZenith = filter === 'all' || filter === 'ai';
-  const showVitalis = filter === 'all' || filter === 'android' || filter === 'ai';
+  const showZenith = filter === 'all' || filter === 'concepts';
+  const showVitalis = filter === 'all' || filter === 'concepts';
 
   return (
     <div>
@@ -51,13 +51,14 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
               [
                 { key: 'all', label: 'All projects (03)' },
                 { key: 'android', label: 'Android' },
-                { key: 'ai', label: 'AI & Productivity' },
+                { key: 'concepts', label: 'Product concepts' },
               ] as const
             ).map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setFilter(tab.key)}
+                aria-pressed={filter === tab.key}
                 className={`min-h-[44px] px-4 py-2 font-mono text-[10px] tracking-[0.12em] uppercase border rounded-[2px] transition-colors cursor-pointer ${
                   filter === tab.key
                     ? 'border-[#FFB7C5]/70 bg-[#FFB7C5]/10 text-[#EDEDED]'
@@ -158,7 +159,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(zenith.route)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#A89BFF] transition-colors cursor-pointer"
+                    className="mt-4 studio-button"
                   >
                     <span>View project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -199,7 +200,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(vitalis.route)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#DFA16F] transition-colors cursor-pointer"
+                    className="mt-4 studio-button"
                   >
                     <span>View project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
