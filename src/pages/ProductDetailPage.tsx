@@ -92,7 +92,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
             </h2>
             <p className="text-[14px] leading-[1.9] text-[#AAAAAA]">{product.summary}</p>
             <div className="p-5 border-l border-[#666666] bg-white/[0.025] text-[12px] leading-[1.8] text-[#B0B0B0]">
-              <strong className="block text-[#EDEDED] font-medium mb-1">Client takeaway</strong>
+              <strong className="block text-[#EDEDED] font-medium mb-1">What this project explores</strong>
               {product.clientProof}
             </div>
           </div>
@@ -145,6 +145,25 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Project-to-inquiry bridge */}
+      <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
+        <div className="site-container grid grid-cols-1 md:grid-cols-[1fr_auto] items-end gap-8">
+          <div>
+            <span className="eyebrow-rule">Have a similar challenge?</span>
+            <h2 className="mt-5 max-w-[760px] font-display text-[clamp(34px,5vw,58px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#EDEDED]">
+              Let&apos;s shape the right solution for your product.
+            </h2>
+            <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
+              Tell us about the users, the problem, and what you need to launch. We can start by clarifying the scope.
+            </p>
+          </div>
+          <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
+            <span>Discuss a project</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
       </section>
 
