@@ -89,6 +89,26 @@
   -webkit-text-stroke: 1px rgba(237, 237, 237, 0.7);
 }
 
+/* Full-bleed particle study: the field stays behind the type, not inside a card. */
+.hero-field-vignette {
+  background:
+    radial-gradient(ellipse 78% 78% at 52% 48%, transparent 18%, rgba(10, 10, 10, 0.14) 68%, rgba(10, 10, 10, 0.74) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, transparent 18%, transparent 76%, #0a0a0a 100%);
+}
+
+.hero-outline-type {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.1px rgba(237, 237, 237, 0.78);
+  text-shadow: 0 0 44px rgba(255, 183, 197, 0.055);
+}
+
+.hero-title-period {
+  color: var(--sakura);
+  -webkit-text-fill-color: var(--sakura);
+  -webkit-text-stroke: 0;
+}
+
 .eyebrow-rule {
   display: inline-flex;
   align-items: center;
