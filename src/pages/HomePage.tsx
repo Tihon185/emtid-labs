@@ -172,7 +172,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 by design<span className="text-[#FFB7C5]">.</span>
               </h2>
               <p className="mt-5 text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-                When you work with EMTID Labs, you work directly with the founder engineering and designing your product—zero account layers, zero diluted handoffs.
+                You work directly with the founder on product decisions, design, and implementation—without passing the brief between separate teams.
               </p>
             </div>
 
