@@ -18,16 +18,14 @@ jobs:
         with:
           ref: studio/lead-focused-refresh-clean
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
 
       - name: Build static site
-        run: npm run build
+        run: bun run build
 
       - name: Package Cloudflare Pages files
         uses: actions/upload-artifact@v4
