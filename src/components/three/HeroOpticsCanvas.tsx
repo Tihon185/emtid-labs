@@ -364,38 +364,48 @@ export const HeroOpticsCanvas: React.FC<HeroOpticsCanvasProps> = ({ pointerTarge
     <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[580px] pointer-events-none select-none">
       <div ref={mountRef} className="w-full h-full" />
       {webglFailed && (
-        <svg viewBox="0 0 760 620" fill="none" className="absolute inset-0 w-full h-full opacity-90">
+        <svg
+          viewBox="0 0 760 620"
+          role="img"
+          aria-label="Precision-cut optical aperture with a refracted beam of light"
+          fill="none"
+          className="absolute inset-0 w-full h-full opacity-95"
+        >
           <defs>
-            <linearGradient id="crystal-fallback" x1="300" y1="80" x2="480" y2="520" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#fff" stopOpacity=".86" />
-              <stop offset=".35" stopColor="#d7e5ef" stopOpacity=".45" />
-              <stop offset=".68" stopColor="#b7a8d7" stopOpacity=".3" />
-              <stop offset="1" stopColor="#ffb7c5" stopOpacity=".65" />
+            <linearGradient id="aperture-glass" x1="210" y1="95" x2="520" y2="530" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#F4F7FA" stopOpacity=".30" />
+              <stop offset=".48" stopColor="#D8E1EA" stopOpacity=".12" />
+              <stop offset="1" stopColor="#FFB7C5" stopOpacity=".26" />
+            </linearGradient>
+            <linearGradient id="aperture-beam" x1="730" y1="300" x2="18" y2="300" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#F4F7FA" stopOpacity=".9" />
+              <stop offset=".54" stopColor="#F4F7FA" stopOpacity=".65" />
+              <stop offset="1" stopColor="#FFB7C5" stopOpacity=".72" />
             </linearGradient>
           </defs>
-          <path d="M740 305H500" stroke="#f7fbff" strokeOpacity=".82" strokeWidth="1.6" />
-          <path
-            d="M300 315 24 252M300 315 24 282M300 315 24 312M300 315 24 342M300 315 24 372"
-            stroke="#FFB7C5"
-            strokeOpacity=".42"
-            strokeWidth="2.2"
-          />
-          <path
-            d="M389 72 516 184 494 365 365 526 222 408 197 218Z"
-            fill="url(#crystal-fallback)"
-            fillOpacity=".16"
-            stroke="#dceaf5"
-            strokeOpacity=".62"
-            strokeWidth="2"
-          />
-          <path
-            d="M389 72 365 526M389 72 197 218M389 72 516 184M197 218 494 365M516 184 365 526"
-            stroke="#ffffff"
-            strokeOpacity=".28"
-            strokeWidth="1.2"
-          />
+          <path d="M752 286H488" stroke="url(#aperture-beam)" strokeWidth="2" />
+          <path d="M488 286H330" stroke="#F4F7FA" strokeOpacity=".7" strokeWidth="1.1" />
+          <path d="M326 286 18 204M326 286 18 245M326 286 18 286M326 286 18 327M326 286 18 368" stroke="#FFB7C5" strokeOpacity=".48" strokeWidth="1.6" />
+          <path d="M326 286 18 204M326 286 18 245M326 286 18 286M326 286 18 327M326 286 18 368" stroke="#F5F7FA" strokeOpacity=".16" strokeWidth=".7" />
+          <g transform="translate(385 310) rotate(-16)">
+            <path
+              d="M0 -224 194 -112 194 112 0 224 -194 112 -194 -112Z
+                 M0 -151 131 -75 131 75 0 151 -131 75 -131 -75Z"
+              fill="url(#aperture-glass)"
+              fillRule="evenodd"
+              stroke="#E8EFF5"
+              strokeOpacity=".78"
+              strokeWidth="2"
+            />
+            <path d="M0 -224 0 224M-194 -112 194 112M194 -112 -194 112" stroke="#F2F5F8" strokeOpacity=".24" strokeWidth="1" />
+            <path d="M0 -151 0 151M-131 -75 131 75M131 -75 -131 75" stroke="#F2F5F8" strokeOpacity=".34" strokeWidth="1" />
+            <circle r="82" fill="#DCE6EF" fillOpacity=".08" stroke="#F4F7FA" strokeOpacity=".62" strokeWidth="1.4" />
+            <circle r="69" stroke="#FFB7C5" strokeOpacity=".58" strokeWidth="1" />
+            <path d="M-58 -42 58 42M-58 42 58 -42" stroke="#FFFFFF" strokeOpacity=".22" strokeWidth="1" />
+            <path d="M0 -224 24 -180M194 -112 150 -86M194 112 150 86M0 224 24 180M-194 112 -150 86M-194 -112 -150 -86" stroke="#FFFFFF" strokeOpacity=".45" strokeWidth="2" />
+          </g>
         </svg>
-      )}
+      )}}
     </div>
   );
 };
