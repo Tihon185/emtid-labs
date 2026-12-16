@@ -65,7 +65,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
               STUDIO THESIS
             </span>
             <p className="mt-5 font-display font-medium text-[clamp(24px,3.6vw,42px)] leading-[1.15] tracking-[-0.045em] text-[#DEDEDE]">
-              “You never hand off your product vision to a junior subcontractor. The person scoping the architecture writes the code and tunes the details.”
+              “You stay close to the person shaping the scope, building the product, and refining the details.”
             </p>
           </div>
         </div>
