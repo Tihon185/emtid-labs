@@ -92,10 +92,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <HeroParticleField />
             <div className="w-full flex items-center justify-between px-2 mt-1 pointer-events-none select-none">
               <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-                EMTID LABS / OPTICAL STUDY 001
+                EMTID LABS / PARTICLE STUDY 001
               </span>
               <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-                MOVE TO STEER THE LIGHT
+                MOVE TO DISTURB THE FIELD
               </span>
             </div>
           </div>
