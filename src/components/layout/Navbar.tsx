@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           </span>
         </button>
 
-        <div aria-label="Primary pages" className="hidden md:flex items-center gap-8 lg:gap-9">
+        <div aria-label="Primary pages" className="hidden lg:flex items-center gap-8 xl:gap-9">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
@@ -98,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <button
             type="button"
             onClick={() => handleLinkClick('/contact')}
-            className="studio-button"
+            className="studio-button studio-button--nav"
           >
             <span className="hidden sm:inline">Start a project</span>
             <span className="sm:hidden">Contact</span>
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             aria-controls="mobile-primary-navigation"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#262626] text-[#EDEDED] cursor-pointer"
+            className="lg:hidden w-11 h-11 grid place-items-center rounded-full border border-[#262626] text-[#EDEDED] cursor-pointer"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       </nav>
 
       {mobileOpen && (
-        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="md:hidden absolute top-full inset-x-0 bg-[#0A0A0A] border-b border-[#262626] px-5 py-3 flex flex-col">
+        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="lg:hidden absolute top-full inset-x-0 bg-[#0A0A0A] border-b border-[#262626] px-5 py-3 flex flex-col">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
