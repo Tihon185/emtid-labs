@@ -64,7 +64,7 @@ const VERTEX_SHADER = /* glsl */ `
     gl_Position = projectionMatrix * mvPosition;
     gl_PointSize = aSize * uPixelRatio * uPointScale / max(-mvPosition.z, 1.0);
     vColor = aColor;
-    vAlpha = 0.48 + 0.52 * sin(aSeed * 23.0 + 1.2);
+    vAlpha = 0.56 + 0.44 * sin(aSeed * 23.0 + 1.2);
     vSeed = aSeed;
   }
 `;
