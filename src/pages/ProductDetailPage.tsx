@@ -88,7 +88,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <div className="max-w-[660px] space-y-6">
             <span className="eyebrow-rule">01 — Product architecture</span>
             <h2 className="font-display font-medium text-[clamp(30px,4vw,46px)] leading-[0.98] tracking-[-0.06em] text-[#EDEDED]">
-              Why we engineered {product.name} this way.
+              The product decisions behind {product.name}.
             </h2>
             <p className="text-[14px] leading-[1.9] text-[#AAAAAA]">{product.summary}</p>
             <div className="p-5 border-l border-[#666666] bg-white/[0.025] text-[12px] leading-[1.8] text-[#B0B0B0]">
@@ -110,10 +110,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
               <span className="outline-stroke">product loop.</span>
             </h2>
             <p className="text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-              Rather than static mockups, this interactive study demonstrates the exact speed, visual hierarchy, and feedback mechanics we bring to client builds. Adjusting controls directly modulates the 3D scene above.
+              This interactive study lets you try a core interaction and see how a control can feed back into the visual state. It is a product exploration, not a released feature claim.
             </p>
             <span className="block font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-              INTERACTIVE HTML ARCHITECTURE · ZERO BLURRY BITMAPS
+              INTERACTIVE STUDY · CONTROL-LED FEEDBACK
             </span>
           </div>
 
