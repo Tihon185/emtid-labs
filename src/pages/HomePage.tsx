@@ -118,106 +118,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 01. Scroll-Driven Word-Fill Manifesto */}
-      <section id="statement" ref={manifestoRef} className="py-24 sm:py-32">
-        <div className="site-container">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <span className="eyebrow-rule">01 — A point of view</span>
-            <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-              CLEAR INTENT / CONSIDERED EXECUTION
-            </span>
-          </div>
-
-          <h2 className="font-display font-medium text-[clamp(34px,5.2vw,68px)] leading-[1.04] tracking-[-0.055em] max-w-[1120px]">
-            {MANIFESTO_WORDS.map((word, idx) => {
-              const threshold = (idx + 1) / MANIFESTO_WORDS.length;
-              const lit = wordRevealRatio >= threshold;
-              return (
-                <span
-                  key={`${word}-${idx}`}
-                  className={`transition-colors duration-300 ${
-                    lit ? 'text-[#EDEDED]' : 'text-[#3F3F3F]'
-                  }`}
-                >
-                  {word}{' '}
-                </span>
-              );
-            })}
-          </h2>
-
-          <div className="mt-14 pt-8 border-t border-[#262626] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <p className="max-w-[500px] text-[13px] leading-[1.85] text-[#9A9A9A]">
-              We align the problem and priorities early, share work as it takes shape, and keep the path from brief to build understandable.
-            </p>
-            <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#777777] sm:text-right">
-              Useful by nature. <span className="text-[#FFB7C5]">Precise by design.</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 02. Studio Snapshot Panel */}
-      <section className="pb-24 sm:pb-28">
-        <div className="site-container">
-          <div
-            onPointerMove={handleSpotlightMove}
-            onPointerLeave={handleSpotlightLeave}
-            className="card-spotlight border border-[#262626] rounded-[4px] bg-[#111111] p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 items-center"
-          >
-            <div>
-              <span className="eyebrow-rule">02 — Studio snapshot</span>
-              <h2 className="font-display font-medium text-[clamp(38px,5vw,60px)] leading-[0.94] tracking-[-0.065em] text-[#EDEDED] mt-5">
-                Independent
-                <br />
-                by design<span className="text-[#FFB7C5]">.</span>
-              </h2>
-              <p className="mt-5 text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-                You work directly with the founder on product decisions, design, and implementation—without passing the brief between separate teams.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 border-t lg:border-t-0 lg:border-l border-[#262626] pt-7 lg:pt-0 lg:pl-10">
-              {CLIENT_OUTCOMES.map((item, idx) => (
-                <div key={item.label} className="space-y-2">
-                  <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#666666]">
-                    0{idx + 1} / PROOF
-                  </span>
-                  <strong className="block font-display text-[36px] sm:text-[40px] leading-none font-medium tracking-[-0.06em] text-[#EDEDED] tabular-nums">
-                    {item.metric}
-                  </strong>
-                  <div className="text-[12px] font-medium text-[#D6D6D6]">{item.label}</div>
-                  <p className="text-[11px] leading-[1.65] text-[#7E7E7E]">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Capability Ticker */}
-      <section aria-label="EMTID Labs disciplines" className="border-y border-[#262626] py-5 overflow-hidden capability-ticker">
-        <div className="capability-ticker-track font-mono text-[10px] tracking-[0.22em] uppercase text-[#888888] gap-10">
-          {[0, 1].map((loop) => (
-            <div key={loop} className="flex items-center gap-10 shrink-0 pr-10">
-              <span>PRODUCT STRATEGY</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFB7C5]/60" />
-              <span>INTERACTIVE 3D WEB</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A89BFF]/60" />
-              <span>NATIVE ANDROID & KOTLIN</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF00]/60" />
-              <span>APPLIED AI WORKFLOWS</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DFA16F]/60" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 03. Asymmetric Product Portfolio Stage */}
+      {/* 01. Product Portfolio */}
       <section className="py-24 sm:py-28">
         <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="eyebrow-rule">03 — In-house products & experiments</span>
+              <span className="eyebrow-rule">01 — In-house products & experiments</span>
               <h2 className="font-display font-medium text-[clamp(40px,5.8vw,74px)] leading-[0.95] tracking-[-0.065em] text-[#EDEDED] mt-4">
                 Different problems.
                 <br />
@@ -339,6 +245,100 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 01. Scroll-Driven Word-Fill Manifesto */}
+      <section id="statement" ref={manifestoRef} className="py-24 sm:py-32">
+        <div className="site-container">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <span className="eyebrow-rule">02 — A point of view</span>
+            <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
+              CLEAR INTENT / CONSIDERED EXECUTION
+            </span>
+          </div>
+
+          <h2 className="font-display font-medium text-[clamp(34px,5.2vw,68px)] leading-[1.04] tracking-[-0.055em] max-w-[1120px]">
+            {MANIFESTO_WORDS.map((word, idx) => {
+              const threshold = (idx + 1) / MANIFESTO_WORDS.length;
+              const lit = wordRevealRatio >= threshold;
+              return (
+                <span
+                  key={`${word}-${idx}`}
+                  className={`transition-colors duration-300 ${
+                    lit ? 'text-[#EDEDED]' : 'text-[#3F3F3F]'
+                  }`}
+                >
+                  {word}{' '}
+                </span>
+              );
+            })}
+          </h2>
+
+          <div className="mt-14 pt-8 border-t border-[#262626] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <p className="max-w-[500px] text-[13px] leading-[1.85] text-[#9A9A9A]">
+              We align the problem and priorities early, share work as it takes shape, and keep the path from brief to build understandable.
+            </p>
+            <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#777777] sm:text-right">
+              Useful by nature. <span className="text-[#FFB7C5]">Precise by design.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 02. Studio Snapshot Panel */}
+      <section className="pb-24 sm:pb-28">
+        <div className="site-container">
+          <div
+            onPointerMove={handleSpotlightMove}
+            onPointerLeave={handleSpotlightLeave}
+            className="card-spotlight border border-[#262626] rounded-[4px] bg-[#111111] p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 items-center"
+          >
+            <div>
+              <span className="eyebrow-rule">03 — Studio snapshot</span>
+              <h2 className="font-display font-medium text-[clamp(38px,5vw,60px)] leading-[0.94] tracking-[-0.065em] text-[#EDEDED] mt-5">
+                Independent
+                <br />
+                by design<span className="text-[#FFB7C5]">.</span>
+              </h2>
+              <p className="mt-5 text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
+                You work directly with the founder on product decisions, design, and implementation—without passing the brief between separate teams.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 border-t lg:border-t-0 lg:border-l border-[#262626] pt-7 lg:pt-0 lg:pl-10">
+              {CLIENT_OUTCOMES.map((item, idx) => (
+                <div key={item.label} className="space-y-2">
+                  <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#666666]">
+                    0{idx + 1} / PROOF
+                  </span>
+                  <strong className="block font-display text-[36px] sm:text-[40px] leading-none font-medium tracking-[-0.06em] text-[#EDEDED] tabular-nums">
+                    {item.metric}
+                  </strong>
+                  <div className="text-[12px] font-medium text-[#D6D6D6]">{item.label}</div>
+                  <p className="text-[11px] leading-[1.65] text-[#7E7E7E]">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Capability Ticker */}
+      <section aria-label="EMTID Labs disciplines" className="border-y border-[#262626] py-5 overflow-hidden capability-ticker">
+        <div className="capability-ticker-track font-mono text-[10px] tracking-[0.22em] uppercase text-[#888888] gap-10">
+          {[0, 1].map((loop) => (
+            <div key={loop} className="flex items-center gap-10 shrink-0 pr-10">
+              <span>PRODUCT STRATEGY</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFB7C5]/60" />
+              <span>INTERACTIVE 3D WEB</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A89BFF]/60" />
+              <span>NATIVE ANDROID & KOTLIN</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF00]/60" />
+              <span>APPLIED AI WORKFLOWS</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#DFA16F]/60" />
+            </div>
+          ))}
         </div>
       </section>
 
