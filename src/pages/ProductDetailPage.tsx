@@ -28,7 +28,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           background: `radial-gradient(ellipse 55% 45% at 80% 15%, ${product.accentHex}10, transparent 72%)`,
         }}
       >
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -44,7 +44,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <span className="eyebrow-rule">
             {product.stage} · {product.platform}
           </span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,108px)] leading-[0.89] tracking-[-0.075em] text-[#EDEDED] mt-5">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,108px)] leading-[0.89] tracking-[-0.075em] text-[#EDEDED] mt-5">
             {product.name}
             <span style={{ color: product.accentHex }}>.</span>
           </h1>
@@ -71,7 +71,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Product Overview + Highlights */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[0.65fr_1.35fr] gap-12 lg:gap-20">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[0.65fr_1.35fr] gap-12 lg:gap-20">
           <aside className="space-y-5">
             {product.highlights.map((h) => (
               <div key={h.label} className="pt-3.5 border-t border-[#333333]">
@@ -88,11 +88,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <div className="max-w-[660px] space-y-6">
             <span className="eyebrow-rule">01 — Product architecture</span>
             <h2 className="font-display font-medium text-[clamp(30px,4vw,46px)] leading-[0.98] tracking-[-0.06em] text-[#EDEDED]">
-              Why we engineered {product.name} this way.
+              The product decisions behind {product.name}.
             </h2>
             <p className="text-[14px] leading-[1.9] text-[#AAAAAA]">{product.summary}</p>
             <div className="p-5 border-l border-[#666666] bg-white/[0.025] text-[12px] leading-[1.8] text-[#B0B0B0]">
-              <strong className="block text-[#EDEDED] font-medium mb-1">Client takeaway</strong>
+              <strong className="block text-[#EDEDED] font-medium mb-1">What this project explores</strong>
               {product.clientProof}
             </div>
           </div>
@@ -101,7 +101,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Interactive Experience Study */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
           <div className="space-y-5">
             <span className="eyebrow-rule">02 — Live interaction study</span>
             <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
@@ -110,10 +110,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
               <span className="outline-stroke">product loop.</span>
             </h2>
             <p className="text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-              Rather than static mockups, this interactive study demonstrates the exact speed, visual hierarchy, and feedback mechanics we bring to client builds. Adjusting controls directly modulates the 3D scene above.
+              This interactive study lets you try a core interaction and see how a control can feed back into the visual state. It is a product exploration, not a released feature claim.
             </p>
             <span className="block font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-              INTERACTIVE HTML ARCHITECTURE · ZERO BLURRY BITMAPS
+              INTERACTIVE STUDY · CONTROL-LED FEEDBACK
             </span>
           </div>
 
@@ -123,7 +123,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
       {/* Architecture Pillars */}
       <section className="py-20 sm:py-24 border-t border-[#262626]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">03 — Design decisions</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
             Precision pillars.
@@ -148,13 +148,32 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         </div>
       </section>
 
+      {/* Project-to-inquiry bridge */}
+      <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
+        <div className="site-container grid grid-cols-1 md:grid-cols-[1fr_auto] items-end gap-8">
+          <div>
+            <span className="eyebrow-rule">Have a similar challenge?</span>
+            <h2 className="mt-5 max-w-[760px] font-display text-[clamp(34px,5vw,58px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#EDEDED]">
+              Let&apos;s shape the right solution for your product.
+            </h2>
+            <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
+              Tell us about the users, the problem, and what you need to launch. We can start by clarifying the scope.
+            </p>
+          </div>
+          <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
+            <span>Discuss a project</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </section>
+
       {/* Product Navigation */}
       <section className="py-12 border-t border-[#262626]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div className="site-container flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => onNavigate(prevProduct.route)}
-            className="inline-flex items-center gap-2 text-[12px] text-[#AAAAAA] hover:text-[#EDEDED] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 py-3 text-[12px] text-[#AAAAAA] hover:text-[#EDEDED] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{prevProduct.name}</span>
@@ -162,7 +181,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <button
             type="button"
             onClick={() => onNavigate('/work')}
-            className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#777777] hover:text-[#FFB7C5] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center py-3 font-mono text-[10px] tracking-[0.16em] uppercase text-[#777777] hover:text-[#FFB7C5] cursor-pointer"
           >
             ALL WORK ↗
           </button>

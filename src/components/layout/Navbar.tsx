@@ -25,6 +25,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const isActive = (item: { route: RoutePath; matchPrefix?: string }) => {
     if (item.matchPrefix) return currentRoute.startsWith(item.matchPrefix);
     return currentRoute === item.route;
@@ -37,15 +46,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 h-[72px] border-b transition-[background-color,border-color] duration-300 ${
         scrolled
-          ? 'h-[66px] bg-[#0A0A0A]/94 border-white/10 backdrop-blur-lg'
-          : 'h-[76px] bg-[#0A0A0A]/78 border-white/[0.07] backdrop-blur-lg'
+          ? 'bg-[#0A0A0A] border-white/10'
+          : 'bg-[#0A0A0A]/96 border-white/[0.07]'
       }`}
     >
       <nav
         aria-label="Main navigation"
-        className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto h-full flex items-center justify-between gap-6"
+        className="site-container h-full flex items-center justify-between gap-6"
       >
         <button
           type="button"
@@ -70,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 type="button"
                 onClick={() => handleLinkClick(item.route)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative text-[12px] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                className={`group relative min-h-[44px] flex items-center text-[12px] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   active ? 'text-[#EDEDED]' : 'text-[#AAAAAA] hover:text-[#EDEDED]'
                 }`}
               >
@@ -89,18 +98,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <button
             type="button"
             onClick={() => handleLinkClick('/contact')}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[38px] sm:min-h-[40px] px-4 border border-white/[0.23] rounded-full bg-white/[0.025] text-[#EDEDED] text-[11px] font-medium whitespace-nowrap transition-all duration-300 hover:bg-white/[0.085] hover:border-white/[0.46] hover:-translate-y-[1px] cursor-pointer"
+            className="studio-button"
           >
-            <span>Let&apos;s talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Start a project</span>
+            <span className="sm:hidden">Contact</span>
+            <ArrowUpRight className="hidden sm:block w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             aria-expanded={mobileOpen}
+            aria-controls="mobile-primary-navigation"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden w-[40px] h-[40px] grid place-items-center rounded-full border border-[#262626] text-[#EDEDED] cursor-pointer"
+            className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-[#262626] text-[#EDEDED] cursor-pointer"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -108,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden absolute top-full inset-x-0 bg-[#0A0A0A]/98 border-b border-[#262626] px-5 py-3 flex flex-col">
+        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="md:hidden absolute top-full inset-x-0 bg-[#0A0A0A] border-b border-[#262626] px-5 py-3 flex flex-col">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
@@ -127,11 +138,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <button
             type="button"
             onClick={() => handleLinkClick('/contact')}
-            className="mt-4 mb-2 py-3 px-4 rounded-full border border-white/25 text-center text-[12px] text-[#EDEDED] cursor-pointer"
+            className="mt-4 mb-2 studio-button"
           >
-            Start a project ↗
+            Start a project
           </button>
-        </div>
+        </nav>
       )}
     </header>
   );

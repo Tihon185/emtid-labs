@@ -69,7 +69,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ kind, onNavigate }) => {
         </div>
 
         <span className="eyebrow-rule">{doc.eyebrow}</span>
-        <h1 className="font-display font-medium text-[clamp(44px,6vw,78px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
+        <h1 className="font-display font-medium text-[clamp(40px,6vw,78px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
           {doc.title}
         </h1>
         <p className="mt-5 text-[14px] leading-[1.9] text-[#999999] max-w-[600px]">{doc.intro}</p>

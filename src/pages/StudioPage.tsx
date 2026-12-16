@@ -12,7 +12,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
     <div>
       {/* Page Hero */}
       <section className="pt-36 sm:pt-40 pb-16 sm:pb-20 border-b border-[#262626] bg-[radial-gradient(ellipse_58%_50%_at_78%_12%,rgba(225,220,216,0.035),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -22,20 +22,20 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           </div>
 
           <span className="eyebrow-rule">About EMTID Labs</span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Small by choice.
             <br />
             <span className="outline-stroke">Built to care.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            EMTID Labs is an independent software and design practice founded by {STUDIO_INFO.founder}. We build digital products with the focus and taste usually lost inside large agencies.
+            EMTID Labs is an independent product studio founded by {STUDIO_INFO.founder}. It works directly with founders and small teams to shape and build websites, mobile apps, and practical AI integrations.
           </p>
         </div>
       </section>
 
       {/* Origin Grid */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-24 items-start">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-24 items-start">
           <div>
             <span className="eyebrow-rule">01 — Why the studio exists</span>
             <h2 className="font-display font-medium text-[clamp(38px,5.4vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
@@ -59,13 +59,13 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Giant Editorial Quote Band */}
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="max-w-[880px] ml-auto mt-20 pt-9 border-t border-[#353535]">
             <span className="block font-mono text-[9px] tracking-[0.15em] uppercase text-[#777777]">
               STUDIO THESIS
             </span>
             <p className="mt-5 font-display font-medium text-[clamp(24px,3.6vw,42px)] leading-[1.15] tracking-[-0.045em] text-[#DEDEDE]">
-              “You never hand off your product vision to a junior subcontractor. The person scoping the architecture writes the code and tunes the details.”
+              “You stay close to the person shaping the scope, building the product, and refining the details.”
             </p>
           </div>
         </div>
@@ -73,7 +73,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
       {/* Studio Principles */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">02 — Operating principles</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-10">
             How we decide what ships.
@@ -91,19 +91,19 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
                 num: '02',
                 title: 'Tactile craft as a conversion advantage',
                 detail:
-                  'Distinctive typography, crisp WebGL 3D accents, and responsive physics build immediate credibility with buyers and investors.',
+                  'A clear visual system, considered interaction, and purposeful motion help a product communicate its value and feel coherent.',
               },
               {
                 num: '03',
-                title: 'Native performance standards',
+                title: 'Fit-for-purpose engineering',
                 detail:
-                  'From Jetpack Compose offline reliability to 60fps browser shaders, technical smoothness is treated as a core UX requirement.',
+                  'The technology is chosen to fit the product: maintainable interfaces, dependable data flows, and performance appropriate to the user's real task.',
               },
               {
                 num: '04',
-                title: 'Direct senior cadence',
+                title: 'Direct founder collaboration',
                 detail:
-                  'Async clarity, real staging previews every few days, and honest technical trade-offs—no padded timelines.',
+                  'Direct communication, agreed review points, visible progress, and honest trade-offs throughout the engagement.',
               },
             ].map((item) => (
               <div
@@ -125,7 +125,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
       {/* Working Boundaries CTA */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-[radial-gradient(ellipse_55%_100%_at_20%_50%,rgba(255,255,255,0.028),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_0.85fr] gap-10 items-end">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1fr_0.85fr] gap-10 items-end">
           <div>
             <span className="eyebrow-rule">03 — Availability</span>
             <h2 className="font-display font-medium text-[clamp(40px,6vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
@@ -137,14 +137,14 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
           <div className="space-y-4 text-[12px] leading-[1.9] text-[#999999]">
             <p>
-              We intentionally take on only one or two external partner builds per sprint window so every client receives founder-level speed and focus.
+              Project availability is agreed before work begins. The scope, responsibilities, milestones, and communication rhythm are made clear before implementation starts.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
+              className="studio-button"
             >
-              <span>Check current sprint availability</span>
+              <span>Discuss a project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

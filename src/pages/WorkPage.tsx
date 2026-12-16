@@ -9,7 +9,7 @@ interface WorkPageProps {
   onNavigate: (route: RoutePath) => void;
 }
 
-type FilterKey = 'all' | 'android' | 'ai';
+type FilterKey = 'all' | 'android' | 'concepts';
 
 export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
   const [filter, setFilter] = useState<FilterKey>('all');
@@ -19,14 +19,14 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
   const vitalis = PRODUCTS.find((p) => p.id === 'vitalis')!;
 
   const showAmp = filter === 'all' || filter === 'android';
-  const showZenith = filter === 'all' || filter === 'ai';
-  const showVitalis = filter === 'all' || filter === 'android' || filter === 'ai';
+  const showZenith = filter === 'all' || filter === 'concepts';
+  const showVitalis = filter === 'all' || filter === 'concepts';
 
   return (
     <div>
       {/* Page Hero */}
       <section className="pt-36 sm:pt-40 pb-16 sm:pb-20 border-b border-[#262626] bg-[radial-gradient(ellipse_58%_50%_at_78%_12%,rgba(225,220,216,0.035),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -36,29 +36,30 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
           </div>
 
           <span className="eyebrow-rule">Selected work &amp; studio labs</span>
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
+          <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Products shaped
             <br />
             <span className="outline-stroke">for daily use.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
-            Every studio initiative is engineered end-to-end—testing real-world mobile ergonomics, low-latency offline persistence, and calm AI architectures.
+            This portfolio shows products being explored and built inside the studio. Their current stage is labelled clearly, so concepts and prototypes are not mistaken for launched client work.
           </p>
 
           {/* Architectural Filter Bar */}
           <div className="mt-10 flex flex-wrap items-center gap-2">
             {(
               [
-                { key: 'all', label: 'All Flagships (03)' },
-                { key: 'android', label: 'Native Android & Kotlin' },
-                { key: 'ai', label: 'Applied AI & Focus' },
+                { key: 'all', label: 'All projects (03)' },
+                { key: 'android', label: 'Android' },
+                { key: 'concepts', label: 'Product concepts' },
               ] as const
             ).map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setFilter(tab.key)}
-                className={`px-4 py-2 font-mono text-[10px] tracking-[0.12em] uppercase border rounded-[2px] transition-colors cursor-pointer ${
+                aria-pressed={filter === tab.key}
+                className={`min-h-[44px] px-4 py-2 font-mono text-[10px] tracking-[0.12em] uppercase border rounded-[2px] transition-colors cursor-pointer ${
                   filter === tab.key
                     ? 'border-[#FFB7C5]/70 bg-[#FFB7C5]/10 text-[#EDEDED]'
                     : 'border-[#2E2E2E] text-[#888888] hover:text-[#EDEDED] hover:border-[#4A4A4A]'
@@ -73,7 +74,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
 
       {/* Featured & Secondary Portfolio Index */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto space-y-14">
+        <div className="site-container space-y-14">
           {showAmp && (
             <article className="group">
               <button
@@ -89,7 +90,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                 <div className="relative z-10 h-full min-h-[340px] sm:min-h-[440px] p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/75 pointer-events-none">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-white/80">
-                      01 / FLAGSHIP · {amp.platform}
+                      01 / IN-HOUSE PRODUCT · {amp.stage}
                     </span>
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#C8FF00]">
                       INTERACTIVE STUDY AVAILABLE ↗
@@ -116,9 +117,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(amp.route)}
-                  className="shrink-0 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#383838] text-[11px] text-[#EDEDED] hover:border-[#C8FF00] hover:text-[#C8FF00] transition-colors cursor-pointer"
+                  className="studio-button shrink-0"
                 >
-                  <span>Open study</span>
+                  <span>View project</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -158,9 +159,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(zenith.route)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#A89BFF] transition-colors cursor-pointer"
+                    className="mt-4 studio-button"
                   >
-                    <span>Explore focus architecture</span>
+                    <span>View project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -199,9 +200,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(vitalis.route)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#DFA16F] transition-colors cursor-pointer"
+                    className="mt-4 studio-button"
                   >
-                    <span>Explore habit model</span>
+                    <span>View project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -213,7 +214,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
 
       {/* Engineering Principles Index */}
       <section className="py-20 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">Engineering standard</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.6vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-10">
             What carries over to your build.
@@ -223,21 +224,21 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             {[
               {
                 num: '01',
-                title: 'Sub-frame native responsiveness',
+                title: 'Clear, task-led mobile interaction',
                 detail:
-                  'Zero bloated cross-platform lag. Offline-first persistence, crisp spring physics, and gesture-driven UI designed for one-handed speed.',
+                  'We focus on the main task first: readable information, understandable controls, and a flow that does not make everyday actions feel like work.',
               },
               {
                 num: '02',
-                title: 'Interactive WebGL & 3D differentiation',
+                title: 'Web experiences with a point of view',
                 detail:
-                  'Custom shaders and procedural geometry integrated seamlessly into your brand palette—no cookie-cutter SaaS hero illustrations.',
+                  'A considered visual system, responsive layout, and purposeful motion. 3D is used when it strengthens the story rather than as decoration.',
               },
               {
                 num: '03',
-                title: 'Grounded, quiet AI automation',
+                title: 'AI that fits the workflow',
                 detail:
-                  'Structured LLM pipelines that eliminate data-entry drudgery while remaining inspectable, fast, and cost-predictable.',
+                  'Integrations and automations are planned around the actual process, with clear outputs, review points, and sensible failure handling.',
               },
             ].map((row) => (
               <div
