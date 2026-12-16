@@ -95,15 +95,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/contact')}
-            className="studio-button studio-button--nav"
-          >
-            <span className="hidden sm:inline">Start a project</span>
-            <span className="sm:hidden">Contact</span>
-            <ArrowUpRight className="hidden sm:block w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          <div className="hidden md:block">
+            <button
+              type="button"
+              onClick={() => handleLinkClick('/contact')}
+              className="studio-button"
+            >
+              <span>Start a project</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
 
           <button
             type="button"
