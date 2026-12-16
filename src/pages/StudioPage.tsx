@@ -28,7 +28,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
             <span className="outline-stroke">Built to care.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            EMTID Labs is an independent software and design practice founded by {STUDIO_INFO.founder}. We build digital products with the focus and taste usually lost inside large agencies.
+            EMTID Labs is an independent product studio founded by {STUDIO_INFO.founder}. It works directly with founders and small teams to shape and build websites, mobile apps, and practical AI integrations.
           </p>
         </div>
       </section>
@@ -91,19 +91,19 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
                 num: '02',
                 title: 'Tactile craft as a conversion advantage',
                 detail:
-                  'Distinctive typography, crisp WebGL 3D accents, and responsive physics build immediate credibility with buyers and investors.',
+                  'A clear visual system, considered interaction, and purposeful motion help a product communicate its value and feel coherent.',
               },
               {
                 num: '03',
-                title: 'Native performance standards',
+                title: 'Fit-for-purpose engineering',
                 detail:
-                  'From Jetpack Compose offline reliability to 60fps browser shaders, technical smoothness is treated as a core UX requirement.',
+                  'The technology is chosen to fit the product: maintainable interfaces, dependable data flows, and performance appropriate to the user's real task.',
               },
               {
                 num: '04',
-                title: 'Direct senior cadence',
+                title: 'Direct founder collaboration',
                 detail:
-                  'Async clarity, real staging previews every few days, and honest technical trade-offs—no padded timelines.',
+                  'Direct communication, agreed review points, visible progress, and honest trade-offs throughout the engagement.',
               },
             ].map((item) => (
               <div
@@ -137,14 +137,14 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
           <div className="space-y-4 text-[12px] leading-[1.9] text-[#999999]">
             <p>
-              We intentionally take on only one or two external partner builds per sprint window so every client receives founder-level speed and focus.
+              Project availability is agreed before work begins. The scope, responsibilities, milestones, and communication rhythm are made clear before implementation starts.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
+              className="studio-button"
             >
-              <span>Check current sprint availability</span>
+              <span>Discuss a project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
