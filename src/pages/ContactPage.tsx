@@ -87,7 +87,7 @@ export const ContactPage: React.FC = () => {
 
           <a
             href={`mailto:${STUDIO_INFO.email}`}
-            className="inline-block mt-4 font-display text-[20px] sm:text-[24px] font-medium text-[#E5E3E1] underline decoration-[#555555] underline-offset-8 hover:text-white hover:decoration-[#FFB7C5] transition-colors"
+            className="inline-flex min-h-[44px] items-center mt-4 font-display text-[20px] sm:text-[24px] font-medium text-[#E5E3E1] underline decoration-[#555555] underline-offset-8 hover:text-white hover:decoration-[#FFB7C5] transition-colors"
           >
             {STUDIO_INFO.email}
           </a>
