@@ -117,7 +117,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section aria-label="Studio details" className="border-y border-[#262626] py-4 bg-[#0A0A0A]">
         <div className="site-container flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
           <span>EMTID LABS / INDEPENDENT PRODUCT STUDIO</span>
-          <a href="#statement" className="text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors">
+          <a href="#work" className="text-[#AAAAAA] hover:text-[#FFB7C5] transition-colors">
             SCROLL TO EXPLORE ↓
           </a>
           <span className="hidden sm:inline">STRATEGY · 3D WEB · ANDROID · APPLIED AI</span>
@@ -125,7 +125,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 01. Product Portfolio */}
-      <section className="py-24 sm:py-28">
+      <section id="work" className="py-24 sm:py-28">
         <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
