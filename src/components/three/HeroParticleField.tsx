@@ -294,8 +294,8 @@ export const HeroParticleField: React.FC = () => {
     const renderFrame = () => {
       if (disposed || contextLost || !pageVisible || !isVisible) return;
 
-      const elapsed = clock.getElapsedTime();
       const delta = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
       for (let i = 0; i < TRAIL_LENGTH; i++) {
         pointerTrail[i].z += delta;
       }
