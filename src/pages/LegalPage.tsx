@@ -12,11 +12,11 @@ const LEGAL_COPY = {
     eyebrow: 'Legal / Privacy',
     title: 'Privacy policy',
     intro:
-      'EMTID Labs collects only the information you explicitly choose to share when contacting the studio.',
+      'You choose what information you share with the studio. The contact form prepares an email draft in your email app; it does not submit data to EMTID Labs by itself.',
     sections: [
       {
-        heading: 'Direct inquiries',
-        body: `Messages sent to ${STUDIO_INFO.email} or prepared through the contact brief builder are processed solely to evaluate and respond to your project request.`,
+        heading: 'Contact brief builder',
+        body: `The contact brief builder runs in your browser. Details entered there are used to prepare an email draft addressed to ${STUDIO_INFO.email}; the form itself does not send or store those details on EMTID Labs servers. If you choose to send the email from your email app, the studio receives the message and uses the information only to review and respond to your inquiry.`,
       },
       {
         heading: 'No third-party ad brokers',
