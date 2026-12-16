@@ -197,11 +197,11 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'CLEAR SCOPE',
     idealFor: 'Founders who need to validate an idea before committing to a full build',
     description:
-      'Work through the problem, target user, core flow, and first-release boundaries. Depending on the project, the outcome can be a product brief, clickable prototype, or a practical build plan.',
+      'We start with the actual problem, who it affects, and which part is worth solving first. I help turn that into a clear brief and a realistic first-release scope.',
     outcomes: [
-      'A focused product definition',
-      'Prioritized first-release scope',
-      'Prototype or technical direction',
+      'A clear product brief',
+      'Priorities for the first release',
+      'A prototype or practical build plan',
     ],
   },
   {
@@ -211,10 +211,10 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'PROJECT DELIVERY',
     idealFor: 'Small teams ready to launch a website, Android app, or focused digital product',
     description:
-      'Design and build the agreed experience with clear milestones and regular reviews. The scope, dependencies, and delivery plan are set before implementation begins.',
+      'I design and build the agreed website or product in clear stages. You see the work as it takes shape, give feedback early, and get a working build plus a clear handover.',
     outcomes: [
-      'A defined and documented scope',
-      'Design and implementation in one workflow',
+      'Scope and milestones agreed upfront',
+      'Design and development in one workflow',
       'Testing, deployment, and handover',
     ],
   },
@@ -225,11 +225,11 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'CONTINUOUS WORK',
     idealFor: 'Teams that need help improving an existing product after launch',
     description:
-      'Continue with feature development, interface improvements, integrations, or technical refinement through an agreed set of priorities and working capacity.',
+      'Once the first version is live, I can help with the next useful improvements: new features, integrations, interface fixes, or technical cleanup.',
     outcomes: [
-      'A shared, prioritized backlog',
-      'Incremental improvements and releases',
-      'Direct communication with the builder',
+      'A prioritized list of next steps',
+      'Small, reviewable improvements',
+      'A direct line to the person building',
     ],
   },
 ];
