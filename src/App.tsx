@@ -1,4 +1,4 @@
-import { Component, ErrorInfo, ReactNode, useEffect, useState } from 'react';
+import { Component, ErrorInfo, ReactNode, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { CapabilitiesPage } from './pages/CapabilitiesPage';
@@ -79,11 +79,13 @@ function getInitialRoute(): RoutePath {
 export default function App() {
   const [route, setRoute] = useState<RoutePath>(getInitialRoute);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   const navigate = (nextRoute: RoutePath) => {
     setRoute(nextRoute);
     window.location.hash = nextRoute === '/' ? '' : nextRoute;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   useEffect(() => {
@@ -113,11 +115,45 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [route]);
 
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main || !('IntersectionObserver' in window)) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const targets = Array.from(main.querySelectorAll<HTMLElement>('section > div'));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+    );
+
+    targets.forEach((element, index) => {
+      element.classList.add('section-reveal');
+      element.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
+      observer.observe(element);
+    });
+
+    return () => {
+      observer.disconnect();
+      targets.forEach((element) => {
+        element.classList.remove('section-reveal', 'is-visible');
+        element.style.removeProperty('--reveal-delay');
+      });
+    };
+  }, [route]);
+
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-[#EDEDED] relative flex flex-col">
       <div
         aria-hidden="true"
-        className="fixed top-0 left-0 h-[2px] z-[60] bg-gradient-to-r from-[#EDEDED] to-[#FFB7C5] pointer-events-none"
+        className="fixed top-0 left-0 h-[2px] z-[60] bg-[#FFB7C5] pointer-events-none"
         style={{ width: `${scrollProgress}%` }}
       />
 
@@ -128,7 +164,7 @@ export default function App() {
 
       <Navbar currentRoute={route} onNavigate={navigate} />
 
-      <main className="flex-1">
+      <main ref={mainRef} className="flex-1">
         <ViewErrorBoundary onReset={() => navigate('/')}>
           {route === '/' && <HomePage onNavigate={navigate} />}
           {route === '/work' && <WorkPage onNavigate={navigate} />}
