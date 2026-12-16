@@ -35,6 +35,7 @@ export const ContactPage: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const compiledBrief = [
@@ -227,12 +228,34 @@ export const ContactPage: React.FC = () => {
             />
           </div>
 
+          <label className="flex items-start gap-3 text-[11px] leading-[1.75] text-[#8F8F8F] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={privacyAcknowledged}
+              onChange={(e) => setPrivacyAcknowledged(e.target.checked)}
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#FFB7C5] cursor-pointer"
+            />
+            <span>
+              I have read the{' '}
+              <a
+                href="#/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#EDEDED] underline decoration-[#777777] underline-offset-4 hover:decoration-[#FFB7C5] transition-colors"
+              >
+                Privacy Policy
+              </a>
+              {' '}and understand that this form prepares an email draft for me to review and send.
+            </span>
+          </label>
+
           {error && <p role="alert" className="text-[11px] text-[#FFB7C5]">{error}</p>}
 
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="submit"
-              className="studio-button flex-1"
+              className="studio-button"
             >
               Prepare email draft
             </button>
