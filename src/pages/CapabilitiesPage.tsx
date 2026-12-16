@@ -134,7 +134,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="studio-button shrink-0" aria-label="Inquire about this capability"
+                className="studio-icon-button shrink-0" aria-label="Inquire about this capability"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
