@@ -133,7 +133,12 @@ const FRAGMENT_SHADER = /* glsl */ `
       spectrum += spectralColors[i] * (rayCore + rayEdge);
     }
 
-    vec3 lightField = incoming + spectrum;
+    float edgeFade =
+      smoothstep(-aspect, -aspect + 0.24, uv.x) *
+      (1.0 - smoothstep(aspect - 0.24, aspect, uv.x)) *
+      smoothstep(-1.0, -0.78, uv.y) *
+      (1.0 - smoothstep(0.78, 1.0, uv.y));
+    vec3 lightField = (incoming + spectrum) * edgeFade;
 
     // Raymarch the optical assembly.
     vec3 ro = vec3(0.0, 0.0, 3.85);
@@ -153,7 +158,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     }
 
     if (!hit) {
-      gl_FragColor = vec4(background + lightField, 1.0);
+      float lightAlpha = clamp(max(max(lightField.r, lightField.g), lightField.b), 0.0, 0.92);
+      gl_FragColor = vec4(background + lightField, lightAlpha);
       return;
     }
 
