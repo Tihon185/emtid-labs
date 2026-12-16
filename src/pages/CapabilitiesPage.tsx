@@ -44,7 +44,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
     <div>
       {/* Page Hero */}
       <section className="pt-36 sm:pt-40 pb-16 sm:pb-20 border-b border-[#262626] bg-[radial-gradient(ellipse_58%_50%_at_78%_12%,rgba(225,220,216,0.035),transparent_72%)]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777] mb-6">
             <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#EDEDED] cursor-pointer">
               Home
@@ -67,7 +67,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
 
       {/* Interactive Discipline Ledger + 3D Constellation */}
       <section className="py-20 sm:py-24">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-start">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-start">
           <div>
             <div className="border-t border-[#353535]">
               {CAPABILITIES.map((cap) => {
@@ -145,7 +145,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
 
       {/* Process Line */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <span className="eyebrow-rule">Execution rhythm</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
             From zero to live in four steps.
@@ -174,7 +174,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
 
       {/* Engagement Fit */}
       <section className="py-20 sm:py-24 border-t border-[#262626]">
-        <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
+        <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <span className="eyebrow-rule">Ways to engage</span>
