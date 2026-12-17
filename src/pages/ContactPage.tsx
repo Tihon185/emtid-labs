@@ -4,9 +4,11 @@ import { STUDIO_INFO } from '../data/studioData';
 
 const SCOPES = [
   'Prototype Sprint',
-  'Native Android App',
-  'AI & Business Automation',
   'Website / Web App',
+  'Native Android App',
+  'Applied AI Product',
+  '3D Web Flagship',
+  'AI & Business Automation',
 ] as const;
 
 const TIMELINES = ['2 Weeks', '4–8 Weeks', 'Ongoing Partner'] as const;
