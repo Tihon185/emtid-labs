@@ -49,9 +49,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
           <div className="mt-10 flex flex-wrap items-center gap-2">
             {(
               [
-                { key: 'all', label: 'All Flagships (03)' },
-                { key: 'android', label: 'Native Android & Kotlin' },
-                { key: 'ai', label: 'Applied AI & Focus' },
+                { key: 'all', label: 'All Projects (03)' },
+                { key: 'android', label: 'Android Apps' },
+                { key: 'ai', label: 'AI & Productivity' },
               ] as const
             ).map((tab) => (
               <button
