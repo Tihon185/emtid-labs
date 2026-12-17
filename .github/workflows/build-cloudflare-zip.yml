@@ -16,6 +16,7 @@ jobs:
       - name: Check out the site version to package
         uses: actions/checkout@v4
         with:
+          # Keep the deploy artifact tied to the reviewed studio source branch.
           ref: studio/lead-focused-refresh-clean
 
       - name: Set up Bun
