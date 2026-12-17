@@ -21,14 +21,14 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
             <span className="text-[#A3A3A3]">Studio</span>
           </div>
 
-          <span className="eyebrow-rule">About EMTID Labs</span>
+          <span className="eyebrow-rule">Who we are</span>
           <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
-            Small by choice.
+            A small studio.
             <br />
-            <span className="outline-stroke">Built to care.</span>
+            <span className="outline-stroke">Hands-on by design.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            EMTID Labs is an independent software and design practice founded by {STUDIO_INFO.founder}. We build digital products with the focus and taste usually lost inside large agencies.
+            EMTID Labs is an independent software studio founded by {STUDIO_INFO.founder}. We design and build websites, mobile apps and practical AI tools — keeping the team small, communication direct and the work close to the problem.
           </p>
         </div>
       </section>
@@ -39,16 +39,16 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           <div>
             <span className="eyebrow-rule">01 — Why the studio exists</span>
             <h2 className="font-display font-medium text-[clamp(38px,5.4vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
-              Design and code belong in the <span className="text-[#C8C3C0]">same hands.</span>
+              Start with the problem. <span className="text-[#C8C3C0]">Build around people.</span>
             </h2>
           </div>
 
           <div className="space-y-5 text-[13px] leading-[1.95] text-[#999999]">
             <p>
-              Too many products break in the handoff between a slide deck and a repository. Visual polish gets simplified away, interaction details feel rushed, and the original user insight gets buried under unnecessary features.
+              We started EMTID Labs because software should make a task easier, not become another task to figure out. Too often, products grow complicated before they become useful. We prefer to understand the problem first and build only what helps solve it.
             </p>
             <p>
-              EMTID Labs keeps strategy, interface craft, 3D web architecture, and native mobile engineering tightly unified—whether we are shipping our own products like Amp or partnering directly with founders on a flagship launch.
+              We keep product thinking, design and development connected. That applies to our own work — including Amp, our completed workout diary — and to the projects we build with founders and small teams.
             </p>
 
             <div className="pt-5 mt-8 border-t border-[#353535] flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
@@ -65,7 +65,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
               STUDIO THESIS
             </span>
             <p className="mt-5 font-display font-medium text-[clamp(24px,3.6vw,42px)] leading-[1.15] tracking-[-0.045em] text-[#DEDEDE]">
-              “You never hand off your product vision to a junior subcontractor. The person scoping the architecture writes the code and tunes the details.”
+              “The person who understands the problem should stay close to the product while it’s being made. That’s how small decisions stay sensible and the finished thing still solves the original problem.”
             </p>
           </div>
         </div>
@@ -76,34 +76,34 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
         <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
           <span className="eyebrow-rule">02 — Operating principles</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-10">
-            How we decide what ships.
+            What guides the work.
           </h2>
 
           <div className="border-t border-[#353535]">
             {[
               {
                 num: '01',
-                title: 'First-principles scoping',
+                title: 'Start with the task',
                 detail:
-                  'We identify the single highest-value loop first and cut everything that dilutes clarity or delays market feedback.',
+                  'We ask what the person actually needs to do, then decide what belongs in the first useful version — and what can wait.',
               },
               {
                 num: '02',
-                title: 'Tactile craft as a conversion advantage',
+                title: 'Make the interface clear',
                 detail:
-                  'Distinctive typography, crisp WebGL 3D accents, and responsive physics build immediate credibility with buyers and investors.',
+                  'We care about clear screens, readable content and interactions that feel natural. Motion and 3D belong where they help explain or improve the experience.',
               },
               {
                 num: '03',
-                title: 'Native performance standards',
+                title: 'Build for everyday use',
                 detail:
-                  'From Jetpack Compose offline reliability to 60fps browser shaders, technical smoothness is treated as a core UX requirement.',
+                  'A product has to work outside a presentation: on an ordinary phone, with an ordinary connection, during the moments people need it.',
               },
               {
                 num: '04',
-                title: 'Direct senior cadence',
+                title: 'Keep communication direct',
                 detail:
-                  'Async clarity, real staging previews every few days, and honest technical trade-offs—no padded timelines.',
+                  'We share progress, explain trade-offs and raise problems early. You should know what’s happening without having to chase updates.',
               },
             ].map((item) => (
               <div
@@ -137,14 +137,14 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
           <div className="space-y-4 text-[12px] leading-[1.9] text-[#999999]">
             <p>
-              We intentionally take on only one or two external partner builds per sprint window so every client receives founder-level speed and focus.
+              We keep the number of active projects manageable. It gives us room to stay involved, pay attention to details and give each build the time it needs.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
               className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
             >
-              <span>Check current sprint availability</span>
+              <span>Talk through a project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -5,24 +5,24 @@ import { STUDIO_INFO } from '../data/studioData';
 const SCOPES = [
   'Prototype Sprint',
   'Native Android App',
-  'Applied AI Product',
-  '3D Web Flagship',
+  'AI & Business Automation',
+  'Website / Web App',
 ] as const;
 
 const TIMELINES = ['2 Weeks', '4–8 Weeks', 'Ongoing Partner'] as const;
 
 const FAQS = [
   {
-    q: 'How fast can we start and see first results?',
-    a: 'We kick off within days of scoping alignment. Most Prototype Sprints deliver clickable/interactive artifacts in 10–14 days, and full v1 builds ship in 4–8 weeks.',
+    q: 'How long does a typical project take?',
+    a: 'A focused prototype usually takes 1–2 weeks. A scoped product build often takes 4–8 weeks. We’ll give you a realistic timeline after understanding what needs to be done.',
   },
   {
     q: 'Do you handle both design and production code?',
-    a: 'Yes. Design systems, 3D WebGL scenes, React interfaces, and native Kotlin/Jetpack Compose engineering happen together in-house—no external handoffs.',
+    a: 'Yes. We can take care of the interface and the implementation, so the design is shaped around what the product actually needs to do. We also work with existing products when a full rebuild isn’t necessary.',
   },
   {
     q: 'What does an engagement typically cost?',
-    a: 'Two-week sprints and scoped MVP builds are fixed-price based on clearly defined deliverables, so you have total budget certainty before committing.',
+    a: 'We price work around an agreed scope. Before starting, we outline what’s included, what isn’t and what might change the estimate.',
   },
 ];
 
@@ -77,12 +77,12 @@ export const ContactPage: React.FC = () => {
         <div>
           <span className="eyebrow-rule">Start a project · {STUDIO_INFO.availability}</span>
           <h1 className="font-display font-medium text-[clamp(48px,8vw,104px)] leading-[0.88] tracking-[-0.075em] text-[#EDEDED] mt-5">
-            Let&apos;s scope
+            Tell us what
             <br />
-            <span className="outline-stroke">your build.</span>
+            <span className="outline-stroke">you’re working on.</span>
           </h1>
           <p className="mt-6 max-w-[460px] text-[13px] leading-[1.9] text-[#999999]">
-            Share what you are launching or rebuilding. You will receive a direct founder reply within 24 hours with a clear architectural perspective and timeline.
+            Tell us what you’re trying to build, what you already have and what needs to work better. We’ll read it ourselves and reply with an honest view of the next sensible step.
           </p>
 
           <a
@@ -261,7 +261,7 @@ export const ContactPage: React.FC = () => {
           )}
 
           <p className="text-[10px] leading-[1.7] text-[#777777]">
-            No automated sales funnels. Every message goes directly to {STUDIO_INFO.founder} at {STUDIO_INFO.email}.
+            No automated sales funnel. Your message goes straight to the studio inbox, and we’ll take it from there.
           </p>
         </form>
       </div>

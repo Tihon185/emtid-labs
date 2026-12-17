@@ -35,14 +35,14 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             <span className="text-[#A3A3A3]">Work</span>
           </div>
 
-          <span className="eyebrow-rule">Selected work &amp; studio labs</span>
+          <span className="eyebrow-rule">Selected work &amp; our own products</span>
           <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
-            Products shaped
+            Products we’ve built.
             <br />
-            <span className="outline-stroke">for daily use.</span>
+            <span className="outline-stroke">Work still in progress.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
-            Every studio initiative is engineered end-to-end—testing real-world mobile ergonomics, low-latency offline persistence, and calm AI architectures.
+            Here are the products we’ve finished and the ones we’re still developing. We show the work as it is, including the thinking and decisions behind each product.
           </p>
 
           {/* Architectural Filter Bar */}
@@ -92,7 +92,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                       01 / FLAGSHIP · {amp.platform}
                     </span>
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#C8FF00]">
-                      INTERACTIVE STUDY AVAILABLE ↗
+                      PRODUCT BUILD COMPLETE ↗
                     </span>
                   </div>
                   <div className="font-display font-medium text-[clamp(62px,11vw,140px)] leading-[0.8] tracking-[-0.085em] text-[#C8FF00]">
@@ -118,7 +118,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate(amp.route)}
                   className="shrink-0 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#383838] text-[11px] text-[#EDEDED] hover:border-[#C8FF00] hover:text-[#C8FF00] transition-colors cursor-pointer"
                 >
-                  <span>Open study</span>
+                  <span>View project</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -160,7 +160,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate(zenith.route)}
                     className="mt-4 inline-flex items-center gap-1.5 text-[11px] text-[#AAAAAA] hover:text-[#A89BFF] transition-colors cursor-pointer"
                   >
-                    <span>Explore focus architecture</span>
+                    <span>See the project</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>

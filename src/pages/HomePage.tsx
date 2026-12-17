@@ -11,7 +11,7 @@ interface HomePageProps {
 }
 
 const MANIFESTO_WORDS =
-  'We build digital products with clear intent, distinctive 3D craft, and the architectural precision founders need to win users from day one.'.split(
+  'Good software starts with a real problem. We keep the goal clear, remove unnecessary steps, and build products people can use without thinking twice.'.split(
     ' '
   );
 
@@ -58,17 +58,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="relative z-10">
             <div className="mb-8">
               <span className="eyebrow-rule">
-                Independent digital studio · {STUDIO_INFO.availability}
+                Independent software studio · {STUDIO_INFO.availability}
               </span>
             </div>
 
             <h1 className="font-display font-medium text-[clamp(54px,8.2vw,126px)] leading-[0.87] tracking-[-0.075em] text-[#F2F0EF] max-w-[820px]">
-              <span className="block">Ideas into</span>
-              <span className="block outline-stroke">sharp products.</span>
+              <span className="block">Software that</span>
+              <span className="block outline-stroke">makes sense.</span>
             </h1>
 
             <p className="mt-8 max-w-[460px] text-[14px] leading-[1.85] text-[#AAAAAA]">
-              EMTID Labs partners with founders and teams to engineer native Android apps, applied AI tools, and interactive 3D web flagships—designed to convert and built to last.
+              We’re EMTID Labs, an independent software studio. We design and build websites, mobile apps and practical AI tools. The goal is simple: make everyday tasks easier with products that are clear, fast and genuinely useful.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -86,7 +86,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('/work')}
                 className="inline-flex items-center gap-2 text-[12px] text-[#A7A7A7] hover:text-[#FFB7C5] transition-colors cursor-pointer"
               >
-                <span>Explore flagship work</span>
+                <span>See our work</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -147,7 +147,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-14 pt-8 border-t border-[#262626] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <p className="max-w-[500px] text-[13px] leading-[1.85] text-[#9A9A9A]">
-              Great digital products feel obvious—not because the engineering is simple, but because every friction point has been removed before launch.
+              A product should feel straightforward to use. Getting there takes work: clear decisions, careful engineering and attention to the small moments people repeat every day.
             </p>
             <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#777777] sm:text-right">
               Useful by nature. <span className="text-[#FFB7C5]">Precise by design.</span>
@@ -172,7 +172,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 by design<span className="text-[#FFB7C5]">.</span>
               </h2>
               <p className="mt-5 text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-                When you work with EMTID Labs, you work directly with the founder engineering and designing your product—zero account layers, zero diluted handoffs.
+                We keep the studio small on purpose. You speak directly with the person shaping and building your product, so decisions stay clear and details don’t get lost between the first brief and the finished work.
               </p>
             </div>
 
@@ -219,13 +219,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div>
               <span className="eyebrow-rule">03 — Flagship labs & proof</span>
               <h2 className="font-display font-medium text-[clamp(40px,5.8vw,74px)] leading-[0.95] tracking-[-0.065em] text-[#EDEDED] mt-4">
-                Different problems.
+                Products we’ve built.
                 <br />
-                Sharp products.
+                Ideas we’re working on.
               </h2>
             </div>
             <p className="max-w-[340px] text-[12px] leading-[1.85] text-[#8D8D8D]">
-              Our in-house products double as live engineering proofs—click into any project to test its interactive workflow and real-time 3D architecture.
+              We build some of these products ourselves. Amp is ready; Zenith and Vitalis are still in development. Each project shows a different part of our work — from everyday mobile experiences to ideas that are still taking shape.
             </p>
           </div>
 
@@ -319,7 +319,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       <span
                         className={`mt-3 inline-flex items-center gap-1.5 text-[10px] text-[#AAAAAA] transition-colors ${accentClass}`}
                       >
-                        <span>Explore direction</span>
+                        <span>See the project</span>
                         <ArrowUpRight className="w-3 h-3" />
                       </span>
                     </div>
@@ -349,13 +349,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div>
               <span className="eyebrow-rule">04 — Working together</span>
               <h2 className="font-display font-medium text-[clamp(40px,5.8vw,72px)] leading-[0.95] tracking-[-0.065em] text-[#EDEDED] mt-4">
-                Built to ship
+                A clear path
                 <br />
-                without bloat.
+                from idea to release.
               </h2>
             </div>
             <p className="max-w-[330px] text-[12px] leading-[1.85] text-[#8D8D8D]">
-              Three focused engagement paths designed for speed, direct senior ownership, and measurable product outcomes.
+              Some projects need a clear plan; others need a full build or ongoing help. These are three straightforward ways to work with us. We agree on the scope up front and keep communication direct.
             </p>
           </div>
 
@@ -392,7 +392,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-10 pt-6 border-t border-[#262626] flex flex-wrap items-center justify-between gap-4">
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
-              FROM FIRST ARCHITECTURE CALL TO LAUNCH
+              FROM FIRST CONVERSATION TO RELEASE
             </span>
             <button
               type="button"
@@ -417,7 +417,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <span className="outline-stroke">Close to the craft.</span>
             </h2>
             <p className="mt-5 max-w-[540px] text-[13px] leading-[1.85] text-[#999999]">
-              Led directly by {STUDIO_INFO.founder}. Direct senior collaboration keeps architectural context intact and shipping velocity unmistakable.
+              EMTID Labs is led by {STUDIO_INFO.founder}. You work directly with the person making the product — from the first conversation to the details that make it feel finished.
             </p>
           </div>
 
@@ -435,7 +435,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/contact')}
               className="inline-flex items-center justify-center gap-4 min-h-[48px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
             >
-              <span>Scope your project</span>
+              <span>Tell us what you’re building</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

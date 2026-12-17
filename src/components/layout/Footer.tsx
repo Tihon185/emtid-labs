@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="max-w-[280px] text-[12px] leading-[1.8] text-[#888888]">
-            Need a native Android app, an applied AI product, or a sharp 3D launch flagship? Let&apos;s scope your build.
+            Need a website, a mobile app or a workflow that could be simpler? Tell us what you’re working on. We’ll help work out what to build — and what you can leave out.
             <div>
               <button
                 type="button"
@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </button>
             <p className="text-[12px] leading-[1.8] text-[#888888] max-w-[270px]">
-              Independent by design. Thoughtful digital products, engineered for founders and built with precision.
+              We build websites, mobile apps and practical AI tools. Small studio, direct communication and careful work from the first idea to release.
             </p>
             <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#6E6E6E]">
               {STUDIO_INFO.location}
@@ -147,7 +147,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {year} EMTID Labs
           </span>
           <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-[#777777]">
-            Independent by design · Made with intent
+            A small independent software studio
           </span>
         </div>
       </div>

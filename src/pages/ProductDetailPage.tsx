@@ -92,7 +92,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
             </h2>
             <p className="text-[14px] leading-[1.9] text-[#AAAAAA]">{product.summary}</p>
             <div className="p-5 border-l border-[#666666] bg-white/[0.025] text-[12px] leading-[1.8] text-[#B0B0B0]">
-              <strong className="block text-[#EDEDED] font-medium mb-1">Client takeaway</strong>
+              <strong className="block text-[#EDEDED] font-medium mb-1">What this project demonstrates</strong>
               {product.clientProof}
             </div>
           </div>

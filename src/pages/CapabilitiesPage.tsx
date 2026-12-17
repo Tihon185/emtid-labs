@@ -12,26 +12,26 @@ interface CapabilitiesPageProps {
 const PROCESS_STEPS = [
   {
     index: '01 / DISCOVER',
-    title: 'Pinpoint the lever',
-    detail: 'Audit the market problem, sharpen the core product thesis, and cut everything that slows v1 down.',
+    title: 'Understand the problem',
+    detail: 'Understand who the product is for, what they need to do and where the current process gets in their way.',
     note: 'Week 1 · Alignment',
   },
   {
     index: '02 / ARCHITECT',
-    title: 'Shape the system',
-    detail: 'Define interaction choreography, technical stack, and visual hierarchy before production engineering begins.',
+    title: 'Plan the first version',
+    detail: 'Map the key screens and steps, decide what belongs in the first release and choose a practical technical approach.',
     note: 'Week 1–2 · Blueprint',
   },
   {
     index: '03 / ENGINEER',
-    title: 'Build with craft',
-    detail: 'Write clean Kotlin/Compose, React/WebGL, and structured AI pipelines tested continuously on real hardware.',
+    title: 'Design and build',
+    detail: 'Build the interface and the underlying functionality together, checking the experience as the product takes shape.',
     note: 'Weeks 2–7 · Execution',
   },
   {
     index: '04 / LAUNCH',
-    title: 'Ship & hand off',
-    detail: 'Production hardening, store or cloud rollout, performance telemetry, and clean documentation for your team.',
+    title: 'Prepare for real use',
+    detail: 'Test the important flows, fix rough edges and prepare the product for release or for your team to continue working on it.',
     note: 'Final Week · Release',
   },
 ];
@@ -53,14 +53,14 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <span className="text-[#A3A3A3]">Capabilities</span>
           </div>
 
-          <span className="eyebrow-rule">Studio disciplines</span>
+          <span className="eyebrow-rule">What we can help with</span>
           <h1 className="font-display font-medium text-[clamp(48px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
-            Strategy, 3D craft
+            From first idea
             <br />
-            <span className="outline-stroke">&amp; native execution.</span>
+            <span className="outline-stroke">to working software.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            Four integrated capabilities designed to take products from sharp early concept to distinctive, fast production software.
+            We help turn a clear problem into a product people can use. That might be a website, an Android app, an AI feature or a process that needs automating. We choose the simplest reliable way to build it.
           </p>
         </div>
       </section>
@@ -149,7 +149,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
         <div className="w-[min(1440px,calc(100%-40px))] sm:w-[min(1440px,calc(100%-84px))] mx-auto">
           <span className="eyebrow-rule">Execution rhythm</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
-            From zero to live in four steps.
+            A straightforward way to get from idea to release.
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -180,7 +180,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <div>
               <span className="eyebrow-rule">Ways to engage</span>
               <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4">
-                Clear scope. Fixed velocity.
+                Clear scope. Regular progress.
               </h2>
             </div>
             <button
@@ -188,7 +188,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
               onClick={() => onNavigate('/contact')}
               className="inline-flex items-center justify-center gap-4 min-h-[46px] px-6 rounded-full bg-[#E8E6E3] text-[#111111] text-[11px] font-semibold hover:bg-white transition-all cursor-pointer"
             >
-              <span>Book a scoping call</span>
+              <span>Talk through your project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

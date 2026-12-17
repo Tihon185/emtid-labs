@@ -18,33 +18,33 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'amp',
     route: '/work/amp',
     name: 'Amp',
-    tagline: 'Zero-friction training memory for serious lifters.',
+    tagline: 'A workout diary that remembers your last session.',
     category: 'Android · Kotlin & Jetpack Compose',
-    stage: 'Flagship Product',
+    stage: 'Completed Product',
     platform: 'Native Android',
     accentHex: '#C8FF00',
     summary:
-      'Amp eliminates mid-workout friction. Previous set weights, rep history, and progression targets surface automatically the instant an exercise opens—built natively in Kotlin and Jetpack Compose for sub-frame responsiveness.',
+      'Amp is a workout diary for Android. It helps people log sets quickly, see the weights and reps from their last session, review progress through training statistics and keep nutrition notes close. It is built for quick use between sets, with offline support.',
     clientProof:
-      'Demonstrates our native Android craft: offline-first local architecture, instant gesture logging, and calm typography built for bright gym lighting.',
+      'Amp is our test of everyday mobile craft: quick set logging, useful training history and an offline-first experience that stays practical in the gym.',
     highlights: [
       { label: 'Core Stack', value: 'Kotlin · Jetpack Compose · Room' },
-      { label: 'Interaction Target', value: 'Under 2 taps per logged set' },
+      { label: 'Logging Flow', value: 'Previous set visible while logging' },
       { label: 'Architecture', value: 'Offline-first · Zero network lag' },
     ],
     architecturePillars: [
       {
-        title: 'Contextual Training Memory',
+        title: 'Previous session, in view',
         detail:
           'Last session volume and top working sets sit directly inline beside current input fields—no digging through history tabs between sets.',
       },
       {
-        title: 'Tactile Compose Motion',
+        title: 'Quick set logging',
         detail:
           'Custom spring physics and haptic feedback confirm every logged set without modal popups or interrupted rest timers.',
       },
       {
-        title: 'High-Contrast Scannability',
+        title: 'Easy to read mid-workout',
         detail:
           'Tabular numerals and deliberate negative space keep weights, reps, and progression deltas legible at arm’s length.',
       },
@@ -54,13 +54,13 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'zenith',
     route: '/work/zenith',
     name: 'Zenith',
-    tagline: 'Intentional focus architecture with calm AI guardrails.',
+    tagline: 'A focus timer built around one task at a time.',
     category: 'AI & Productivity · Deep Work System',
     stage: 'In Active Development',
     platform: 'Mobile & Spatial Web',
     accentHex: '#A89BFF',
     summary:
-      'Most productivity tools create more surfaces to check. Zenith pairs a single-task focus window with adaptive AI boundary checks so deep work starts cleanly and closes with clear continuity.',
+      'Zenith is a focus timer for people who want to work on one thing at a time. It pairs a simple focus session with optional AI check-ins that help users notice distractions and return to the task — without turning work into another dashboard.',
     clientProof:
       'Showcases how we integrate LLM workflows without noisy chatboxes—turning context awareness into quiet, user-controlled focus momentum.',
     highlights: [
@@ -90,13 +90,13 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'vitalis',
     route: '/work/vitalis',
     name: 'Vitalis',
-    tagline: 'Human-centered nutrition intelligence without burnout.',
+    tagline: 'A lighter way to understand everyday nutrition.',
     category: 'Health & Habits · Applied AI',
     stage: 'Interactive Prototype',
     platform: 'Android & AI Backend',
     accentHex: '#DFA16F',
     summary:
-      'People abandon nutrition apps because weighing every gram feels punitive. Vitalis replaces obsessive micro-logging with lightweight meal capture and clear AI-assisted pattern synthesis.',
+      'Vitalis is an early nutrition-tracking concept. Instead of asking people to measure every gram, it explores a simpler way to record meals and notice everyday patterns with help from AI.',
     clientProof:
       'Illustrates our ability to turn complex health data into warm, trustworthy consumer interfaces that sustain long-term retention.',
     highlights: [
@@ -128,10 +128,10 @@ export const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'strategy',
     index: '01',
-    title: 'Product Strategy & MVP Scoping',
-    headline: 'Turn an ambitious idea into a buildable launch plan.',
+    title: 'Product Planning & MVP Scope',
+    headline: 'Know what to build before you spend on it.',
     description:
-      'Before writing production code, we sharpen the value proposition, map critical user journeys, and cut scope bloat so your first release hits the market fast and proves traction.',
+      'We help define the real user problem, the first useful version and what can wait. You get clear user flows, a realistic feature scope and a technical plan you can act on.',
     deliverables: [
       'Product Architecture & Technical Spec',
       'Lean MVP Feature Boundary',
@@ -144,10 +144,10 @@ export const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'design',
     index: '02',
-    title: 'Interface Craft & 3D Web Systems',
-    headline: 'Distinctive digital flagships that win trust on sight.',
+    title: 'Websites & Interface Design',
+    headline: 'A website that explains what you do and makes the next step clear.',
     description:
-      'Generic templates lose enterprise and consumer buyers in seconds. We design bespoke design systems, expressive editorial typography, and WebGL / Three.js 3D interactions engineered for 60fps conversion.',
+      'We design and build focused websites and product interfaces. Clear structure, responsive layouts and considered motion come first; interactive 3D is added when it helps explain the product or improve the experience.',
     deliverables: [
       'Bespoke UI/UX & Design System',
       'Interactive Three.js / WebGL 3D Scenes',
@@ -160,10 +160,10 @@ export const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'android',
     index: '03',
-    title: 'Native Android Engineering',
-    headline: 'Fast, tactile Kotlin & Jetpack Compose applications.',
+    title: 'Android App Development',
+    headline: 'Android apps made for everyday use.',
     description:
-      'We build native Android software with clean architecture, offline resilience, smooth Compose animations, and meticulous attention to everyday edge cases—from initial build to Play Store release.',
+      'We build native Android apps with Kotlin and Jetpack Compose. We pay attention to the everyday details: quick input, reliable local data, clear screens and behaviour that holds up outside a demo.',
     deliverables: [
       'Kotlin & Jetpack Compose Apps',
       'Offline-First Local Persistence',
@@ -176,10 +176,10 @@ export const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'ai',
     index: '04',
-    title: 'Applied AI Integration',
-    headline: 'Intelligent features that remove real user effort.',
+    title: 'AI & Business Automation',
+    headline: 'Let software take care of repetitive work.',
     description:
-      'Instead of bolting on generic chat drawers, we integrate structured LLM pipelines, smart capture, and semantic search directly into product workflows with strict latency and reliability guardrails.',
+      'We connect AI and automation to real workflows — from sorting information and preparing summaries to handling repetitive data entry. We start with the task and keep human review where it matters.',
     deliverables: [
       'Structured LLM & Multimodal Flows',
       'Natural-Language Capture & Parsing',
@@ -195,11 +195,11 @@ export const ENGAGEMENTS: EngagementModel[] = [
   {
     id: 'sprint',
     index: '01',
-    title: 'Concept & Prototype Sprint',
+    title: 'Idea & Prototype Sprint',
     duration: '2 Weeks',
     idealFor: 'Founders validating a new product or pitching investors',
     description:
-      'Walk away with a sharp product definition, high-craft UI direction, and an interactive prototype or 3D launch showcase ready for user testing or fundraising.',
+      'A focused engagement to define the first useful version, map the key flows and shape an interactive prototype you can put in front of users. You leave with clear next steps and a realistic plan for building v1.',
     outcomes: [
       'Validated user flows & technical architecture',
       'Interactive web or mobile prototype',
@@ -209,11 +209,11 @@ export const ENGAGEMENTS: EngagementModel[] = [
   {
     id: 'mvp',
     index: '02',
-    title: 'Zero-to-One Product Build',
+    title: 'Website or App Build',
     duration: '4–8 Weeks',
     idealFor: 'Teams ready to ship a native Android app, AI tool, or flagship site',
     description:
-      'End-to-end design and engineering handled directly by senior leadership. No junior handoffs—daily momentum from first architecture commit to production launch.',
+      'We design and build the product from the first structure to a release-ready version. Scope stays visible, progress is shared along the way and the people making the product stay close to the decisions.',
     outcomes: [
       'Production Kotlin/Compose or WebGL/React codebase',
       'Bespoke design system & motion polish',
@@ -223,11 +223,11 @@ export const ENGAGEMENTS: EngagementModel[] = [
   {
     id: 'partner',
     index: '03',
-    title: 'Embedded Product Partner',
+    title: 'Ongoing Product Support',
     duration: 'Monthly Retainer',
     idealFor: 'Growing startups needing senior design + engineering velocity',
     description:
-      'Dedicated weekly bandwidth to ship major features, integrate AI capabilities, and continuously elevate product quality alongside your internal team.',
+      'Ongoing help for teams that need to improve an existing product, add features or make a workflow work better. We agree on priorities and work through them in a steady, visible way.',
     outcomes: [
       'Direct Slack & async loom collaboration',
       'Weekly production releases & UX refinement',
@@ -238,18 +238,18 @@ export const ENGAGEMENTS: EngagementModel[] = [
 
 export const CLIENT_OUTCOMES = [
   {
-    metric: '100%',
-    label: 'Senior Founder Execution',
-    detail: 'Every pixel and architectural decision is crafted directly by Tihon Mateushuk—never outsourced to junior layers.',
+    metric: '01',
+    label: 'Direct contact',
+    detail: 'You work directly with the person planning and building the product.',
   },
   {
-    metric: '2–8 wks',
-    label: 'Idea to Shipped Product',
-    detail: 'Focused sprints eliminate agency bloat so you reach real users, pilots, or investors in weeks instead of quarters.',
+    metric: '03',
+    label: 'Ways we help',
+    detail: 'Websites, mobile apps and practical AI — chosen around the problem, not a trend.',
   },
   {
-    metric: '3',
-    label: 'In-House Flagship Labs',
-    detail: 'Amp, Zenith, and Vitalis serve as living engineering proving grounds for mobile UX, Compose, and applied AI.',
+    metric: '01',
+    label: 'One connected process',
+    detail: 'Product thinking, design and development stay connected from the first brief to release.',
   },
 ];
