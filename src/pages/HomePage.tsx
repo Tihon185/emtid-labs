@@ -199,13 +199,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="capability-ticker-track font-mono text-[10px] tracking-[0.22em] uppercase text-[#888888] gap-10">
           {[0, 1].map((loop) => (
             <div key={loop} className="flex items-center gap-10 shrink-0 pr-10">
-              <span>PRODUCT STRATEGY</span>
+              <span>WEB &amp; PRODUCT DESIGN</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFB7C5]/60" />
               <span>INTERACTIVE 3D WEB</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#A89BFF]/60" />
-              <span>NATIVE ANDROID & KOTLIN</span>
+              <span>MOBILE APPS</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF00]/60" />
-              <span>APPLIED AI WORKFLOWS</span>
+              <span>AI &amp; BUSINESS AUTOMATION</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#DFA16F]/60" />
             </div>
           ))}
