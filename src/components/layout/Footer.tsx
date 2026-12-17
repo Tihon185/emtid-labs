@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </button>
             <p className="text-[12px] leading-[1.8] text-[#888888] max-w-[270px]">
-              An independent product studio working directly with founders and small teams on websites, mobile apps, and practical AI integrations.
+              An independent software studio working with founders and small teams on websites, mobile apps, and practical AI automations.
             </p>
             <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#6E6E6E]">
               {STUDIO_INFO.location}
@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {year} EMTID Labs
           </span>
           <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-[#777777]">
-            Independent by design · Made with intent
+            Small studio · Direct collaboration
           </span>
           <nav aria-label="Legal links" className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <button type="button" onClick={() => onNavigate('/privacy')} className="footer-link">Privacy policy</button>

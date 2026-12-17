@@ -35,14 +35,14 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             <span className="text-[#A3A3A3]">Work</span>
           </div>
 
-          <span className="eyebrow-rule">Selected work &amp; studio labs</span>
+          <span className="eyebrow-rule">Our work &amp; studio projects</span>
           <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Products shaped
             <br />
             <span className="outline-stroke">for daily use.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
-            This portfolio shows products being explored and built inside the studio. Their current stage is labelled clearly, so concepts and prototypes are not mistaken for launched client work.
+            These are products from inside the studio. Amp is complete; Zenith and Vitalis are still in development. Each project page shows what exists today, not just the original idea.
           </p>
 
           {/* Architectural Filter Bar */}
@@ -93,7 +93,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                       01 / IN-HOUSE PRODUCT · {amp.stage}
                     </span>
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#C8FF00]">
-                      INTERACTIVE STUDY AVAILABLE ↗
+                      APP BUILD COMPLETE ↗
                     </span>
                   </div>
                   <div className="font-display font-medium text-[clamp(62px,11vw,140px)] leading-[0.8] tracking-[-0.085em] text-[#C8FF00]">

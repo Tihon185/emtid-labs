@@ -14,7 +14,7 @@ const TIMELINES = ['Exploring', 'Next 1–3 months', 'Flexible'] as const;
 const FAQS = [
   {
     q: 'How do we get started?',
-    a: 'We begin with a conversation about your users, goals, constraints, and current stage. If the project looks like a fit, I will outline a possible scope and next steps before you commit.',
+    a: 'We begin with a conversation about your users, goals, constraints, and current stage. If the project looks like a fit, we’ll outline a possible scope and next steps before you commit.',
   },
   {
     q: 'Can you handle both design and development?',
@@ -83,7 +83,7 @@ export const ContactPage: React.FC = () => {
             <span className="outline-stroke">your build.</span>
           </h1>
           <p className="mt-6 max-w-[460px] text-[13px] leading-[1.9] text-[#999999]">
-            Tell me what you are trying to build, who it is for, and what stage you are at. The brief is prepared in your email app for you to review and send.
+            Tell us what you are trying to build, who it is for, and what stage you are at. The brief is prepared in your email app for you to review and send.
           </p>
 
           <a
@@ -134,7 +134,7 @@ export const ContactPage: React.FC = () => {
               PROJECT BRIEF BUILDER
             </span>
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#FFB7C5]">
-              DIRECT TO FOUNDER
+              DIRECT TO STUDIO
             </span>
           </div>
 

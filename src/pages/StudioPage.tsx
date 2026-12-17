@@ -23,12 +23,12 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
           <span className="eyebrow-rule">About EMTID Labs</span>
           <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
-            Small by choice.
+            A small studio.
             <br />
-            <span className="outline-stroke">Built to care.</span>
+            <span className="outline-stroke">Close to the work.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            EMTID Labs is an independent product studio founded by {STUDIO_INFO.founder}. It works directly with founders and small teams to shape and build websites, mobile apps, and practical AI integrations.
+            EMTID Labs is an independent software studio founded by {STUDIO_INFO.founder}. We work with founders and small teams to plan and build websites, mobile apps, and practical AI automations.
           </p>
         </div>
       </section>
@@ -39,16 +39,16 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           <div>
             <span className="eyebrow-rule">01 — Why the studio exists</span>
             <h2 className="font-display font-medium text-[clamp(38px,5.4vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
-              Design and code belong in the <span className="text-[#C8C3C0]">same hands.</span>
+              Good software starts with the <span className="text-[#C8C3C0]">right problem.</span>
             </h2>
           </div>
 
           <div className="space-y-5 text-[13px] leading-[1.95] text-[#999999]">
             <p>
-              Too many products break in the handoff between a slide deck and a repository. Visual polish gets simplified away, interaction details feel rushed, and the original user insight gets buried under unnecessary features.
+              We started EMTID Labs with a simple idea: technology should make something easier, not add more steps, dashboards, or features people do not need.
             </p>
             <p>
-              EMTID Labs keeps strategy, interface craft, 3D web architecture, and native mobile engineering tightly unified—whether we are shipping our own products like Amp or partnering directly with founders on a flagship launch.
+              We keep product thinking, design, and development connected. That applies to our own products — including Amp, our completed workout diary — and to the websites, apps, and automations we build with founders and small teams.
             </p>
 
             <div className="pt-5 mt-8 border-t border-[#353535] flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
@@ -65,7 +65,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
               STUDIO THESIS
             </span>
             <p className="mt-5 font-display font-medium text-[clamp(24px,3.6vw,42px)] leading-[1.15] tracking-[-0.045em] text-[#DEDEDE]">
-              “You stay close to the person shaping the scope, building the product, and refining the details.”
+              “The work stays close to the problem — from the first conversation to the small details people notice every day.”
             </p>
           </div>
         </div>
@@ -83,13 +83,13 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
             {[
               {
                 num: '01',
-                title: 'First-principles scoping',
+                title: 'Start with the task',
                 detail:
                   'We identify the single highest-value loop first and cut everything that dilutes clarity or delays market feedback.',
               },
               {
                 num: '02',
-                title: 'Tactile craft as a conversion advantage',
+                title: 'Design should make sense',
                 detail:
                   'A clear visual system, considered interaction, and purposeful motion help a product communicate its value and feel coherent.',
               },
@@ -101,9 +101,9 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
               },
               {
                 num: '04',
-                title: 'Direct founder collaboration',
+                title: 'Keep communication direct',
                 detail:
-                  'Direct communication, agreed review points, visible progress, and honest trade-offs throughout the engagement.',
+                  'We share progress, explain trade-offs, and raise questions early. You should know what is happening without having to chase updates.',
               },
             ].map((item) => (
               <div
@@ -129,9 +129,9 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           <div>
             <span className="eyebrow-rule">03 — Availability</span>
             <h2 className="font-display font-medium text-[clamp(40px,6vw,72px)] leading-[0.94] tracking-[-0.07em] text-[#EDEDED] mt-5">
-              Selective bandwidth.
+              Small on purpose.
               <br />
-              <span className="outline-stroke">Full ownership.</span>
+              <span className="outline-stroke">Close to the work.</span>
             </h2>
           </div>
 

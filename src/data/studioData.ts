@@ -18,13 +18,13 @@ export const PRODUCTS: ProductSpec[] = [
     name: 'Amp',
     tagline: 'Log sets quickly, keep previous weights close, and see your training history in one place.',
     category: 'Fitness · Native Android',
-    stage: 'Closed beta preparation',
+    stage: 'Build complete',
     platform: 'Android · Kotlin & Jetpack Compose',
     accentHex: '#C8FF00',
     summary:
-      'I’m building Amp for people who want to train with a record, not guesswork. Log sets quickly, keep previous weights close, and use your training history and stats to see what is changing over time.',
+      'Amp is a workout diary for people who want to train with a record, not guesswork. It helps lifters log sets quickly, keep previous weights close, review progress through training statistics, and keep a nutrition list in one place. The Android build is complete.',
     clientProof:
-      'A founder-built product study in fast input, clear training history, useful statistics, and an offline-capable mobile experience.',
+      'A completed Android app built around quick set logging, useful training history, progress statistics, and offline support.',
     highlights: [
       { label: 'Core stack', value: 'Kotlin · Jetpack Compose' },
       { label: 'Product focus', value: 'Fast set logging & training history' },
@@ -58,7 +58,7 @@ export const PRODUCTS: ProductSpec[] = [
     platform: 'Digital product experiment',
     accentHex: '#A89BFF',
     summary:
-      'I’m developing Zenith around a simple routine: choose one task, stay with it for a focused session, and leave a useful note for when you return. AI only belongs if it helps with that routine instead of interrupting it.',
+      'Zenith explores a simple focus routine: choose one task, stay with it for a focused session, and leave a useful note for when you return. AI only belongs if it supports that routine instead of interrupting it.',
     clientProof:
       'A product-thinking study in narrowing a complex productivity problem into a simple, understandable core loop.',
     highlights: [
@@ -129,7 +129,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Product Strategy & MVP',
     headline: 'Know what to build first.',
     description:
-      'I help you get clear on the user, the problem, and the smallest useful first release — before time and budget go into features that can wait.',
+      'We help you get clear on the user, the problem, and the smallest useful first release — before time and budget go into features that can wait.',
     deliverables: [
       'Product brief and success criteria',
       'Core user journeys and priorities',
@@ -145,7 +145,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Websites & Web Products',
     headline: 'Make it easy to see why someone should choose you.',
     description:
-      'I design and build responsive websites and web interfaces that explain your offer clearly, load quickly, and make the next step obvious.',
+      'We design and build responsive websites and web interfaces that explain your offer clearly, load quickly, and make the next step obvious.',
     deliverables: [
       'Clear page structure and content',
       'Responsive interface and design system',
@@ -161,7 +161,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Native Android Apps',
     headline: 'Put the product in people’s hands.',
     description:
-      'I build native Android apps with Kotlin and Jetpack Compose, with straightforward flows, reliable local data, and careful handling of offline and loading states.',
+      'We build native Android apps with Kotlin and Jetpack Compose, with straightforward flows, reliable local data, and careful handling of offline and loading states.',
     deliverables: [
       'Kotlin and Jetpack Compose interfaces',
       'Navigation and core user flows',
@@ -177,7 +177,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'AI & Workflow Automation',
     headline: 'Give repetitive work back to your team.',
     description:
-      'I connect AI to specific tasks — like sorting requests, extracting details, and drafting summaries — so routine work takes less time without hiding important decisions.',
+      'We connect AI to specific tasks — like sorting requests, extracting details, and drafting summaries — so routine work takes less time without hiding important decisions.',
     deliverables: [
       'Workflow review and automation plan',
       'AI and API integration plan',
@@ -197,7 +197,7 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'CLEAR SCOPE',
     idealFor: 'Founders who need to validate an idea before committing to a full build',
     description:
-      'We start with the actual problem, who it affects, and which part is worth solving first. I help turn that into a clear brief and a realistic first-release scope.',
+      'We start with the actual problem, who it affects, and which part is worth solving first. Together, we turn that into a clear brief and a realistic first-release scope.',
     outcomes: [
       'A clear product brief',
       'Priorities for the first release',
@@ -211,7 +211,7 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'PROJECT DELIVERY',
     idealFor: 'Small teams ready to launch a website, Android app, or focused digital product',
     description:
-      'I design and build the agreed website or product in clear stages. You see the work as it takes shape, give feedback early, and get a working build plus a clear handover.',
+      'We design and build the agreed website or product in clear stages. You see the work as it takes shape, give feedback early, and get a working build plus a clear handover.',
     outcomes: [
       'Scope and milestones agreed upfront',
       'Design and development in one workflow',
@@ -225,7 +225,7 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'CONTINUOUS WORK',
     idealFor: 'Teams that need help improving an existing product after launch',
     description:
-      'Once the first version is live, I can help with the next useful improvements: new features, integrations, interface fixes, or technical cleanup.',
+      'Once the first version is live, we can help with the next useful improvements: new features, integrations, interface fixes, or technical cleanup.',
     outcomes: [
       'A prioritized list of next steps',
       'Small, reviewable improvements',

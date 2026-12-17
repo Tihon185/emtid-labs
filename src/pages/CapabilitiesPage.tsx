@@ -53,14 +53,14 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <span className="text-[#A3A3A3]">Capabilities</span>
           </div>
 
-          <span className="eyebrow-rule">Studio disciplines</span>
+          <span className="eyebrow-rule">What we can help with</span>
           <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Web, mobile
             <br />
             <span className="outline-stroke">&amp; AI, built with care.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            Four practical capabilities: product discovery, web design and development, native Android apps, and AI integrations or automations.
+            We help shape the first version, build websites and Android apps, and connect AI to useful everyday workflows.
           </p>
         </div>
       </section>
