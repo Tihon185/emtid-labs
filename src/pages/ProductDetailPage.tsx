@@ -293,7 +293,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
                   <span className="outline-stroke">not for a demo.</span>
                 </h2>
                 <p className="text-[13px] leading-[1.85] text-[#9A9A9A]">
-                  The interface uses a dark, high-contrast palette with a focused lime accent. Clear hierarchy, large touch targets, and a persistent five-part navigation keep the main areas easy to reach during a workout.
+                  The interface uses a dark, high-contrast palette with a focused lime accent. Clear hierarchy, large touch targets, and a persistent five-part navigation keep the main areas easy to reach during a workout. Amp was shaped and built inside EMTID Labs: product scope, requirements, UX decisions, AI-assisted Android implementation, and QA stayed in one connected workflow.
                 </p>
                 <div className="flex items-center gap-2 pt-2">
                   {['#0A0A0A', '#1E1E1E', '#C8FF00', '#EDEDED'].map((color) => (
