@@ -145,9 +145,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           </aside>
 
           <div className="max-w-[660px] space-y-6">
-            <span className="eyebrow-rule">01 — Product architecture</span>
+            <span className="eyebrow-rule">{productId === 'amp' ? '01 — Product overview' : '01 — Product architecture'}</span>
             <h2 className="font-display font-medium text-[clamp(30px,4vw,46px)] leading-[0.98] tracking-[-0.06em] text-[#EDEDED]">
-              The product decisions behind {product.name}.
+              {productId === 'amp' ? 'A training record you can use while you train.' : `The product decisions behind ${product.name}.`}
             </h2>
             <p className="text-[14px] leading-[1.9] text-[#AAAAAA]">{product.summary}</p>
             <div className="p-5 border-l border-[#666666] bg-white/[0.025] text-[12px] leading-[1.8] text-[#B0B0B0]">
@@ -226,7 +226,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         <div className="site-container">
           <span className="eyebrow-rule">03 — Design decisions</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
-            Precision pillars.
+            {productId === 'amp' ? 'Training context, not another dashboard.' : 'Precision pillars.'}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -338,10 +338,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <div>
             <span className="eyebrow-rule">Have a similar challenge?</span>
             <h2 className="mt-5 max-w-[760px] font-display text-[clamp(34px,5vw,58px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#EDEDED]">
-              Have a product idea that deserves the same care?
+              {productId === 'amp' ? 'Have a product idea that deserves the same care?' : 'Let’s shape the right solution for your product.'}
             </h2>
             <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
-              Tell us what you want to make easier. We’ll help shape a clear first version and work out what it takes to build it.
+              {productId === 'amp' ? 'Tell us what you want to make easier. We’ll help shape a clear first version and work out what it takes to build it.' : 'Tell us about the users, the problem, and what you need to launch. We can start by clarifying the scope.'}
             </p>
           </div>
           <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
