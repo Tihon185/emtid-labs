@@ -85,7 +85,11 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                 className="card-spotlight w-full text-left relative min-h-[340px] sm:min-h-[440px] border border-white/10 rounded-[4px] bg-[#131510] overflow-hidden cursor-pointer"
               >
                 <div className="absolute inset-0">
-                  <ProductCanvas3D productId="amp" intensity={0.72} />
+                  <div className="absolute inset-0 flex items-end justify-center gap-3 px-5 pt-8 sm:gap-6 sm:px-12">
+                    <img src="/assets/amp/amp-train.webp" alt="" className="hidden h-[72%] max-w-[25%] -translate-y-4 rounded-t-[14px] border border-white/10 object-contain opacity-60 shadow-2xl sm:block" />
+                    <img src="/assets/amp/amp-home.webp" alt="" className="h-[88%] max-w-[33%] rounded-t-[16px] border border-white/10 object-contain shadow-2xl" />
+                    <img src="/assets/amp/amp-stats.webp" alt="" className="hidden h-[72%] max-w-[25%] -translate-y-4 rounded-t-[14px] border border-white/10 object-contain opacity-60 shadow-2xl sm:block" />
+                  </div>
                 </div>
                 <div className="relative z-10 h-full min-h-[340px] sm:min-h-[440px] p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/75 pointer-events-none">
                   <div className="flex items-center justify-between">
