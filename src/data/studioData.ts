@@ -16,15 +16,15 @@ export const PRODUCTS: ProductSpec[] = [
     id: 'amp',
     route: '/work/amp',
     name: 'Amp',
-    tagline: 'Log sets quickly, keep previous weights close, and see your training history in one place.',
+    tagline: 'A workout diary that keeps the context of every session close.',
     category: 'Fitness · Native Android',
     stage: 'Build complete',
     platform: 'Android · Kotlin & Jetpack Compose',
     accentHex: '#C8FF00',
     summary:
-      'Amp is a workout diary for people who want to train with a record, not guesswork. It helps lifters log sets quickly, keep previous weights close, review progress through training statistics, and keep a nutrition list in one place. The Android build is complete.',
+      'Amp is a native Android workout diary designed to make the full training loop easier to manage: start a session, log sets, keep previous weights and reps close, record meals, then review training balance and consistency. The completed build brings these everyday tasks into one focused app.',
     clientProof:
-      'A completed Android app built around quick set logging, useful training history, progress statistics, and offline support.',
+      'A completed native Android product built by EMTID Labs. The supplied screens show the current Home, Train, Workout Setup, Fuel, Stats, and Workout Diary experiences.',
     highlights: [
       { label: 'Core stack', value: 'Kotlin · Jetpack Compose' },
       { label: 'Product focus', value: 'Fast set logging & training history' },
@@ -32,19 +32,19 @@ export const PRODUCTS: ProductSpec[] = [
     ],
     architecturePillars: [
       {
-        title: 'Training context',
+        title: 'Keep the last session close',
         detail:
-          'Previous weights and reps are kept close to the active logging flow, reducing the need to search through old sessions between sets.',
+          'Previous weights and reps stay close to the active logging flow, so the lifter can refer to the last session without digging through old entries.',
       },
       {
-        title: 'Progress you can read',
+        title: 'See the training pattern',
         detail:
-          'Session history and statistics are designed to make changes over time easier to notice and compare.',
+          'The diary and statistics bring session history, training volume, consistency, and muscle-group distribution into view.',
       },
       {
-        title: 'Better training decisions',
+        title: 'More than heavier weights',
         detail:
-          'The product direction looks beyond simply lifting heavier: it aims to help people spot areas that receive too much or too little attention.',
+          'Training distribution across muscle groups helps make imbalances easier to notice and gives the next session more context.',
       },
     ],
   },
