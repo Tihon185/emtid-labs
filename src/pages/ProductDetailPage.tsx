@@ -169,6 +169,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
               </h2>
               <p className="text-[13px] leading-[1.85] text-[#9A9A9A]">
                 These are screens from the completed Android build. Amp brings workout logging, exercise selection, nutrition notes, training history, and progress statistics into one place.
+                The figures visible in the screenshots are illustrative in-app data, not verified user outcomes or performance claims.
               </p>
             </div>
 
@@ -247,16 +248,100 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         </div>
       </section>
 
+      {productId === 'amp' && (
+        <>
+          {/* How the product works as one connected training loop */}
+          <section className="py-20 sm:py-24 border-t border-[#262626] bg-[#101010]">
+            <div className="site-container">
+              <div className="max-w-[740px] space-y-5 mb-12">
+                <span className="eyebrow-rule">04 — The training loop</span>
+                <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
+                  One session.
+                  <br />
+                  <span className="outline-stroke">Useful context before and after.</span>
+                </h2>
+                <p className="text-[13px] leading-[1.85] text-[#9A9A9A]">
+                  Amp connects the moments that usually sit apart: getting a workout started, recording what happened, and understanding the pattern over time.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-[#303030]">
+                {[
+                  { n: '01', title: 'Start quickly', body: 'Open a session without having to choose a rigid template first.' },
+                  { n: '02', title: 'Log the work', body: 'Find exercises by muscle group and keep the session moving as you go.' },
+                  { n: '03', title: 'Keep fuel nearby', body: 'Record meals and nutrition details in the same training companion.' },
+                  { n: '04', title: 'Review the pattern', body: 'Return to your diary, training volume, muscle balance, and consistency.' },
+                ].map((step) => (
+                  <article key={step.n} className="min-h-[190px] border-r border-b border-[#303030] p-6 sm:p-7">
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-[#C8FF00]">{step.n} / LOOP</span>
+                    <h3 className="mt-8 font-display text-[22px] tracking-[-0.04em] text-[#EDEDED]">{step.title}</h3>
+                    <p className="mt-3 text-[12px] leading-[1.8] text-[#929292]">{step.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Product design system and native implementation */}
+          <section className="py-20 sm:py-24 border-t border-[#262626]">
+            <div className="site-container grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
+              <div className="space-y-5">
+                <span className="eyebrow-rule">05 — Product craft</span>
+                <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
+                  Made for the gym,
+                  <br />
+                  <span className="outline-stroke">not for a demo.</span>
+                </h2>
+                <p className="text-[13px] leading-[1.85] text-[#9A9A9A]">
+                  The interface uses a dark, high-contrast palette with a focused lime accent. Clear hierarchy, large touch targets, and a persistent five-part navigation keep the main areas easy to reach during a workout.
+                </p>
+                <div className="flex items-center gap-2 pt-2">
+                  {['#0A0A0A', '#1E1E1E', '#C8FF00', '#EDEDED'].map((color) => (
+                    <span key={color} className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.025] px-3 py-2">
+                      <span className="h-4 w-4 rounded-full border border-white/20" style={{ backgroundColor: color }} />
+                      <span className="font-mono text-[9px] text-[#A3A3A3]">{color}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <article className="border border-[#303030] bg-[#101010] p-6">
+                  <span className="font-mono text-[9px] tracking-[0.16em] text-[#C8FF00]">PLATFORM</span>
+                  <h3 className="mt-6 font-display text-2xl tracking-[-0.04em] text-[#EDEDED]">Native Android</h3>
+                  <p className="mt-3 text-[12px] leading-[1.8] text-[#929292]">Built with Kotlin and Jetpack Compose for an Android-first product experience.</p>
+                </article>
+                <article className="border border-[#303030] bg-[#101010] p-6">
+                  <span className="font-mono text-[9px] tracking-[0.16em] text-[#C8FF00]">DATA EXPERIENCE</span>
+                  <h3 className="mt-6 font-display text-2xl tracking-[-0.04em] text-[#EDEDED]">Offline support</h3>
+                  <p className="mt-3 text-[12px] leading-[1.8] text-[#929292]">Workout tracking is designed to remain useful even when a gym connection is unreliable.</p>
+                </article>
+                <article className="border border-[#303030] bg-[#101010] p-6">
+                  <span className="font-mono text-[9px] tracking-[0.16em] text-[#C8FF00]">NAVIGATION</span>
+                  <h3 className="mt-6 font-display text-2xl tracking-[-0.04em] text-[#EDEDED]">Five clear areas</h3>
+                  <p className="mt-3 text-[12px] leading-[1.8] text-[#929292]">Home, Train, Diary, Stats, and Fuel stay one tap away through persistent navigation.</p>
+                </article>
+                <article className="border border-[#303030] bg-[#101010] p-6">
+                  <span className="font-mono text-[9px] tracking-[0.16em] text-[#C8FF00]">VISUAL SYSTEM</span>
+                  <h3 className="mt-6 font-display text-2xl tracking-[-0.04em] text-[#EDEDED]">Contrast with purpose</h3>
+                  <p className="mt-3 text-[12px] leading-[1.8] text-[#929292]">Graphite surfaces separate content, while lime highlights active states and key actions.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* Project-to-inquiry bridge */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
         <div className="site-container grid grid-cols-1 md:grid-cols-[1fr_auto] items-end gap-8">
           <div>
             <span className="eyebrow-rule">Have a similar challenge?</span>
             <h2 className="mt-5 max-w-[760px] font-display text-[clamp(34px,5vw,58px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#EDEDED]">
-              Let&apos;s shape the right solution for your product.
+              Have a product idea that deserves the same care?
             </h2>
             <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
-              Tell us about the users, the problem, and what you need to launch. We can start by clarifying the scope.
+              Tell us what you want to make easier. We’ll help shape a clear first version and work out what it takes to build it.
             </p>
           </div>
           <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
