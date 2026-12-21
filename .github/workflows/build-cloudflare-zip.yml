@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - tooling/export-deploy-zip
+      - studio/lead-focused-refresh-clean
   workflow_dispatch:
 
 permissions:
