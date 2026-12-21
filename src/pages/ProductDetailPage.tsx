@@ -10,6 +10,45 @@ interface ProductDetailPageProps {
   onNavigate: (route: RoutePath) => void;
 }
 
+const AMP_SCREENS = [
+  {
+    src: '/assets/amp/amp-home.webp',
+    label: 'Home',
+    detail: 'A quick start, recent activity, and a snapshot of the last seven days.',
+    alt: 'Amp home screen showing quick workout start and weekly training activity.',
+  },
+  {
+    src: '/assets/amp/amp-train.webp',
+    label: 'Train',
+    detail: 'Browse exercises by muscle group and start building a session.',
+    alt: 'Amp training screen with exercise cards for chest, back, legs, shoulders, arms, and core.',
+  },
+  {
+    src: '/assets/amp/amp-setup.webp',
+    label: 'Workout setup',
+    detail: 'Start from a suggested session or set up a workout as you go.',
+    alt: 'Amp start workout screen with a suggested leg day session and workout date settings.',
+  },
+  {
+    src: '/assets/amp/amp-fuel.webp',
+    label: 'Fuel',
+    detail: 'Log meals and keep calories and macros alongside training.',
+    alt: 'Amp Quick Fuel screen showing meal suggestions, calories, and a food log.',
+  },
+  {
+    src: '/assets/amp/amp-stats.webp',
+    label: 'Stats',
+    detail: 'Review muscle balance and see how consistently you train.',
+    alt: 'Amp statistics screen showing muscle balance and a training consistency calendar.',
+  },
+  {
+    src: '/assets/amp/amp-diary.webp',
+    label: 'Workout diary',
+    detail: 'Search past sessions and review total volume, sessions, and gym time.',
+    alt: 'Amp workout diary showing search, recent days, training totals, and session history.',
+  },
+] as const;
+
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId, onNavigate }) => {
   const [intensity, setIntensity] = useState(0.58);
   const product = PRODUCTS.find((p) => p.id === productId)!;
@@ -53,10 +92,30 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           </p>
 
           <div className="mt-10 border border-white/10 rounded-[4px] bg-[#0D0D0E] overflow-hidden h-[300px] sm:h-[410px] relative">
-            <ProductCanvas3D productId={productId} intensity={intensity} />
+            {productId === 'amp' ? (
+              <div className="absolute inset-0 flex items-end justify-center gap-3 px-4 pt-3 sm:gap-5 sm:px-8">
+                <img
+                  src="/assets/amp/amp-train.webp"
+                  alt="Amp exercise library"
+                  className="hidden h-[78%] max-w-[28%] -translate-y-3 rounded-t-[16px] border border-white/10 object-contain opacity-65 shadow-2xl sm:block"
+                />
+                <img
+                  src="/assets/amp/amp-home.webp"
+                  alt="Amp home screen"
+                  className="h-[88%] max-w-[38%] rounded-t-[18px] border border-white/10 object-contain shadow-2xl"
+                />
+                <img
+                  src="/assets/amp/amp-stats.webp"
+                  alt="Amp training statistics"
+                  className="hidden h-[78%] max-w-[28%] -translate-y-3 rounded-t-[16px] border border-white/10 object-contain opacity-65 shadow-2xl sm:block"
+                />
+              </div>
+            ) : (
+              <ProductCanvas3D productId={productId} intensity={intensity} />
+            )}
             <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between pointer-events-none">
               <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#888888]">
-                LIVE PROCEDURAL 3D GEOMETRY · LINKED TO STUDY BELOW
+                {productId === 'amp' ? 'REAL APP SCREENS · ANDROID' : 'LIVE PROCEDURAL 3D GEOMETRY · LINKED TO STUDY BELOW'}
               </span>
               <span
                 className="font-mono text-[9px] tracking-[0.16em] uppercase"
@@ -99,27 +158,67 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         </div>
       </section>
 
-      {/* Interactive Experience Study */}
-      <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="site-container grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
-          <div className="space-y-5">
-            <span className="eyebrow-rule">02 — Live interaction study</span>
-            <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
-              Test the core
-              <br />
-              <span className="outline-stroke">product loop.</span>
-            </h2>
-            <p className="text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
-              This interactive study lets you try a core interaction and see how a control can feed back into the visual state. It is a product exploration, not a released feature claim.
-            </p>
-            <span className="block font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
-              INTERACTIVE STUDY · CONTROL-LED FEEDBACK
-            </span>
-          </div>
+      {/* Product screenshots for Amp; interactive studies for concepts. */}
+      {productId === 'amp' ? (
+        <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
+          <div className="site-container">
+            <div className="max-w-[720px] space-y-5 mb-12">
+              <span className="eyebrow-rule">02 — Screens from the app</span>
+              <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
+                A closer look at Amp.
+              </h2>
+              <p className="text-[13px] leading-[1.85] text-[#9A9A9A]">
+                These are screens from the completed Android build. Amp brings workout logging, exercise selection, nutrition notes, training history, and progress statistics into one place.
+              </p>
+            </div>
 
-          <ProductSimulator productId={productId} onIntensityChange={setIntensity} />
-        </div>
-      </section>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-8 sm:gap-y-12">
+              {AMP_SCREENS.map((screen, idx) => (
+                <figure key={screen.label} className="min-w-0">
+                  <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-[12px] border border-white/10 bg-[#101010] shadow-[0_18px_60px_rgba(0,0,0,0.28)]">
+                    <img
+                      src={screen.src}
+                      alt={screen.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mx-auto mt-4 w-full max-w-[240px]">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#C8FF00]">
+                      {String(idx + 1).padStart(2, '0')} / {screen.label}
+                    </span>
+                    <p className="mt-2 text-[11px] leading-[1.75] text-[#929292]">
+                      {screen.detail}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
+          <div className="site-container grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
+            <div className="space-y-5">
+              <span className="eyebrow-rule">02 — Live interaction study</span>
+              <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
+                Test the core
+                <br />
+                <span className="outline-stroke">product loop.</span>
+              </h2>
+              <p className="text-[13px] leading-[1.85] text-[#9A9A9A] max-w-[440px]">
+                This interactive study lets you try a core interaction and see how a control can feed back into the visual state. It is a product exploration, not a released feature claim.
+              </p>
+              <span className="block font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6E6E]">
+                INTERACTIVE STUDY · CONTROL-LED FEEDBACK
+              </span>
+            </div>
+
+            <ProductSimulator productId={productId} onIntensityChange={setIntensity} />
+          </div>
+        </section>
+      )}
 
       {/* Architecture Pillars */}
       <section className="py-20 sm:py-24 border-t border-[#262626]">
