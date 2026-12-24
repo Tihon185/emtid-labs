@@ -116,7 +116,7 @@
     transparent calc(100% - 1px),
     rgba(255, 255, 255, 0.045) calc(100% - 1px)
   );
-  background-size: calc(100% / 24) 100%;
+  background-size: 4.1667% 100%;
   mask-image: radial-gradient(ellipse 78% 88% at 50% 50%, #000 0%, transparent 100%);
 }
 
