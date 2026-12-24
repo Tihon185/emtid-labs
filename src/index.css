@@ -401,6 +401,10 @@ textarea.studio-field {
     animation: none;
   }
 
+  .home-hero__video {
+    display: none;
+  }
+
   .section-reveal,
   .section-reveal.is-visible {
     opacity: 1;
