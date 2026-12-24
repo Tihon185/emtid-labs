@@ -89,11 +89,48 @@
   -webkit-text-stroke: 1px rgba(237, 237, 237, 0.7);
 }
 
-/* Full-bleed particle study: the field stays behind the type, not inside a card. */
-.hero-field-vignette {
+/* Editorial home hero: a quiet video plate, a restrained grid and readable type. */
+.home-hero {
   background:
-    radial-gradient(ellipse 78% 78% at 52% 48%, transparent 18%, rgba(10, 10, 10, 0.14) 68%, rgba(10, 10, 10, 0.74) 100%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, transparent 18%, transparent 76%, #0a0a0a 100%);
+    radial-gradient(ellipse 68% 68% at 72% 38%, rgba(255, 183, 197, 0.055), transparent 70%),
+    linear-gradient(180deg, #0d0d0d 0%, #0a0a0a 100%);
+}
+
+.home-hero__video {
+  object-position: 54% 36%;
+  opacity: 0.54;
+  filter: grayscale(1) contrast(1.08) brightness(0.72);
+}
+
+.home-hero__veil {
+  background:
+    linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.76) 36%, rgba(10, 10, 10, 0.24) 72%, rgba(10, 10, 10, 0.5) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.34) 0%, transparent 28%, rgba(10, 10, 10, 0.28) 64%, #0a0a0a 100%),
+    radial-gradient(ellipse 62% 74% at 54% 46%, transparent 0%, rgba(10, 10, 10, 0.38) 100%);
+}
+
+.home-hero__grid {
+  opacity: 0.4;
+  background-image: linear-gradient(
+    90deg,
+    transparent calc(100% - 1px),
+    rgba(255, 255, 255, 0.045) calc(100% - 1px)
+  );
+  background-size: calc(100% / 24) 100%;
+  mask-image: radial-gradient(ellipse 78% 88% at 50% 50%, #000 0%, transparent 100%);
+}
+
+@media (max-width: 640px) {
+  .home-hero__video {
+    object-position: 58% center;
+    opacity: 0.3;
+  }
+
+  .home-hero__veil {
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.48) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.4) 0%, transparent 34%, #0a0a0a 100%);
+  }
 }
 
 .hero-outline-type {
