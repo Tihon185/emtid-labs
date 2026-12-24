@@ -1,4 +1,4 @@
-import { RoutePath } from '../types/studio';
+import type { RoutePath } from '../types/studio';
 
 const SITE_ORIGIN = 'https://emtid-labs.pages.dev';
 const SITE_NAME = 'EMTID Labs';
