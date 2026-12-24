@@ -155,7 +155,7 @@ export const STARTING_BUDGETS = [
     id: 'android',
     index: '05',
     name: 'Native Android MVP',
-    price: '18,000 PLN',
+    price: '22,000 PLN',
     detail: 'One platform and a tightly scoped first release. Backend and complex integrations are scoped separately.',
   },
 ];
@@ -209,7 +209,7 @@ export const CAPABILITIES: CapabilityItem[] = [
       'Device testing and release preparation',
     ],
     timeline: 'One platform · tightly scoped first release',
-    startingPrice: '18,000 PLN',
+    startingPrice: '22,000 PLN',
     accentHex: '#C8FF00',
   },
   {
