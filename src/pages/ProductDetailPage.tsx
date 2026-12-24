@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ProductSimulator } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
+import { AmpProjectCover } from '../components/projects/AmpProjectCover';
 import { PRODUCTS } from '../data/studioData';
 import { ProductId, RoutePath } from '../types/studio';
 
@@ -93,23 +94,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
 
           <div className="mt-10 border border-white/10 rounded-[4px] bg-[#0D0D0E] overflow-hidden h-[300px] sm:h-[410px] relative">
             {productId === 'amp' ? (
-              <div className="absolute inset-0 flex items-end justify-center gap-3 px-4 pt-3 sm:gap-5 sm:px-8">
-                <img
-                  src="/assets/amp/amp-train.webp"
-                  alt="Amp exercise library"
-                  className="hidden h-[78%] max-w-[28%] -translate-y-3 rounded-t-[16px] border border-white/10 object-contain opacity-65 shadow-2xl sm:block"
-                />
-                <img
-                  src="/assets/amp/amp-home.webp"
-                  alt="Amp home screen"
-                  className="h-[88%] max-w-[38%] rounded-t-[18px] border border-white/10 object-contain shadow-2xl"
-                />
-                <img
-                  src="/assets/amp/amp-stats.webp"
-                  alt="Amp training statistics"
-                  className="hidden h-[78%] max-w-[28%] -translate-y-3 rounded-t-[16px] border border-white/10 object-contain opacity-65 shadow-2xl sm:block"
-                />
-              </div>
+              <AmpProjectCover />
             ) : (
               <ProductCanvas3D productId={productId} intensity={intensity} />
             )}
