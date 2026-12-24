@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
+import { AmpProjectCover } from '../components/projects/AmpProjectCover';
 import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STARTING_BUDGETS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
@@ -142,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[0.15em] text-[#A09B99] sm:text-[9px]">
             <span>Clear scope / Direct contact / Careful build</span>
-            <span className="text-[#E7E1DE]">Starting budgets from 900 PLN</span>
+            <span className="text-[#E7E1DE]">Introductory rates · USD</span>
             <span>Independent · Founder-led · Hands-on</span>
           </div>
         </div>
@@ -164,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section id="statement" ref={manifestoRef} className="py-24 sm:py-32">
         <div className="site-container">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-            <span className="eyebrow-rule">01 — How we work</span>
+            <span className="eyebrow-rule">01 — How I work</span>
             <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#6E6E6E]">
               NO LAYERS / NO BLIND HAND-OFFS
             </span>
@@ -226,11 +227,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div>
               <span className="eyebrow-rule">02 — Starting budgets</span>
               <h2 className="mt-4 max-w-[760px] font-display text-[clamp(38px,5.4vw,68px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
-                Know the range before we talk.
+                Clear starting prices.
               </h2>
             </div>
             <p className="max-w-[380px] text-[12px] leading-[1.85] text-[#929292]">
-              I keep the scope clear and the pricing straightforward. These are realistic starting points for focused projects, not one-size-fits-all packages.
+              I keep the scope clear and the pricing straightforward. These introductory rates are for clearly defined first projects. I’ll confirm the exact scope before you commit.
             </p>
           </div>
 
@@ -253,7 +254,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <p className="max-w-[760px] text-[10px] leading-[1.75] text-[#777777]">
-              Indicative starting budgets in PLN. Final scope and any applicable VAT are confirmed in the written proposal. Hosting, paid APIs, subscriptions and third-party licences are separate.
+              Introductory prices in USD for the scope described. Any applicable taxes, hosting, paid APIs, subscriptions and third-party licences are separate and confirmed before work begins.
             </p>
             <button type="button" onClick={() => onNavigate('/contact')} className="studio-text-link shrink-0">
               <span>Ask about your scope</span>
@@ -350,9 +351,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 onPointerLeave={handleSpotlightLeave}
                 className="card-spotlight relative min-h-[420px] flex-1 cursor-pointer overflow-hidden rounded-[4px] border border-white/10 bg-[#12140F] text-left sm:min-h-[490px]"
               >
-                <div className="absolute inset-0">
-                  <ProductCanvas3D productId="amp" intensity={0.62} />
-                </div>
+                <AmpProjectCover />
                 <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/75 p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">
