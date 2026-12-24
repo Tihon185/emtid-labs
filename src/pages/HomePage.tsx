@@ -288,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                   <span className="h-px flex-1 bg-[#282828]" aria-hidden="true" />
                   <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#777777]">
-                    {service.startingPrice}
+                    from {service.startingPrice}
                   </span>
                 </div>
                 <h3 className="mt-5 font-display text-[25px] font-medium leading-[1.05] tracking-[-0.045em] text-[#EDEDED]">
