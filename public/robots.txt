@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /assets/aistudio/
 Sitemap: https://emtid-labs.pages.dev/sitemap.xml
