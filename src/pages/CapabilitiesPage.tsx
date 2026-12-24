@@ -53,7 +53,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <span className="text-[#A3A3A3]">Capabilities</span>
           </div>
 
-          <span className="eyebrow-rule">What we can help with</span>
+          <span className="eyebrow-rule">What I can help with</span>
           <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
             Web, mobile
             <br />
@@ -148,7 +148,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
         <div className="site-container">
           <span className="eyebrow-rule">Execution rhythm</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
-            A clear process, from brief to handover.
+            A clear process, from first brief to handover.
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
