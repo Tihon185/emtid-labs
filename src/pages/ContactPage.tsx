@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: 'How is a project priced?',
-    a: 'The site lists starting budgets in PLN so you can judge the range before getting in touch. The final estimate depends on scope, integrations and delivery constraints, and is confirmed in writing before work begins.',
+    a: 'The site lists introductory budgets in USD so you can judge the range before getting in touch. The final estimate depends on scope, integrations and delivery constraints, and is confirmed in writing before work begins.',
   },
 ];
 
