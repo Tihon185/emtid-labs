@@ -266,6 +266,99 @@
   }
 }
 
+/* CSS-only project geometry for touch devices and WebGL fallback states. */
+.product-static-art {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.product-static-art__orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(78%, 280px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(230, 230, 230, 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: product-orbit 22s linear infinite;
+}
+
+.product-static-art__orbit::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 14%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 18px currentColor;
+}
+
+.product-static-art__orbit--one {
+  color: rgba(235, 235, 235, 0.8);
+}
+
+.product-static-art__orbit--two {
+  width: min(62%, 220px);
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.16);
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+
+.product-static-art__orbit--two::after {
+  left: auto;
+  right: 9%;
+  top: 22%;
+  width: 5px;
+  height: 5px;
+}
+
+.product-static-art__core {
+  position: relative;
+  z-index: 1;
+  width: clamp(58px, 18vw, 104px);
+  aspect-ratio: 1;
+  border: 1px solid;
+  border-radius: 28% 42% 34% 45%;
+  box-shadow:
+    inset 0 0 30px rgba(255, 255, 255, 0.055),
+    0 0 50px rgba(0, 0, 0, 0.28);
+  transform: rotate(45deg);
+  animation: product-core-drift 8s ease-in-out infinite alternate;
+}
+
+.product-static-art--zenith .product-static-art__core {
+  border-radius: 24%;
+  transform: rotate(45deg) scale(0.94);
+}
+
+.product-static-art--vitalis .product-static-art__core {
+  border-radius: 50%;
+  transform: rotate(0deg) scaleX(1.18) scaleY(0.78);
+}
+
+.product-static-art__label {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  color: rgba(237, 237, 237, 0.58);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+@keyframes product-orbit {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes product-core-drift {
+  from { translate: 0 5px; }
+  to { translate: 0 -7px; }
+}
+
 /* Amp cover: three real app screens in a calm, kinetic device composition. */
 .amp-project-cover {
   isolation: isolate;
@@ -786,6 +879,11 @@ textarea.studio-field {
 
   .home-hero__video {
     display: none;
+  }
+
+  .product-static-art__orbit,
+  .product-static-art__core {
+    animation: none;
   }
 
   .section-reveal,
