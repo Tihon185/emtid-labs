@@ -60,7 +60,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <span className="outline-stroke">&amp; AI, built with care.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            We help shape the first version, build websites and Android apps, and connect AI to useful everyday workflows.
+            I work with founders and small teams to shape a first release, build websites and Android apps, and connect AI to practical workflows.
           </p>
         </div>
       </section>
@@ -112,7 +112,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
                     </div>
 
                     <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#888888] pt-1.5 whitespace-nowrap">
-                      {cap.timeline}
+                      FROM {cap.startingPrice}
                     </span>
                   </button>
                 );
@@ -125,7 +125,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <div className="border border-[#262626] rounded-[4px] bg-[#111111] p-5 flex items-center justify-between gap-4">
               <div>
                 <span className="block font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
-                  SELECTED DISCIPLINE · {activeCap.timeline}
+                  STARTING BUDGET · FROM {activeCap.startingPrice}
                 </span>
                 <strong className="block font-display text-lg font-medium text-[#EDEDED] mt-1">
                   {activeCap.headline}
