@@ -28,7 +28,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
             <span className="outline-stroke">Close to the work.</span>
           </h1>
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
-            EMTID Labs is an independent software studio founded by {STUDIO_INFO.founder}. We work with founders and small teams to plan and build websites, mobile apps, and practical AI automations.
+            EMTID Labs is an independent software studio founded by {STUDIO_INFO.founder}. I work with founders and small teams to plan and build websites, mobile apps, and practical AI automations.
           </p>
         </div>
       </section>
@@ -45,10 +45,10 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
           <div className="space-y-5 text-[13px] leading-[1.95] text-[#999999]">
             <p>
-              We started EMTID Labs with a simple idea: technology should make something easier, not add more steps, dashboards, or features people do not need.
+              I started EMTID Labs with a simple idea: technology should make something easier, not add more steps, dashboards, or features people do not need.
             </p>
             <p>
-              We keep product thinking, design, and development connected. That applies to our own products — including Amp, our completed workout diary — and to the websites, apps, and automations we build with founders and small teams.
+              I keep product thinking, design, and development connected. That applies to our own products — including Amp, our completed workout diary — and to the websites, apps, and automations we build with founders and small teams.
             </p>
 
             <div className="pt-5 mt-8 border-t border-[#353535] flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
@@ -65,7 +65,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
               STUDIO THESIS
             </span>
             <p className="mt-5 font-display font-medium text-[clamp(24px,3.6vw,42px)] leading-[1.15] tracking-[-0.045em] text-[#DEDEDE]">
-              “The work stays close to the problem — from the first conversation to the small details people notice every day.”
+              “I stay close to the problem — from the first conversation to the small details people notice every day.”
             </p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
                 num: '01',
                 title: 'Start with the task',
                 detail:
-                  'We identify the single highest-value loop first and cut everything that dilutes clarity or delays market feedback.',
+                  'I identify the single highest-value loop first and cut everything that dilutes clarity or delays market feedback.',
               },
               {
                 num: '02',
@@ -103,7 +103,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
                 num: '04',
                 title: 'Keep communication direct',
                 detail:
-                  'We share progress, explain trade-offs, and raise questions early. You should know what is happening without having to chase updates.',
+                  'I share progress, explain trade-offs, and raise questions early. You should know what is happening without having to chase updates.',
               },
             ].map((item) => (
               <div
@@ -137,7 +137,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
 
           <div className="space-y-4 text-[12px] leading-[1.9] text-[#999999]">
             <p>
-              Project availability is agreed before work begins. The scope, responsibilities, milestones, and communication rhythm are made clear before implementation starts.
+              Availability is agreed before work begins. The scope, responsibilities, milestones, and communication rhythm are made clear before implementation starts.
             </p>
             <button
               type="button"
