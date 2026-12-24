@@ -104,7 +104,6 @@ export const ProductCanvas3D: React.FC<ProductCanvas3DProps> = ({
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCompactDevice = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-    const isSoftwareGl = detectSoftwareGl();
 
     // Small touch devices use the CSS geometry fallback. Avoid creating multiple
     // WebGL contexts for the portfolio cards on phones and tablets.
@@ -113,6 +112,7 @@ export const ProductCanvas3D: React.FC<ProductCanvas3DProps> = ({
       return;
     }
 
+    const isSoftwareGl = detectSoftwareGl();
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
