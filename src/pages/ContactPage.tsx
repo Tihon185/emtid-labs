@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: 'How is a project priced?',
-    a: 'Pricing depends on scope, integrations, design complexity, and delivery constraints. You receive a written estimate with clear deliverables before work begins; there is no one-price-fits-everything package.',
+    a: 'The site lists starting budgets in PLN so you can judge the range before getting in touch. The final estimate depends on scope, integrations and delivery constraints, and is confirmed in writing before work begins.',
   },
 ];
 
@@ -239,7 +239,7 @@ export const ContactPage: React.FC = () => {
             <span>
               I have read the{' '}
               <a
-                href="#/privacy"
+                href="/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#EDEDED] underline decoration-[#777777] underline-offset-4 hover:decoration-[#FFB7C5] transition-colors"
