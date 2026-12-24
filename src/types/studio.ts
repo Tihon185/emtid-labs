@@ -36,6 +36,7 @@ export interface CapabilityItem {
   description: string;
   deliverables: string[];
   timeline: string;
+  startingPrice: string;
   accentHex: string;
 }
 
