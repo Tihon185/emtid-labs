@@ -56,10 +56,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
         aria-label="Main navigation"
         className="site-container h-full flex items-center justify-between gap-6"
       >
-        <button
-          type="button"
+        <a
+          href="/"
           aria-label="EMTID Labs home"
-          onClick={() => handleLinkClick('/')}
+          onClick={(event) => { event.preventDefault(); handleLinkClick('/'); }}
           className="group inline-flex items-center gap-2.5 shrink-0 font-display text-[17px] font-bold tracking-[-0.055em] text-[#EDEDED] cursor-pointer"
         >
           <span className="w-[26px] h-[26px] grid place-items-center rounded-full border border-white/25 text-[#DEDBD9] text-[12px] font-semibold transition-colors duration-300 group-hover:border-[#FFB7C5]/60 group-hover:text-[#FFB7C5]">
@@ -68,16 +68,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           <span>
             EMTID<span className="text-[#FFB7C5]">.</span>Labs
           </span>
-        </button>
+        </a>
 
         <div aria-label="Primary pages" className="hidden lg:flex items-center gap-8 xl:gap-9">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
-              <button
+              <a
                 key={item.route}
-                type="button"
-                onClick={() => handleLinkClick(item.route)}
+                href={item.route}
+                onClick={(event) => { event.preventDefault(); handleLinkClick(item.route); }}
                 aria-current={active ? 'page' : undefined}
                 className={`group relative min-h-[44px] flex items-center text-[12px] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   active ? 'text-[#EDEDED]' : 'text-[#AAAAAA] hover:text-[#EDEDED]'
@@ -124,16 +124,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
-              <button
+              <a
                 key={item.route}
-                type="button"
-                onClick={() => handleLinkClick(item.route)}
+                href={item.route}
+                onClick={(event) => { event.preventDefault(); handleLinkClick(item.route); }}
                 className={`text-left py-3.5 border-b border-white/[0.07] text-[13px] cursor-pointer ${
                   active ? 'text-[#EDEDED]' : 'text-[#AAAAAA]'
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
           <button
