@@ -103,7 +103,15 @@ export const ProductCanvas3D: React.FC<ProductCanvas3DProps> = ({
     if (!container) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCompactDevice = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
     const isSoftwareGl = detectSoftwareGl();
+
+    // Small touch devices use the CSS geometry fallback. Avoid creating multiple
+    // WebGL contexts for the portfolio cards on phones and tablets.
+    if (isCompactDevice) {
+      setWebglFailed(true);
+      return;
+    }
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -457,13 +465,22 @@ export const ProductCanvas3D: React.FC<ProductCanvas3DProps> = ({
       <div ref={mountRef} className="w-full h-full" />
       {webglFailed && (
         <div
-          className="absolute inset-0 flex items-center justify-center border border-[#262626]"
+          className={`product-static-art product-static-art--${productId} absolute inset-0 flex items-center justify-center border border-[#262626]`}
           style={{
-            background: `radial-gradient(circle at 50% 45%, ${ACCENT_HEX[productId]}1f, #111111 72%)`,
+            background: `radial-gradient(circle at 50% 45%, ${ACCENT_HEX[productId]}20, #111111 72%)`,
           }}
         >
-          <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A3A3A3]">
-            {productId.toUpperCase()} / GEOMETRY STUDY
+          <div className="product-static-art__orbit product-static-art__orbit--one" />
+          <div className="product-static-art__orbit product-static-art__orbit--two" />
+          <div
+            className="product-static-art__core"
+            style={{
+              borderColor: `${ACCENT_HEX[productId]}99`,
+              background: `radial-gradient(circle at 32% 26%, ${ACCENT_HEX[productId]}66, #151515 68%)`,
+            }}
+          />
+          <span className="product-static-art__label">
+            {productId.toUpperCase()} / PRODUCT STUDY
           </span>
         </div>
       )}
