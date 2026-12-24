@@ -18,13 +18,13 @@ export const PRODUCTS: ProductSpec[] = [
     name: 'Amp',
     tagline: 'A workout diary that keeps the context of every session close.',
     category: 'Fitness · Native Android',
-    stage: 'Build complete',
+    stage: 'Closed beta',
     platform: 'Android · Kotlin & Jetpack Compose',
     accentHex: '#C8FF00',
     summary:
-      'Amp is a native Android workout diary designed to make the full training loop easier to manage: start a session, log sets, keep previous weights and reps close, record meals, then review training balance and consistency. The completed build brings these everyday tasks into one focused app.',
+      'Amp is a native Android workout diary designed to make the full training loop easier to manage: start a session, log sets, keep previous weights and reps close, record meals, then review training balance and consistency. The current beta build brings these everyday tasks into one focused app.',
     clientProof:
-      'A completed native Android product built by EMTID Labs. The supplied screens show the current Home, Train, Workout Setup, Fuel, Stats, and Workout Diary experiences.',
+      'A native Android product in closed beta, built by EMTID Labs. The supplied screens show the current Home, Train, Workout Setup, Fuel, Stats, and Workout Diary experiences.',
     highlights: [
       { label: 'Core stack', value: 'Kotlin · Jetpack Compose' },
       { label: 'Product focus', value: 'Fast set logging & training history' },
@@ -122,6 +122,44 @@ export const PRODUCTS: ProductSpec[] = [
   },
 ];
 
+export const STARTING_BUDGETS = [
+  {
+    id: 'discovery',
+    index: '01',
+    name: 'Product scope & MVP plan',
+    price: '900 PLN',
+    detail: 'A focused discovery, key user flows and a practical first-release scope.',
+  },
+  {
+    id: 'landing',
+    index: '02',
+    name: 'Landing page',
+    price: '2,200 PLN',
+    detail: 'One focused page, responsive design, a clear contact path and basic technical SEO.',
+  },
+  {
+    id: 'website',
+    index: '03',
+    name: 'Business website',
+    price: '4,500 PLN',
+    detail: 'Up to five pages, a tailored visual direction, contact forms and technical SEO.',
+  },
+  {
+    id: 'automation',
+    index: '04',
+    name: 'Workflow automation',
+    price: '1,500 PLN',
+    detail: 'One straightforward process with up to two integrations, testing and handover.',
+  },
+  {
+    id: 'android',
+    index: '05',
+    name: 'Native Android MVP',
+    price: '18,000 PLN',
+    detail: 'One platform and a tightly scoped first release. Backend and complex integrations are scoped separately.',
+  },
+];
+
 export const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'strategy',
@@ -136,7 +174,8 @@ export const CAPABILITIES: CapabilityItem[] = [
       'First-release scope and technical direction',
       'Prototype or implementation outline',
     ],
-    timeline: 'Defined per project',
+    timeline: 'Scope and priorities agreed before work begins',
+    startingPrice: '900 PLN',
     accentHex: '#FFB7C5',
   },
   {
@@ -152,7 +191,8 @@ export const CAPABILITIES: CapabilityItem[] = [
       'React frontend and custom interactions',
       'Motion, 3D details & deployment support',
     ],
-    timeline: 'Scope agreed before start',
+    timeline: 'Up to five pages in the starting scope',
+    startingPrice: '2,200 PLN',
     accentHex: '#A89BFF',
   },
   {
@@ -168,7 +208,8 @@ export const CAPABILITIES: CapabilityItem[] = [
       'Local data and API integration',
       'Device testing and release preparation',
     ],
-    timeline: 'Milestones agreed per scope',
+    timeline: 'One platform · tightly scoped first release',
+    startingPrice: '18,000 PLN',
     accentHex: '#C8FF00',
   },
   {
@@ -184,7 +225,8 @@ export const CAPABILITIES: CapabilityItem[] = [
       'Structured data extraction and summaries',
       'Human review and clear failure handling',
     ],
-    timeline: 'Defined after discovery',
+    timeline: 'One workflow · up to two integrations',
+    startingPrice: '1,500 PLN',
     accentHex: '#83CBC3',
   },
 ];
