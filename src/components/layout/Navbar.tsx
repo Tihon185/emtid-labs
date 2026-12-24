@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { RoutePath } from '../../types/studio';
+import { EmtidLogo } from '../brand/EmtidLogo';
 
 interface NavbarProps {
   currentRoute: RoutePath;
@@ -60,14 +61,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           href="/"
           aria-label="EMTID Labs home"
           onClick={(event) => { event.preventDefault(); handleLinkClick('/'); }}
-          className="group inline-flex items-center gap-2.5 shrink-0 font-display text-[17px] font-bold tracking-[-0.055em] text-[#EDEDED] cursor-pointer"
+          className="group inline-flex items-center shrink-0 cursor-pointer transition-opacity duration-200 hover:opacity-85"
         >
-          <span className="w-[26px] h-[26px] grid place-items-center rounded-full border border-white/25 text-[#DEDBD9] text-[12px] font-semibold transition-colors duration-300 group-hover:border-[#FFB7C5]/60 group-hover:text-[#FFB7C5]">
-            E
-          </span>
-          <span>
-            EMTID<span className="text-[#FFB7C5]">.</span>Labs
-          </span>
+          <EmtidLogo markClassName="w-[32px] h-[32px]" />
         </a>
 
         <div aria-label="Primary pages" className="hidden lg:flex items-center gap-8 xl:gap-9">
@@ -96,11 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
 
         <div className="flex items-center gap-2.5">
           <div className="hidden md:block">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('/contact')}
-              className="studio-button"
-            >
+            <button type="button" onClick={() => handleLinkClick('/contact')} className="studio-button">
               <span>Start a project</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -136,11 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
               </a>
             );
           })}
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/contact')}
-            className="mt-4 mb-2 studio-button"
-          >
+          <button type="button" onClick={() => handleLinkClick('/contact')} className="mt-4 mb-2 studio-button">
             Start a project
           </button>
         </nav>
