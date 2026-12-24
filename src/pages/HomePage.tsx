@@ -36,6 +36,20 @@ const STUDIO_FACTS = [
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const manifestoRef = useRef<HTMLElement | null>(null);
   const [wordRevealRatio, setWordRevealRatio] = useState(0.38);
+  const [showHeroVideo, setShowHeroVideo] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateVideo = () => setShowHeroVideo(media.matches && !reducedMotion.matches);
+    updateVideo();
+    media.addEventListener('change', updateVideo);
+    reducedMotion.addEventListener('change', updateVideo);
+    return () => {
+      media.removeEventListener('change', updateVideo);
+      reducedMotion.removeEventListener('change', updateVideo);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -60,21 +74,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Editorial hero: lightweight video plate, grid and oversized type. */}
       <section className="home-hero relative isolate flex min-h-[min(900px,100svh)] flex-col overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-          <video
-            className="home-hero__video absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            tabIndex={-1}
-            aria-hidden="true"
-          >
-            <source
-              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_143740_52dbf3ef-ea20-4594-a1ad-91d6c2970159.mp4"
-              type="video/mp4"
-            />
-          </video>
+          <div className="home-hero__ambient absolute inset-0" />
+          {showHeroVideo && (
+            <video
+              className="home-hero__video absolute inset-0 h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="none"
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <source
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_143740_52dbf3ef-ea20-4594-a1ad-91d6c2970159.mp4"
+                type="video/mp4"
+              />
+            </video>
+          )}
           <div className="home-hero__veil absolute inset-0" />
           <div className="home-hero__grid absolute inset-0" />
         </div>
@@ -89,38 +106,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </span>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:mt-16 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="home-hero__services mt-8 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:mt-16 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
               'Product thinking & MVP scope',
               'Websites & native Android',
               'AI workflows & integrations',
             ].map((item, index) => (
-              <div key={item} className="flex items-center gap-3 py-3.5 text-[10px] uppercase tracking-[0.1em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0">
+              <div key={item} className={`home-hero__service flex items-center gap-3 py-3.5 text-[10px] ${index === 0 ? 'home-hero__service--one' : index === 1 ? 'home-hero__service--two' : 'home-hero__service--three'}` uppercase tracking-[0.1em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0">
                 <span className="font-mono text-[9px] text-[#FFB7C5]">0{index + 1}</span>
                 <span>{item}</span>
               </div>
             ))}
           </div>
 
-          <div className="my-auto py-16 sm:py-20 lg:py-24">
-            <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#B0AAA8]">
+          <div className="my-auto py-12 sm:py-20 lg:py-24">
+            <div className="home-hero__eyebrow mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#B0AAA8]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFB7C5]" aria-hidden="true" />
               Less busywork. Better tools.
             </div>
 
-            <h1 className="max-w-[1180px] font-display text-[clamp(42px,10.2vw,142px)] font-medium uppercase leading-[0.82] tracking-[-0.075em] text-[#F2F0EF]">
-              <span className="block">Software that</span>
-              <span className="hero-outline-type block">
+            <h1 className="home-hero__headline max-w-[1180px] font-display text-[clamp(35px,10.6vw,142px)] sm:text-[clamp(58px,10.2vw,142px)] font-medium uppercase leading-[0.82] tracking-[-0.075em] text-[#F2F0EF]">
+              <span className="home-hero__headline-line home-hero__headline-line--one block">Software that</span>
+              <span className="home-hero__headline-line home-hero__headline-line--two hero-outline-type block">
                 does its job<span className="hero-title-period">.</span>
               </span>
             </h1>
 
-            <div className="mt-8 flex flex-col gap-7 border-t border-white/20 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="home-hero__intro mt-7 flex flex-col gap-6 border-t border-white/20 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-[540px] text-[13px] leading-[1.85] text-[#C3BFBD] sm:text-[14px]">
                 I’m Tihon, founder of EMTID Labs. I work directly with founders and small businesses in Poland and across Europe to build websites, Android apps and automations that save time and make the next step easier.
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="home-hero__actions flex flex-wrap items-center gap-x-6 gap-y-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('/contact')}
@@ -141,7 +158,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[0.15em] text-[#A09B99] sm:text-[9px]">
+          <div className="home-hero__footer mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[0.15em] text-[#A09B99] sm:text-[9px]">
             <span>Clear scope / Direct contact / Careful build</span>
             <span className="text-[#E7E1DE]">Introductory rates · USD</span>
             <span>Independent · Founder-led · Hands-on</span>
