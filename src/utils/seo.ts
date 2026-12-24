@@ -9,7 +9,7 @@ const PAGES: Record<RoutePath, PageSeo> = {
   '/': {
     title: 'Websites, Android Apps & AI Automation in Poland | EMTID Labs',
     description:
-      'Founder-led software studio working with businesses in Poland and across Europe. Custom websites from 2,200 PLN, native Android apps and practical workflow automation.',
+      'Founder-led software studio working with businesses in Poland and across Europe. Introductory custom website projects from $250, native Android apps and practical workflow automation.',
   },
   '/work': {
     title: 'Selected Work & Digital Product Builds | EMTID Labs',
@@ -44,7 +44,7 @@ const PAGES: Record<RoutePath, PageSeo> = {
   '/contact': {
     title: 'Start a Website, App or Automation Project | EMTID Labs',
     description:
-      'Tell EMTID Labs what you want to improve or build. Get a clear first scope and an honest starting estimate in PLN before work begins.',
+      'Tell EMTID Labs what you want to improve or build. Get a clear first scope and an honest starting estimate in USD before work begins.',
   },
   '/privacy': {
     title: 'Privacy Policy | EMTID Labs',
