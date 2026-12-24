@@ -168,7 +168,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
                 A closer look at Amp.
               </h2>
               <p className="text-[13px] leading-[1.85] text-[#9A9A9A]">
-                These are screens from the completed Android build. Amp brings workout logging, exercise selection, nutrition notes, training history, and progress statistics into one place.
+                These are screens from the current closed-beta Android build. Amp brings workout logging, exercise selection, nutrition notes, training history, and progress statistics into one place.
                 The figures visible in the screenshots are illustrative in-app data, not verified user outcomes or performance claims.
               </p>
             </div>
@@ -341,7 +341,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
               {productId === 'amp' ? 'Have a product idea that deserves the same care?' : 'Let’s shape the right solution for your product.'}
             </h2>
             <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
-              {productId === 'amp' ? 'Tell us what you want to make easier. We’ll help shape a clear first version and work out what it takes to build it.' : 'Tell us about the users, the problem, and what you need to launch. We can start by clarifying the scope.'}
+              {productId === 'amp' ? 'Tell me what you want to make easier. I’ll help shape a clear first version and work out what it takes to build it.' : 'Tell me about the users, the problem, and what you need to launch. We can start by clarifying the scope.'}
             </p>
           </div>
           <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
