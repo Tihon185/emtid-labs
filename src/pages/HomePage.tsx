@@ -18,7 +18,7 @@ const STUDIO_FACTS = [
   {
     value: '01',
     label: 'Direct contact',
-    detail: 'You speak directly with the person shaping and building the product, from first scope to final details.',
+    detail: 'You deal directly with the person shaping and building the product, from the first scope to the final details.',
   },
   {
     value: '04',
@@ -154,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.16em] text-[#777777]">
           <span>EMTID LABS / INDEPENDENT SOFTWARE STUDIO</span>
           <a href="#services" className="text-[#AAAAAA] transition-colors hover:text-[#FFB7C5]">
-            WHAT WE CAN HELP WITH ↓
+            WHAT I CAN HELP WITH ↓
           </a>
           <span className="hidden sm:inline">ONE SMALL STUDIO · FOUR SERVICES · THREE PRODUCTS</span>
         </div>
@@ -444,7 +444,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
             </div>
             <p className="max-w-[360px] text-[12px] leading-[1.85] text-[#929292]">
-              You don’t need a perfect specification. Bring us the problem or the rough idea — we’ll help define a sensible first step.
+              You don’t need a perfect specification. Bring me the problem or a rough idea. I’ll help you define a sensible first step.
             </p>
           </div>
 
