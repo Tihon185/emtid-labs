@@ -112,7 +112,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               'Websites & native Android',
               'AI workflows & integrations',
             ].map((item, index) => (
-              <div key={item} className={`home-hero__service flex items-center gap-3 py-3.5 text-[10px] ${index === 0 ? 'home-hero__service--one' : index === 1 ? 'home-hero__service--two' : 'home-hero__service--three'}` uppercase tracking-[0.1em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0">
+              <div key={item} className={`home-hero__service flex items-center gap-3 py-3.5 text-[10px] uppercase tracking-[0.1em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0 ${index === 0 ? 'home-hero__service--one' : index === 1 ? 'home-hero__service--two' : 'home-hero__service--three'}`}>
                 <span className="font-mono text-[9px] text-[#FFB7C5]">0{index + 1}</span>
                 <span>{item}</span>
               </div>
