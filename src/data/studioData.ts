@@ -167,7 +167,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Product Strategy & MVP',
     headline: 'Know what to build first.',
     description:
-      'We help you get clear on the user, the problem, and the smallest useful first release — before time and budget go into features that can wait.',
+      'I help you get clear on the user, the problem, and the smallest useful first release — before time and budget go into features that can wait.',
     deliverables: [
       'Product brief and success criteria',
       'Core user journeys and priorities',
@@ -184,7 +184,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Websites & Web Products',
     headline: 'Make it easy to see why someone should choose you.',
     description:
-      'We design and build responsive websites and web interfaces that explain your offer clearly, load quickly, and make the next step obvious.',
+      'I design and build responsive websites and web interfaces that explain your offer clearly, load quickly, and make the next step obvious.',
     deliverables: [
       'Clear page structure and content',
       'Responsive interface and design system',
@@ -201,7 +201,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Native Android Apps',
     headline: 'Put the product in people’s hands.',
     description:
-      'We build native Android apps with Kotlin and Jetpack Compose, with straightforward flows, reliable local data, and careful handling of offline and loading states.',
+      'I build native Android apps with Kotlin and Jetpack Compose, with straightforward flows, reliable local data, and careful handling of offline and loading states.',
     deliverables: [
       'Kotlin and Jetpack Compose interfaces',
       'Navigation and core user flows',
@@ -218,7 +218,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'AI & Workflow Automation',
     headline: 'Give repetitive work back to your team.',
     description:
-      'We connect AI to specific tasks — like sorting requests, extracting details, and drafting summaries — so routine work takes less time without hiding important decisions.',
+      'I connect AI to specific tasks — like sorting requests, extracting details, and drafting summaries — so routine work takes less time without hiding important decisions.',
     deliverables: [
       'Workflow review and automation plan',
       'AI and API integration plan',
@@ -239,7 +239,7 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'CLEAR SCOPE',
     idealFor: 'Founders who need to validate an idea before committing to a full build',
     description:
-      'We start with the actual problem, who it affects, and which part is worth solving first. Together, we turn that into a clear brief and a realistic first-release scope.',
+      'I start with the actual problem, who it affects, and which part is worth solving first. Together, we turn that into a clear brief and a realistic first-release scope.',
     outcomes: [
       'A clear product brief',
       'Priorities for the first release',
@@ -253,7 +253,7 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'PROJECT DELIVERY',
     idealFor: 'Small teams ready to launch a website, Android app, or focused digital product',
     description:
-      'We design and build the agreed website or product in clear stages. You see the work as it takes shape, give feedback early, and get a working build plus a clear handover.',
+      'I design and build the agreed website or product in clear stages. You see the work as it takes shape, give feedback early, and get a working build plus a clear handover.',
     outcomes: [
       'Scope and milestones agreed upfront',
       'Design and development in one workflow',
@@ -267,7 +267,7 @@ export const ENGAGEMENTS: EngagementModel[] = [
     duration: 'CONTINUOUS WORK',
     idealFor: 'Teams that need help improving an existing product after launch',
     description:
-      'Once the first version is live, we can help with the next useful improvements: new features, integrations, interface fixes, or technical cleanup.',
+      'Once the first version is live, I can help with the next useful improvements: new features, integrations, interface fixes, or technical cleanup.',
     outcomes: [
       'A prioritized list of next steps',
       'Small, reviewable improvements',
