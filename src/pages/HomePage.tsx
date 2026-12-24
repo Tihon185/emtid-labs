@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
-import { HeroParticleField } from '../components/three/HeroParticleField';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
-import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STUDIO_INFO } from '../data/studioData';
+import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STARTING_BUDGETS, STUDIO_INFO } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
 interface HomePageProps {
@@ -11,7 +10,7 @@ interface HomePageProps {
 }
 
 const MANIFESTO_WORDS =
-  'We start with the problem, not a feature list. What needs to become easier, and what is the simplest thing that will make it happen?'.split(
+  'I start with the problem, not a feature list. What needs to get easier, and what is the smallest useful thing we can build to make it happen?'.split(
     ' '
   );
 
@@ -57,7 +56,99 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      {/* Hero: the particle field is the canvas, not a side illustration. */}
+      {/* Editorial hero: lightweight video plate, grid and oversized type. */}
+      <section className="home-hero relative isolate flex min-h-[min(900px,100svh)] flex-col overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          <video
+            className="home-hero__video absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            tabIndex={-1}
+            aria-hidden="true"
+          >
+            <source
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_143740_52dbf3ef-ea20-4594-a1ad-91d6c2970159.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div className="home-hero__veil absolute inset-0" />
+          <div className="home-hero__grid absolute inset-0" />
+        </div>
+
+        <div className="site-container relative z-10 flex min-h-[min(900px,100svh)] w-full flex-1 flex-col pt-28 pb-6 sm:pt-32 sm:pb-8">
+          <div className="flex items-start justify-between gap-5">
+            <span className="eyebrow-rule">Independent software studio · Founder-led</span>
+            <span className="hidden text-right font-mono text-[9px] uppercase leading-[1.7] tracking-[0.15em] text-[#A4A09F] sm:block">
+              POLAND + EUROPE
+              <br />
+              PROJECT ENQUIRIES OPEN
+            </span>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:mt-16 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {[
+              'Product thinking & MVP scope',
+              'Websites & native Android',
+              'AI workflows & integrations',
+            ].map((item, index) => (
+              <div key={item} className="flex items-center gap-3 py-3.5 text-[10px] uppercase tracking-[0.1em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0">
+                <span className="font-mono text-[9px] text-[#FFB7C5]">0{index + 1}</span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="my-auto py-16 sm:py-20 lg:py-24">
+            <div className="mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#B0AAA8]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFB7C5]" aria-hidden="true" />
+              Less busywork. Better tools.
+            </div>
+
+            <h1 className="max-w-[1180px] font-display text-[clamp(42px,10.2vw,142px)] font-medium uppercase leading-[0.82] tracking-[-0.075em] text-[#F2F0EF]">
+              <span className="block">Software that</span>
+              <span className="hero-outline-type block">
+                does its job<span className="hero-title-period">.</span>
+              </span>
+            </h1>
+
+            <div className="mt-8 flex flex-col gap-7 border-t border-white/20 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-[540px] text-[13px] leading-[1.85] text-[#C3BFBD] sm:text-[14px]">
+                I’m Tihon, founder of EMTID Labs. I work directly with founders and small businesses in Poland and across Europe to build websites, Android apps and automations that save time and make the next step easier.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/contact')}
+                  className="studio-button"
+                >
+                  <span>Tell me about your project</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/work')}
+                  className="studio-text-link"
+                >
+                  <span>Selected work</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[0.15em] text-[#A09B99] sm:text-[9px]">
+            <span>Clear scope / Direct contact / Careful build</span>
+            <span className="text-[#E7E1DE]">Starting budgets from 900 PLN</span>
+            <span>Independent · Founder-led · Hands-on</span>
+          </div>
+        </div>
+      </section>
+
+
       <section className="relative isolate flex min-h-[min(920px,100svh)] flex-col justify-center overflow-hidden bg-[#0A0A0A] pt-28 pb-8 sm:pt-32 sm:pb-10">
         <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           <HeroParticleField />
@@ -102,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('/contact')}
                 className="studio-button"
               >
-                <span>Tell us what you need</span>
+                <span>Tell me what you need</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
 
@@ -201,18 +292,62 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* Starting budgets */}
+      <section id="pricing" className="border-y border-[#262626] bg-[#101010] py-20 sm:py-24">
+        <div className="site-container">
+          <div className="mb-10 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
+            <div>
+              <span className="eyebrow-rule">02 — Starting budgets</span>
+              <h2 className="mt-4 max-w-[760px] font-display text-[clamp(38px,5.4vw,68px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
+                Know the range before we talk.
+              </h2>
+            </div>
+            <p className="max-w-[380px] text-[12px] leading-[1.85] text-[#929292]">
+              I keep the scope clear and the pricing straightforward. These are realistic starting points for focused projects, not one-size-fits-all packages.
+            </p>
+          </div>
+
+          <div className="border-t border-[#343434]">
+            {STARTING_BUDGETS.map((item) => (
+              <div key={item.id} className="grid grid-cols-[36px_1fr_auto] items-start gap-3 border-b border-[#343434] py-5 sm:grid-cols-[48px_0.85fr_1.25fr_auto] sm:items-center sm:gap-6 sm:py-6">
+                <span className="pt-1 font-mono text-[9px] text-[#FFB7C5]">{item.index}</span>
+                <h3 className="font-display text-[17px] font-medium tracking-[-0.035em] text-[#EDEDED] sm:text-[19px]">
+                  {item.name}
+                </h3>
+                <p className="col-start-2 text-[11px] leading-[1.7] text-[#929292] sm:col-start-auto">
+                  {item.detail}
+                </p>
+                <strong className="row-start-1 whitespace-nowrap pt-0.5 text-right font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#F0EDEB] sm:row-auto sm:text-[11px]">
+                  from {item.price}
+                </strong>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <p className="max-w-[760px] text-[10px] leading-[1.75] text-[#777777]">
+              Indicative starting budgets in PLN. Final scope and any applicable VAT are confirmed in the written proposal. Hosting, paid APIs, subscriptions and third-party licences are separate.
+            </p>
+            <button type="button" onClick={() => onNavigate('/contact')} className="studio-text-link shrink-0">
+              <span>Ask about your scope</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Services */}
       <section id="services" className="py-24 sm:py-28">
         <div className="site-container">
           <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">02 — What we do</span>
+              <span className="eyebrow-rule">03 — What I do</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,76px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
-                Four ways we can help.
+                The work I take on.
               </h2>
             </div>
             <p className="max-w-[360px] text-[12px] leading-[1.85] text-[#929292]">
-              Bring us an idea, a product that needs work, or a process that wastes your time. We’ll work out the right scope before anything gets built.
+              Bring me an idea, a product that needs work, or a process that wastes your time. I’ll help define the right scope before anything gets built.
             </p>
           </div>
 
@@ -225,7 +360,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                   <span className="h-px flex-1 bg-[#282828]" aria-hidden="true" />
                   <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#777777]">
-                    {service.timeline}
+                    {service.startingPrice}
                   </span>
                 </div>
                 <h3 className="mt-5 font-display text-[25px] font-medium leading-[1.05] tracking-[-0.045em] text-[#EDEDED]">
@@ -269,13 +404,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">03 — Our own products</span>
+              <span className="eyebrow-rule">04 — Products in progress</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,74px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
-                Our own products.
+                Products I’m building.
               </h2>
             </div>
             <p className="max-w-[370px] text-[12px] leading-[1.85] text-[#929292]">
-              Amp is complete. Zenith and Vitalis are still in development. Each project page shows what exists today, so it’s clear what’s ready and what is still taking shape.
+              Amp is in closed beta. Zenith and Vitalis are earlier product explorations. Each page shows what exists today and what is still being worked on.
             </p>
           </div>
 
@@ -376,7 +511,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">04 — Working together</span>
+              <span className="eyebrow-rule">05 — Working together</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,72px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
                 Start where you are.
               </h2>
@@ -422,14 +557,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="border-t border-[#262626] bg-[radial-gradient(ellipse_52%_100%_at_20%_50%,rgba(255,255,255,0.03),transparent_72%)] py-24">
         <div className="site-container flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <span className="eyebrow-rule">05 — About EMTID Labs</span>
+            <span className="eyebrow-rule">06 — About EMTID Labs</span>
             <h2 className="mt-5 font-display text-[clamp(40px,6vw,72px)] font-medium leading-[0.94] tracking-[-0.07em] text-[#EDEDED]">
               Have something
               <br />
               worth building<span className="text-[#FFB7C5]">?</span>
             </h2>
             <p className="mt-5 max-w-[540px] text-[13px] leading-[1.85] text-[#999999]">
-              We’re EMTID Labs, a small independent software studio. Tell us what you’re trying to improve or bring to life. We’ll help work out a sensible first step.
+              I’m Tihon, founder of EMTID Labs. Tell me what you’re trying to improve or bring to life. I’ll help work out a sensible first step.
             </p>
           </div>
 
