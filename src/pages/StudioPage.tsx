@@ -48,7 +48,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
               I started EMTID Labs with a simple idea: technology should make something easier, not add more steps, dashboards, or features people do not need.
             </p>
             <p>
-              I keep product thinking, design, and development connected. That applies to our own products — including Amp, our completed workout diary — and to the websites, apps, and automations we build with founders and small teams.
+              I keep product thinking, design, and development connected. That applies to my own products — including Amp, a workout diary now in closed beta — and to the websites, apps, and automations I build with founders and small teams.
             </p>
 
             <div className="pt-5 mt-8 border-t border-[#353535] flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] tracking-[0.14em] uppercase text-[#777777]">
@@ -76,7 +76,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <span className="eyebrow-rule">02 — Operating principles</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,58px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-10">
-            How we decide what ships.
+            How I decide what ships.
           </h2>
 
           <div className="border-t border-[#353535]">
