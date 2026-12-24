@@ -14,11 +14,11 @@ const TIMELINES = ['Exploring', 'Next 1–3 months', 'Flexible'] as const;
 const FAQS = [
   {
     q: 'How do we get started?',
-    a: 'We begin with a conversation about your users, goals, constraints, and current stage. If the project looks like a fit, we’ll outline a possible scope and next steps before you commit.',
+    a: 'We begin with a conversation about your users, goals, constraints, and current stage. If the project looks like a fit, I’ll outline a possible scope and next steps before you commit.',
   },
   {
     q: 'Can you handle both design and development?',
-    a: 'Yes. Product definition, interface design, website development, native Android work, and practical AI integrations can be handled in one connected process. The exact scope depends on the project.',
+    a: 'Yes. I can handle product definition, interface design, website development, native Android work, and practical AI integrations in one connected process. The exact scope depends on the project.',
   },
   {
     q: 'How is a project priced?',
