@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
-import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STARTING_BUDGETS, STUDIO_INFO } from '../data/studioData';
+import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STARTING_BUDGETS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
 interface HomePageProps {
@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="mt-12 flex flex-col justify-between gap-6 border-t border-[#262626] pt-7 sm:flex-row sm:items-end sm:gap-10">
             <p className="max-w-[560px] text-[13px] leading-[1.9] text-[#A3A3A3] sm:text-[14px]">
-              We want the result to make something easier for the person using it. So we work out what matters, agree what can wait, and build the simplest version that does the job properly.
+              I want the result to make something easier for the person using it. We work out what matters, agree what can wait, and build the simplest version that does the job properly.
             </p>
             <p className="font-mono text-[9px] uppercase leading-[1.8] tracking-[0.15em] text-[#777777] sm:text-right">
               Clear scope first.
