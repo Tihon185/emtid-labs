@@ -42,7 +42,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             <span className="outline-stroke">for daily use.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
-            These are products from inside the studio. Amp is complete; Zenith and Vitalis are still in development. Each project page shows what exists today, not just the original idea.
+            These are products I’m building inside the studio. Amp is in closed beta; Zenith and Vitalis are earlier explorations. Each project page shows what exists today, not just the original idea.
           </p>
 
           {/* Architectural Filter Bar */}
