@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                     active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
-              </button>
+              </a>
             );
           })}
         </div>
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 key={item.route}
                 href={item.route}
                 onClick={(event) => { event.preventDefault(); handleLinkClick(item.route); }}
-                className={`text-left py-3.5 border-b border-white/[0.07] text-[13px] cursor-pointer ${
+                className={`block text-left py-3.5 border-b border-white/[0.07] text-[13px] cursor-pointer ${
                   active ? 'text-[#EDEDED]' : 'text-[#AAAAAA]'
                 }`}
               >
