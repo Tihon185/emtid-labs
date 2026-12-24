@@ -9,6 +9,7 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { StudioPage } from './pages/StudioPage';
 import { WorkPage } from './pages/WorkPage';
 import { RoutePath } from './types/studio';
+import { applyRouteSeo } from './utils/seo';
 
 class ViewErrorBoundary extends Component<
   { children: ReactNode; onReset: () => void },
@@ -83,19 +84,28 @@ export default function App() {
 
   const navigate = (nextRoute: RoutePath) => {
     setRoute(nextRoute);
-    window.location.hash = nextRoute === '/' ? '' : nextRoute;
+    window.history.pushState({}, '', nextRoute);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onLocationChange = () => {
       const hash = window.location.hash.replace(/^#/, '') as RoutePath;
-      setRoute(VALID_ROUTES.includes(hash) ? hash : '/');
+      const path = window.location.pathname as RoutePath;
+      setRoute(VALID_ROUTES.includes(hash) ? hash : VALID_ROUTES.includes(path) ? path : '/');
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onLocationChange);
+    window.addEventListener('hashchange', onLocationChange);
+    return () => {
+      window.removeEventListener('popstate', onLocationChange);
+      window.removeEventListener('hashchange', onLocationChange);
+    };
   }, []);
+
+  useEffect(() => {
+    applyRouteSeo(route);
+  }, [route]);
 
   useEffect(() => {
     let pending = false;
@@ -122,7 +132,7 @@ export default function App() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
 
-    const targets = Array.from(main.querySelectorAll<HTMLElement>('section > div')).filter(
+    const targets = Array.from(main.querySelectorAll<HTMLElement>('section:not(.home-hero) > div.site-container')).filter(
       (element) => !Array.from(element.querySelectorAll<HTMLElement>('*')).some((child) => child.classList.contains('sticky'))
     );
     const observer = new IntersectionObserver(
