@@ -11,10 +11,10 @@ export const StudioMotionField: React.FC = () => {
     if (!finePointer.matches || reducedMotion.matches) return;
 
     const onPointerMove = (event: PointerEvent) => {
-      const rect = root.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const width = Math.max(window.innerWidth, 1);
+      const height = Math.max(window.innerHeight, 1);
+      const x = event.clientX / width - 0.5;
+      const y = event.clientY / height - 0.5;
       root.style.setProperty('--field-shift-x', `${(x * 20).toFixed(1)}px`);
       root.style.setProperty('--field-shift-y', `${(y * 14).toFixed(1)}px`);
     };
@@ -22,11 +22,11 @@ export const StudioMotionField: React.FC = () => {
       root.style.setProperty('--field-shift-x', '0px');
       root.style.setProperty('--field-shift-y', '0px');
     };
-    root.addEventListener('pointermove', onPointerMove, { passive: true });
-    root.addEventListener('pointerleave', reset, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('blur', reset);
     return () => {
-      root.removeEventListener('pointermove', onPointerMove);
-      root.removeEventListener('pointerleave', reset);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('blur', reset);
     };
   }, []);
 
