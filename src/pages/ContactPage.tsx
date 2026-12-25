@@ -174,7 +174,7 @@ export const ContactPage: React.FC = () => {
 
           <div>
             <span className="block mb-2.5 text-[11px] text-[#C9C9C9]">Primary focus</span>
-            <div role="group" aria-label="Primary focus" className="grid grid-cols-2 gap-2">
+            <div role="group" aria-label="Primary focus" className="contact-scope-options grid grid-cols-2 gap-2">
               {SCOPES.map((item) => (
                 <button
                   key={item}
@@ -195,7 +195,7 @@ export const ContactPage: React.FC = () => {
 
           <div>
             <span className="block mb-2.5 text-[11px] text-[#C9C9C9]">Target timeline</span>
-            <div role="group" aria-label="Target timeline" className="grid grid-cols-3 gap-2">
+            <div role="group" aria-label="Target timeline" className="contact-timeline-options grid grid-cols-3 gap-2">
               {TIMELINES.map((item) => (
                 <button
                   key={item}
