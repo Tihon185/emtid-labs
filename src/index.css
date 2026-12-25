@@ -1087,3 +1087,26 @@ textarea.studio-field {
     will-change: auto;
   }
 }
+
+
+@media (max-width: 640px) {
+  .home-hero__actions > .studio-button {
+    width: min(100%, 360px);
+    min-width: 0;
+  }
+
+  .home-hero__service {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .home-hero__intro,
+  .home-hero__footer {
+    min-width: 0;
+  }
+
+  .home-hero__footer span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
