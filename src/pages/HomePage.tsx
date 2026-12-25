@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
+import { StudioMotionField } from '../components/brand/StudioMotionField';
 import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STARTING_BUDGETS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
@@ -36,33 +37,32 @@ const STUDIO_FACTS = [
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const manifestoRef = useRef<HTMLElement | null>(null);
   const [wordRevealRatio, setWordRevealRatio] = useState(0.38);
-  const [showHeroVideo, setShowHeroVideo] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateVideo = () => setShowHeroVideo(media.matches && !reducedMotion.matches);
-    updateVideo();
-    media.addEventListener('change', updateVideo);
-    reducedMotion.addEventListener('change', updateVideo);
-    return () => {
-      media.removeEventListener('change', updateVideo);
-      reducedMotion.removeEventListener('change', updateVideo);
-    };
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    let previous = -1;
+    const update = () => {
+      frame = 0;
       const el = manifestoRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const progress = (vh * 0.85 - rect.top) / (vh * 0.72 + rect.height * 0.35);
-      setWordRevealRatio(Math.max(0.18, Math.min(1, progress)));
+      const next = Math.max(0.18, Math.min(1, progress));
+      if (Math.abs(next - previous) > 0.012) {
+        previous = next;
+        setWordRevealRatio(next);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const amp = PRODUCTS.find((p) => p.id === 'amp')!;
@@ -72,31 +72,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div>
       {/* Editorial hero: lightweight video plate, grid and oversized type. */}
-      <section className="home-hero relative isolate flex min-h-[min(900px,100svh)] flex-col overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
+      <section className="home-hero relative isolate flex min-h-[min(960px,100svh)] flex-col overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           <div className="home-hero__ambient absolute inset-0" />
-          {showHeroVideo && (
-            <video
-              className="home-hero__video absolute inset-0 h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="none"
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <source
-                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_143740_52dbf3ef-ea20-4594-a1ad-91d6c2970159.mp4"
-                type="video/mp4"
-              />
-            </video>
-          )}
+          <StudioMotionField />
           <div className="home-hero__veil absolute inset-0" />
           <div className="home-hero__grid absolute inset-0" />
         </div>
 
-        <div className="site-container relative z-10 flex min-h-[min(900px,100svh)] w-full flex-1 flex-col pt-28 pb-6 sm:pt-32 sm:pb-8">
+        <div className="site-container relative z-10 flex min-h-[min(960px,100svh)] w-full flex-1 flex-col pt-[96px] pb-5 sm:pt-32 sm:pb-8">
           <div className="flex items-start justify-between gap-5">
             <span className="eyebrow-rule">Independent software studio · Founder-led</span>
             <span className="hidden text-right font-mono text-[9px] uppercase leading-[1.7] tracking-[0.15em] text-[#A4A09F] sm:block">
@@ -106,38 +90,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </span>
           </div>
 
-          <div className="home-hero__services mt-8 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:mt-16 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="home-hero__services mt-6 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:mt-16 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
               'Product thinking & MVP scope',
               'Websites & native Android',
               'AI workflows & integrations',
             ].map((item, index) => (
-              <div key={item} className={`home-hero__service flex items-center gap-3 py-3.5 text-[10px] uppercase tracking-[0.1em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0 ${index === 0 ? 'home-hero__service--one' : index === 1 ? 'home-hero__service--two' : 'home-hero__service--three'}`}>
+              <div key={item} className={`home-hero__service flex items-center gap-3 py-2.5 text-[9px] uppercase tracking-[0.085em] text-[#D0CDCB] sm:px-5 sm:py-4 first:sm:pl-0 last:sm:pr-0 ${index === 0 ? 'home-hero__service--one' : index === 1 ? 'home-hero__service--two' : 'home-hero__service--three'}`}>
                 <span className="font-mono text-[9px] text-[#FFB7C5]">0{index + 1}</span>
                 <span>{item}</span>
               </div>
             ))}
           </div>
 
-          <div className="my-auto py-12 sm:py-20 lg:py-24">
+          <div className="my-auto py-8 sm:py-20 lg:py-24">
             <div className="home-hero__eyebrow mb-5 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#B0AAA8]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFB7C5]" aria-hidden="true" />
               Less busywork. Better tools.
             </div>
 
-            <h1 className="home-hero__headline max-w-[1180px] font-display text-[clamp(35px,10.6vw,142px)] sm:text-[clamp(58px,10.2vw,142px)] font-medium uppercase leading-[0.82] tracking-[-0.075em] text-[#F2F0EF]">
+            <h1 className="home-hero__headline max-w-[1180px] font-display text-[clamp(36px,10.6vw,70px)] sm:text-[clamp(58px,10.2vw,142px)] font-medium uppercase leading-[0.82] tracking-[-0.075em] text-[#F2F0EF]">
               <span className="home-hero__headline-line home-hero__headline-line--one block">Software that</span>
               <span className="home-hero__headline-line home-hero__headline-line--two hero-outline-type block">
                 does its job<span className="hero-title-period">.</span>
               </span>
             </h1>
 
-            <div className="home-hero__intro mt-7 flex flex-col gap-6 border-t border-white/20 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-[540px] text-[13px] leading-[1.85] text-[#C3BFBD] sm:text-[14px]">
+            <div className="home-hero__intro mt-6 flex flex-col gap-5 border-t border-white/20 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-[540px] text-[12px] leading-[1.8] text-[#C3BFBD] sm:text-[14px]">
                 I’m Tihon, founder of EMTID Labs. I work directly with founders and small businesses in Poland and across Europe to build websites, Android apps and automations that save time and make the next step easier.
               </p>
 
-              <div className="home-hero__actions flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="home-hero__actions flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('/contact')}
@@ -158,7 +142,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="home-hero__footer mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[0.15em] text-[#A09B99] sm:text-[9px]">
+          <div className="home-hero__footer mt-auto flex flex-col items-start justify-between gap-2 border-t sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3 border-white/15 pt-5 font-mono text-[8px] uppercase tracking-[0.15em] text-[#A09B99] sm:text-[9px]">
             <span>Clear scope / Direct contact / Careful build</span>
             <span className="text-[#E7E1DE]">Introductory rates · USD</span>
             <span>Independent · Founder-led · Hands-on</span>
@@ -296,7 +280,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
             {CAPABILITIES.map((service) => (
               <article key={service.id} className="border-t border-[#303030] py-7 sm:py-8">
                 <div className="flex items-center justify-between gap-4">
@@ -317,6 +301,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="mt-3 max-w-[520px] text-[12px] leading-[1.85] text-[#969696]">
                   {service.description}
                 </p>
+                <div className="mt-4 border-l border-[#454545] pl-3.5">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#777777]">A good fit for</span>
+                  <p className="mt-1 text-[11px] leading-[1.7] text-[#B5B5B5]">{service.bestFor}</p>
+                  <p className="mt-2 text-[10px] leading-[1.7] text-[#777777]">{service.scopeNote}</p>
+                </div>
                 <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
                   {service.deliverables.slice(0, 3).map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[10px] leading-[1.6] text-[#B0B0B0]">
