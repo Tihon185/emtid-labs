@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, Check, Minus } from 'lucide-react';
+import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { CAPABILITIES, ENGAGEMENTS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
@@ -98,7 +99,9 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             {CAPABILITIES.map((service) => (
               <article
                 key={service.id}
-                className="min-w-0 border border-[#303030] bg-[#101010] p-5 sm:p-7 lg:p-8"
+                onPointerMove={handleSpotlightMove}
+                onPointerLeave={handleSpotlightLeave}
+                className="capability-service-card card-spotlight min-w-0 border border-[#303030] bg-[#101010] p-5 sm:p-7 lg:p-8"
                 style={{ borderTopColor: service.accentHex, borderTopWidth: '2px' }}
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
