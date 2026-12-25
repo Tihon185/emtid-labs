@@ -3,7 +3,7 @@ name: Build Cloudflare Pages ZIP
 on:
   push:
     branches:
-      - studio/lead-focused-refresh-clean
+      - studio/mobile-motion-services-refresh
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
       - name: Check out the site version to package
         uses: actions/checkout@v4
         with:
-          ref: studio/lead-focused-refresh-clean
+          ref: studio/mobile-motion-services-refresh
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
