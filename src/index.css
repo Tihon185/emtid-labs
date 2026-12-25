@@ -1110,3 +1110,11 @@ textarea.studio-field {
     overflow-wrap: anywhere;
   }
 }
+
+
+@media (max-width: 380px) {
+  .contact-scope-options,
+  .contact-timeline-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
