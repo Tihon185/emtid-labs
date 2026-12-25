@@ -71,7 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      {/* Editorial hero: lightweight video plate, grid and oversized type. */}
+      {/* Editorial hero: layered animated ribbon field, grid and oversized type. */}
       <section className="home-hero relative isolate flex min-h-[min(960px,100svh)] flex-col overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           <div className="home-hero__ambient absolute inset-0" />
