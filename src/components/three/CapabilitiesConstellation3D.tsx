@@ -24,12 +24,31 @@ export const CapabilitiesConstellation3D: React.FC<CapabilitiesConstellation3DPr
   const mountRef = useRef<HTMLDivElement | null>(null);
   const activeIdRef = useRef(activeId);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [useStaticArtwork, setUseStaticArtwork] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(max-width: 760px), (pointer: coarse)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    const compact = window.matchMedia('(max-width: 760px), (pointer: coarse)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setUseStaticArtwork(compact.matches || reduced.matches);
+    compact.addEventListener('change', update);
+    reduced.addEventListener('change', update);
+    update();
+    return () => {
+      compact.removeEventListener('change', update);
+      reduced.removeEventListener('change', update);
+    };
+  }, []);
 
   useEffect(() => {
     activeIdRef.current = activeId;
   }, [activeId]);
 
   useEffect(() => {
+    if (useStaticArtwork) return;
     const container = mountRef.current;
     if (!container) return;
 
@@ -307,23 +326,53 @@ export const CapabilitiesConstellation3D: React.FC<CapabilitiesConstellation3DPr
       }
       return;
     }
-  }, []);
+  }, [useStaticArtwork]);
+
+  const staticNodes = [
+    { id: 'strategy', label: 'STRATEGY', x: 50, y: 17, color: '#FFB7C5' },
+    { id: 'design', label: 'WEB', x: 83, y: 50, color: '#A89BFF' },
+    { id: 'android', label: 'ANDROID', x: 50, y: 83, color: '#C8FF00' },
+    { id: 'ai', label: 'AUTOMATION', x: 17, y: 50, color: '#83CBC3' },
+  ];
+  const showStaticArtwork = useStaticArtwork || webglFailed;
 
   return (
-    <div className="relative w-full h-[340px] sm:h-[400px] border border-[#262626] rounded-[4px] bg-[#0D0D0D] overflow-hidden">
-      <div ref={mountRef} className="w-full h-full" />
-      <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
-        <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#777777]">
-          SYSTEM TOPOLOGY / 04 DISCIPLINES
-        </span>
-        <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#FFB7C5]">
-          {activeId.toUpperCase()}
-        </span>
-      </div>
-      {webglFailed && (
-        <div className="absolute inset-0 flex items-center justify-center text-xs font-mono text-[#777777]">
-          EMTID LABS / DISCIPLINE ARCHITECTURE
+    <div className="relative h-[300px] w-full overflow-hidden rounded-[4px] border border-[#262626] bg-[#0D0D0D] sm:h-[360px]">
+      {showStaticArtwork ? (
+        <div className="capability-static-art absolute inset-0" aria-label="Four connected studio disciplines">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <circle cx="300" cy="210" r="118" fill="none" stroke="rgba(255,255,255,.13)" />
+            <circle cx="300" cy="210" r="158" fill="none" stroke="rgba(255,255,255,.07)" strokeDasharray="3 8" />
+            <path d="M300 75 L300 210 L495 210 M300 210 L300 345 M300 210 L105 210" fill="none" stroke="rgba(255,255,255,.17)" strokeWidth="1" />
+            <path d="M300 75 L495 210 L300 345 L105 210 Z" fill="none" stroke="rgba(255,183,197,.16)" strokeWidth="1" />
+          </svg>
+          <div className="capability-static-art__core">
+            <img src="/assets/brand/emtid-mark.svg" alt="" aria-hidden="true" />
+            <span>EMTID LABS</span>
+          </div>
+          {staticNodes.map((node) => {
+            const active = node.id === activeId;
+            return (
+              <div
+                key={node.id}
+                className={`capability-static-art__node ${active ? 'is-active' : ''}`}
+                style={{ left: `${node.x}%`, top: `${node.y}%`, borderColor: active ? node.color : 'rgba(255,255,255,.22)', color: active ? node.color : '#777777' }}
+              >
+                <span className="capability-static-art__dot" style={{ backgroundColor: node.color }} />
+                <span>{node.label}</span>
+              </div>
+            );
+          })}
+          <div className="absolute bottom-4 left-4 font-mono text-[8px] uppercase tracking-[0.16em] text-[#606060]">Product · Design · Engineering</div>
         </div>
+      ) : (
+        <>
+          <div ref={mountRef} className="h-full w-full" />
+          <div className="pointer-events-none absolute inset-x-4 top-3.5 flex items-center justify-between">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#777777]">SYSTEM TOPOLOGY / 04 DISCIPLINES</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#FFB7C5]">{activeId.toUpperCase()}</span>
+          </div>
+        </>
       )}
     </div>
   );
