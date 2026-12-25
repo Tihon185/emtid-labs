@@ -80,8 +80,8 @@ export const StudioMotionField: React.FC = () => {
 
         <g className="studio-motion-field__layer studio-motion-field__layer--main">
           <path d="M185 835C305 360 550 70 820 260C1090 450 1100 820 1480 675" stroke="url(#emtid-ribbon-main)" strokeWidth="112" strokeLinecap="round" opacity="0.12" filter="url(#emtid-soft-glow)" />
-          <path className="studio-motion-field__draw studio-motion-field__draw--wide" pathLength="1" d="M185 835C305 360 550 70 820 260C1090 450 1100 820 1480 675" stroke="url(#emtid-ribbon-main)" strokeWidth="30" strokeLinecap="round" opacity="0.3" />
-          <path className="studio-motion-field__draw" pathLength="1" d="M185 835C305 360 550 70 820 260C1090 450 1100 820 1480 675" stroke="url(#emtid-ribbon-edge)" strokeWidth="2.1" strokeLinecap="round" />
+          <path className="studio-motion-field__draw studio-motion-field__draw--wide" pathLength={1} d="M185 835C305 360 550 70 820 260C1090 450 1100 820 1480 675" stroke="url(#emtid-ribbon-main)" strokeWidth="30" strokeLinecap="round" opacity="0.3" />
+          <path className="studio-motion-field__draw" pathLength={1} d="M185 835C305 360 550 70 820 260C1090 450 1100 820 1480 675" stroke="url(#emtid-ribbon-edge)" strokeWidth="2.1" strokeLinecap="round" />
           <path d="M224 858C345 395 580 125 844 298C1106 470 1140 846 1515 710" stroke="rgba(242,240,238,.4)" strokeWidth="1.3" />
           <path d="M262 883C380 430 610 160 866 335C1122 495 1180 874 1550 745" stroke="rgba(255,183,197,.28)" strokeWidth="1.2" />
           <path d="M302 908C415 465 640 195 890 370C1140 523 1218 900 1585 780" stroke="rgba(242,240,238,.2)" strokeWidth="1" />
