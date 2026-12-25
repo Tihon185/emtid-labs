@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Minus } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
@@ -31,6 +31,95 @@ const STUDIO_FACTS = [
     value: '03',
     label: 'In-house products',
     detail: 'Amp, Zenith, and Vitalis — each shown at its actual stage of development.',
+  },
+];
+
+const HOME_PROCESS = [
+  {
+    index: '01',
+    title: 'Find the actual problem',
+    detail: 'We start with the person using the product, the task they are trying to finish and the friction getting in the way.',
+    output: 'A focused brief and a shared definition of done.',
+  },
+  {
+    index: '02',
+    title: 'Make the scope real',
+    detail: 'I map the key journey, separate essentials from later ideas and make decisions about content, integrations and technical constraints.',
+    output: 'A written scope, deliverables, exclusions and milestones.',
+  },
+  {
+    index: '03',
+    title: 'Build in visible steps',
+    detail: 'The interface and functionality take shape in reviewable stages. Feedback is gathered against the agreed scope, not left until the end.',
+    output: 'A working version with clear review points.',
+  },
+  {
+    index: '04',
+    title: 'Test and hand it over',
+    detail: 'We check the agreed paths, resolve the in-scope issues and make sure you know where the project files, accounts and next steps live.',
+    output: 'The agreed build, source files and handover notes.',
+  },
+];
+
+const HOME_SCENARIOS = [
+  {
+    index: '01 / EARLY PRODUCT',
+    title: 'You have an idea, but not a build plan.',
+    problem: 'The concept is clear in your head, but the audience, core journey and first feature set are still moving targets.',
+    startingPoint: 'Product discovery, user-flow mapping and a deliberately small MVP scope.',
+    accent: '#FFB7C5',
+  },
+  {
+    index: '02 / SMALL BUSINESS',
+    title: 'Your website no longer reflects the business.',
+    problem: 'Visitors cannot quickly understand what you offer, who it is for or how to take the next step.',
+    startingPoint: 'Clear page structure, sharper messaging and a responsive website with a direct contact path.',
+    accent: '#A89BFF',
+  },
+  {
+    index: '03 / OPERATIONS',
+    title: 'The same manual task keeps coming back.',
+    problem: 'Information is copied between tools, routine updates are easy to miss and small admin tasks interrupt the work.',
+    startingPoint: 'Map one repeatable process and automate a clearly defined trigger-to-action flow.',
+    accent: '#83CBC3',
+  },
+];
+
+const HOME_HANDOVER = [
+  {
+    title: 'Your files',
+    detail: 'The agreed source files and project assets are handed over in an organised form.',
+  },
+  {
+    title: 'Your accounts',
+    detail: 'Domains, hosting, subscriptions and third-party services should remain under your ownership wherever possible.',
+  },
+  {
+    title: 'A clear record',
+    detail: 'You receive the agreed scope, key decisions and practical notes needed to understand what was delivered.',
+  },
+  {
+    title: 'A next step',
+    detail: 'Anything outside the original scope is listed separately, so future work can be prioritised without guesswork.',
+  },
+];
+
+const HOME_FAQS = [
+  {
+    question: 'Do I need a complete specification before reaching out?',
+    answer: 'No. A short description of the problem, audience and what you want to improve is enough for an initial conversation. If the idea is still unclear, product scoping can be the first paid step.',
+  },
+  {
+    question: 'Are the prices on this site fixed quotes?',
+    answer: 'They are introductory starting prices for the specific boundaries shown. The final deliverables, exclusions, timeline and price are confirmed in writing after the scope is understood.',
+  },
+  {
+    question: 'Can you take on a project that needs more than the starter package?',
+    answer: 'Yes, when the requirements and schedule are a good fit. Larger features, extra pages, custom backends, advanced integrations and ongoing support are scoped and priced separately.',
+  },
+  {
+    question: 'Who owns the website or application after handover?',
+    answer: 'The agreed source files and project materials are handed over. Third-party accounts and services should be created in your name where possible; recurring fees remain separate from the build price.',
   },
 ];
 
@@ -280,9 +369,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {CAPABILITIES.map((service) => (
-              <article key={service.id} className="border-t border-[#303030] py-7 sm:py-8">
+              <article
+                key={service.id}
+                onPointerMove={handleSpotlightMove}
+                onPointerLeave={handleSpotlightLeave}
+                className="home-service-card card-spotlight min-w-0 border border-[#303030] bg-[#101010] px-5 py-7 sm:px-7 sm:py-8"
+                style={{ borderTopColor: service.accentHex, borderTopWidth: '2px' }}
+              >
                 <div className="flex items-center justify-between gap-4">
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#777777]">
                     {service.index} / SERVICE
@@ -307,14 +402,43 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <p className="mt-1 text-[11px] leading-[1.7] text-[#B5B5B5]">{service.bestFor}</p>
                   <p className="mt-2 text-[10px] leading-[1.7] text-[#777777]">{service.scopeNote}</p>
                 </div>
-                <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {service.deliverables.slice(0, 3).map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[10px] leading-[1.6] text-[#B0B0B0]">
-                      <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[#777777]" aria-hidden="true" />
+                    <span key={item} className="border border-[#343434] px-2.5 py-1.5 text-[9px] leading-[1.5] text-[#B0B0B0]">
                       {item}
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
+                <div className="home-service-card__scope mt-6 grid grid-cols-1 gap-5 border-t border-[#303030] pt-5 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <div className="mb-3 flex items-center gap-2">
+                      <Check className="h-3 w-3 text-[#FFB7C5]" aria-hidden="true" />
+                      <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#D4D0CE]">Included in the starter</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {service.includes.slice(0, 3).map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-[10px] leading-[1.65] text-[#A6A6A6]">
+                          <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[#777777]" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="min-w-0 border-t border-[#292929] pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                    <div className="mb-3 flex items-center gap-2">
+                      <Minus className="h-3 w-3 text-[#777777]" aria-hidden="true" />
+                      <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#777777]">Scoped separately</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {service.notIncluded.slice(0, 2).map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-[10px] leading-[1.65] text-[#777777]">
+                          <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[#444444]" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -334,12 +458,45 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      <section className="home-process-section border-y border-[#262626] bg-[#0F0F0F] py-20 sm:py-28">
+        <div className="site-container">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+            <div>
+              <span className="eyebrow-rule">04 — From first note to handover</span>
+              <h2 className="mt-4 max-w-[780px] font-display text-[clamp(38px,5.7vw,72px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
+                No mystery between brief and build.
+              </h2>
+            </div>
+            <p className="max-w-[360px] text-[12px] leading-[1.85] text-[#929292]">
+              A small, visible process keeps decisions moving and makes it easier to spot a scope change before it becomes a surprise.
+            </p>
+          </div>
+
+          <div className="home-process-grid grid grid-cols-1 gap-0 sm:grid-cols-2 xl:grid-cols-4">
+            {HOME_PROCESS.map((step) => (
+              <article key={step.index} className="home-process-card group relative border-t border-[#454545] px-0 py-6 sm:px-5 sm:py-7 first:sm:pl-0 last:sm:pr-0">
+                <div className="home-process-card__head flex items-center justify-between gap-3">
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#FFB7C5]">{step.index} / PROCESS</span>
+                  <span className="home-process-card__node" aria-hidden="true" />
+                </div>
+                <h3 className="mt-7 max-w-[230px] font-display text-[24px] font-medium leading-[1.05] tracking-[-0.045em] text-[#EDEDED]">{step.title}</h3>
+                <p className="mt-3 max-w-[280px] text-[11px] leading-[1.85] text-[#929292]">{step.detail}</p>
+                <div className="mt-6 border-l border-[#FFB7C5]/40 pl-3">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#777777]">You leave this step with</span>
+                  <p className="mt-1.5 text-[10px] leading-[1.7] text-[#C5C1BF]">{step.output}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* In-house projects now follow the point of view and services. */}
       <section id="work" className="border-t border-[#262626] py-24 sm:py-28">
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">04 — Products in progress</span>
+              <span className="eyebrow-rule">05 — Products in progress</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,74px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
                 Products I’m building.
               </h2>
@@ -439,12 +596,42 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      <section className="border-t border-[#262626] py-20 sm:py-28">
+        <div className="site-container">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="eyebrow-rule">05 — Where I can help</span>
+              <h2 className="mt-4 max-w-[780px] font-display text-[clamp(38px,5.7vw,72px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
+                Start with the problem you already have.
+              </h2>
+            </div>
+            <p className="max-w-[360px] text-[12px] leading-[1.85] text-[#929292]">
+              You do not need to know the technology or arrive with a finished specification. Start with the part that is unclear, slow or getting in the way.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+            {HOME_SCENARIOS.map((item) => (
+              <article key={item.index} className="home-scenario-card group min-w-0 border border-[#303030] bg-[#101010] p-6 sm:p-7" style={{ '--scenario-accent': item.accent } as React.CSSProperties}>
+                <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#888888]">{item.index}</span>
+                <div className="home-scenario-card__line my-7 h-px w-full bg-[#343434]" />
+                <h3 className="max-w-[300px] font-display text-[25px] font-medium leading-[1.08] tracking-[-0.045em] text-[#EDEDED]">{item.title}</h3>
+                <p className="mt-4 text-[11px] leading-[1.8] text-[#929292]">{item.problem}</p>
+                <div className="mt-7 border-t border-[#303030] pt-5">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#777777]">A sensible starting point</span>
+                  <p className="mt-2 text-[11px] leading-[1.75] text-[#C4C0BE]">{item.startingPoint}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Ways of working */}
       <section className="border-t border-[#262626] bg-white/[0.012] py-24 sm:py-28">
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">05 — Working together</span>
+              <span className="eyebrow-rule">08 — Working together</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,72px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
                 Start where you are.
               </h2>
@@ -486,11 +673,70 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      <section className="home-handover-section border-t border-[#262626] bg-[#101010] py-20 sm:py-24">
+        <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <span className="eyebrow-rule">06 — Ownership & handover</span>
+            <h2 className="mt-4 max-w-[520px] font-display text-[clamp(38px,5.5vw,68px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
+              The work should stay yours.
+            </h2>
+            <p className="mt-5 max-w-[440px] text-[12px] leading-[1.9] text-[#929292]">
+              Handover is part of the project, not an afterthought. The exact files and access depend on the agreed service, but ownership and responsibilities are discussed before the build starts.
+            </p>
+            <button type="button" onClick={() => onNavigate('/capabilities')} className="studio-text-link mt-5">
+              <span>Review service boundaries</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2">
+            {HOME_HANDOVER.map((item, index) => (
+              <article key={item.title} className="home-handover-item border-t border-[#393939] py-5 sm:px-5 sm:py-6 first:sm:pl-0 last:sm:pr-0">
+                <span className="font-mono text-[9px] tracking-[0.15em] text-[#FFB7C5]">0{index + 1} / HANDOVER</span>
+                <h3 className="mt-3 font-display text-[22px] font-medium tracking-[-0.04em] text-[#EDEDED]">{item.title}</h3>
+                <p className="mt-2 max-w-[310px] text-[11px] leading-[1.8] text-[#929292]">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#262626] py-20 sm:py-24">
+        <div className="site-container">
+          <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <span className="eyebrow-rule">07 — Before you reach out</span>
+              <h2 className="mt-4 font-display text-[clamp(36px,5.2vw,62px)] font-medium leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
+                A few useful answers.
+              </h2>
+            </div>
+            <p className="max-w-[330px] text-[11px] leading-[1.8] text-[#888888]">
+              Clear expectations make a better first conversation.
+            </p>
+          </div>
+          <div className="home-faq-list border-t border-[#373737]">
+            {HOME_FAQS.map((item, index) => (
+              <details key={item.question} className="home-faq group border-b border-[#373737]">
+                <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-4 py-4">
+                  <span className="flex items-start gap-4 sm:items-center">
+                    <span className="pt-1 font-mono text-[9px] text-[#FFB7C5] sm:pt-0">0{index + 1}</span>
+                    <span className="font-display text-[17px] font-medium tracking-[-0.03em] text-[#E7E4E2] sm:text-[19px]">{item.question}</span>
+                  </span>
+                  <span className="home-faq__plus relative h-5 w-5 shrink-0" aria-hidden="true" />
+                </summary>
+                <div className="pb-5 pl-8 sm:pl-10">
+                  <p className="max-w-[760px] text-[12px] leading-[1.85] text-[#929292]">{item.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Final invitation */}
       <section className="border-t border-[#262626] bg-[radial-gradient(ellipse_52%_100%_at_20%_50%,rgba(255,255,255,0.03),transparent_72%)] py-24">
         <div className="site-container flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <span className="eyebrow-rule">06 — About EMTID Labs</span>
+            <span className="eyebrow-rule">09 — About EMTID Labs</span>
             <h2 className="mt-5 font-display text-[clamp(40px,6vw,72px)] font-medium leading-[0.94] tracking-[-0.07em] text-[#EDEDED]">
               Have something
               <br />
