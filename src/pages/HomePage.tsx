@@ -600,7 +600,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">05 — Where I can help</span>
+              <span className="eyebrow-rule">06 — Where I can help</span>
               <h2 className="mt-4 max-w-[780px] font-display text-[clamp(38px,5.7vw,72px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
                 Start with the problem you already have.
               </h2>
@@ -631,7 +631,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">08 — Working together</span>
+              <span className="eyebrow-rule">09 — Working together</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,72px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
                 Start where you are.
               </h2>
@@ -676,7 +676,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="home-handover-section border-t border-[#262626] bg-[#101010] py-20 sm:py-24">
         <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <span className="eyebrow-rule">06 — Ownership & handover</span>
+            <span className="eyebrow-rule">07 — Ownership & handover</span>
             <h2 className="mt-4 max-w-[520px] font-display text-[clamp(38px,5.5vw,68px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
               The work should stay yours.
             </h2>
@@ -704,7 +704,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <span className="eyebrow-rule">07 — Before you reach out</span>
+              <span className="eyebrow-rule">08 — Before you reach out</span>
               <h2 className="mt-4 font-display text-[clamp(36px,5.2vw,62px)] font-medium leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
                 A few useful answers.
               </h2>
@@ -736,7 +736,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="border-t border-[#262626] bg-[radial-gradient(ellipse_52%_100%_at_20%_50%,rgba(255,255,255,0.03),transparent_72%)] py-24">
         <div className="site-container flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <span className="eyebrow-rule">09 — About EMTID Labs</span>
+            <span className="eyebrow-rule">10 — About EMTID Labs</span>
             <h2 className="mt-5 font-display text-[clamp(40px,6vw,72px)] font-medium leading-[0.94] tracking-[-0.07em] text-[#EDEDED]">
               Have something
               <br />
