@@ -34,7 +34,12 @@ export interface CapabilityItem {
   title: string;
   headline: string;
   description: string;
+  bestFor: string;
+  scopeNote: string;
+  priceNote?: string;
   deliverables: string[];
+  includes: string[];
+  notIncluded: string[];
   timeline: string;
   startingPrice: string;
   accentHex: string;
