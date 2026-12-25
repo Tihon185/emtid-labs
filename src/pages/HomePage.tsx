@@ -238,7 +238,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="border-t border-[#343434]">
             {STARTING_BUDGETS.map((item) => (
-              <div key={item.id} className="grid grid-cols-[36px_1fr_auto] items-start gap-3 border-b border-[#343434] py-5 sm:grid-cols-[48px_0.85fr_1.25fr_auto] sm:items-center sm:gap-6 sm:py-6">
+              <div key={item.id} className="grid grid-cols-[24px_minmax(0,1fr)_auto] items-start gap-2 border-b border-[#343434] py-5 sm:grid-cols-[48px_0.85fr_1.25fr_auto] sm:items-center sm:gap-6 sm:py-6">
                 <span className="pt-1 font-mono text-[9px] text-[#FFB7C5]">{item.index}</span>
                 <h3 className="font-display text-[17px] font-medium tracking-[-0.035em] text-[#EDEDED] sm:text-[19px]">
                   {item.name}
@@ -301,6 +301,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="mt-3 max-w-[520px] text-[12px] leading-[1.85] text-[#969696]">
                   {service.description}
                 </p>
+                {service.priceNote && <p className="mt-2 text-[10px] leading-[1.7] text-[#777777]">{service.priceNote}</p>}
                 <div className="mt-4 border-l border-[#454545] pl-3.5">
                   <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#777777]">A good fit for</span>
                   <p className="mt-1 text-[11px] leading-[1.7] text-[#B5B5B5]">{service.bestFor}</p>
