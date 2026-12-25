@@ -611,7 +611,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
             {HOME_SCENARIOS.map((item) => (
-              <article key={item.index} className="home-scenario-card group min-w-0 border border-[#303030] bg-[#101010] p-6 sm:p-7" style={{ '--scenario-accent': item.accent } as React.CSSProperties}>
+              <article key={item.index} className="home-scenario-card group min-w-0 border border-[#303030] bg-[#101010] p-6 sm:p-7" style={{ '--scenario-accent': item.accent } as React.CSSProperties & { '--scenario-accent': string }}>
                 <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#888888]">{item.index}</span>
                 <div className="home-scenario-card__line my-7 h-px w-full bg-[#343434]" />
                 <h3 className="max-w-[300px] font-display text-[25px] font-medium leading-[1.08] tracking-[-0.045em] text-[#EDEDED]">{item.title}</h3>
@@ -631,7 +631,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">09 — Working together</span>
+              <span className="eyebrow-rule">07 — Working together</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,72px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
                 Start where you are.
               </h2>
@@ -676,7 +676,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="home-handover-section border-t border-[#262626] bg-[#101010] py-20 sm:py-24">
         <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <span className="eyebrow-rule">07 — Ownership & handover</span>
+            <span className="eyebrow-rule">08 — Ownership & handover</span>
             <h2 className="mt-4 max-w-[520px] font-display text-[clamp(38px,5.5vw,68px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
               The work should stay yours.
             </h2>
@@ -704,7 +704,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <span className="eyebrow-rule">08 — Before you reach out</span>
+              <span className="eyebrow-rule">09 — Before you reach out</span>
               <h2 className="mt-4 font-display text-[clamp(36px,5.2vw,62px)] font-medium leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
                 A few useful answers.
               </h2>
