@@ -212,6 +212,140 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         </section>
       )}
 
+      {productId === 'detailing' && (
+        <>
+          <section className="border-t border-[#262626] bg-[#0D0E10] py-20 sm:py-24">
+            <div className="site-container">
+              <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
+                <div>
+                  <span className="eyebrow-rule">03 — The service experience</span>
+                  <h2 className="mt-4 max-w-[760px] font-display text-[clamp(34px,5vw,62px)] font-medium leading-[0.94] tracking-[-0.06em] text-[#EDEDED]">
+                    Specialist work, made easier to understand.
+                  </h2>
+                </div>
+                <p className="max-w-[440px] text-[12px] leading-[1.85] text-[#929292]">
+                  The catalogue is organised around the decisions a car owner needs to make: the kind of treatment, its purpose, the likely duration and the factors that can change the final quote.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {[
+                  {
+                    image: '/assets/detailing/paint-correction.webp',
+                    label: '01 / CORRECTION',
+                    title: 'Restore the finish',
+                    detail: 'One-Step refresh and multi-stage correction, with paint-depth inspection used to confirm a safe scope.',
+                  },
+                  {
+                    image: '/assets/detailing/ppf-installation.webp',
+                    label: '02 / PPF FILM',
+                    title: 'Protect high-impact zones',
+                    detail: 'Explain the difference between front risk zones and wider film coverage before the customer chooses.',
+                  },
+                  {
+                    image: '/assets/detailing/ceramic-coating.webp',
+                    label: '03 / COATING',
+                    title: 'Make care easier',
+                    detail: 'Present ceramic and elastomer coating options around gloss, hydrophobic behaviour and maintenance.',
+                  },
+                  {
+                    image: '/assets/detailing/interior-detailing.webp',
+                    label: '04 / INTERIOR',
+                    title: 'Bring the cabin back',
+                    detail: 'Separate fabric extraction, leather care and more involved interior detailing into a clear service choice.',
+                  },
+                ].map((item) => (
+                  <article key={item.label} className="group min-w-0 overflow-hidden border border-white/10 bg-[#111214]">
+                    <div className="relative aspect-[1.35] overflow-hidden">
+                      <img src={item.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    </div>
+                    <div className="p-5">
+                      <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#FF666B]">{item.label}</span>
+                      <h3 className="mt-3 font-display text-[21px] font-medium tracking-[-0.04em] text-[#EDEDED]">{item.title}</h3>
+                      <p className="mt-2 text-[11px] leading-[1.8] text-[#929292]">{item.detail}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="border-t border-[#262626] py-20 sm:py-24">
+            <div className="site-container">
+              <div className="mb-10">
+                <span className="eyebrow-rule">04 — Product & system decisions</span>
+                <h2 className="mt-4 max-w-[760px] font-display text-[clamp(34px,5vw,62px)] font-medium leading-[0.94] tracking-[-0.06em] text-[#EDEDED]">
+                  More than a visual refresh.
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {[
+                  {
+                    num: '01',
+                    title: 'A vehicle-aware quote model',
+                    body: 'The estimator combines vehicle body class, paint condition, service tariffs and selected add-ons. When a tariff is not configured or the condition needs checking, it moves to an inspection-led estimate instead of inventing a fixed amount.',
+                  },
+                  {
+                    num: '02',
+                    title: 'Three language versions',
+                    body: 'The content model carries English, Polish and Russian copy across service names, descriptions, inclusions, exclusions and estimator controls.',
+                  },
+                  {
+                    num: '03',
+                    title: 'An owner-side workspace',
+                    body: 'The source MVP includes an admin view for reviewing enquiries, changing lead statuses and editing studio settings and service prices.',
+                  },
+                  {
+                    num: '04',
+                    title: 'A responsive, image-led storefront',
+                    body: 'Real service imagery, before/after comparison, filterable case examples and a step-based estimate are designed to work from mobile-first traffic as well as desktop.',
+                  },
+                ].map((item) => (
+                  <article key={item.num} className="border border-[#303030] bg-[#101010] p-6 sm:p-7">
+                    <span className="font-mono text-[9px] tracking-[0.16em] text-[#F0161D]">{item.num} / DECISION</span>
+                    <h3 className="mt-5 font-display text-[23px] font-medium tracking-[-0.045em] text-[#EDEDED]">{item.title}</h3>
+                    <p className="mt-3 text-[12px] leading-[1.85] text-[#929292]">{item.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="border-t border-[#262626] bg-[#0F1012] py-16 sm:py-20">
+            <div className="site-container grid grid-cols-1 gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+              <div>
+                <span className="eyebrow-rule">05 — MVP boundary</span>
+                <h2 className="mt-4 font-display text-[clamp(32px,4.7vw,54px)] font-medium leading-[0.95] tracking-[-0.06em] text-[#EDEDED]">
+                  What is live in the demo — and what is not.
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="border-t border-[#F0161D]/70 pt-4">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-[#FF666B]">Included in this MVP</span>
+                  <ul className="mt-4 space-y-2.5 text-[11px] leading-[1.75] text-[#B9BCC1]">
+                    <li>— Responsive storefront and service catalogue.</li>
+                    <li>— Browser-side vehicle quote calculations.</li>
+                    <li>— Local demo lead records and owner-side UI.</li>
+                    <li>— Before/after case gallery and multilingual content.</li>
+                  </ul>
+                </div>
+                <div className="border-t border-[#55585D] pt-4">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-[#8F969E]">Production work identified separately</span>
+                  <ul className="mt-4 space-y-2.5 text-[11px] leading-[1.75] text-[#858C94]">
+                    <li>— Server-side database and studio account isolation.</li>
+                    <li>— Owner authentication and secure data access.</li>
+                    <li>— Real email / Telegram notifications and CRM sync.</li>
+                    <li>— Live calendar availability and appointment booking.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* Architecture Pillars */}
       <section className="py-20 sm:py-24 border-t border-[#262626]">
         <div className="site-container">
