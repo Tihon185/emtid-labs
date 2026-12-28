@@ -8,13 +8,15 @@ import {
   scheduleAfterDraw,
 } from './threeUtils';
 
+type CanvasProductId = Extract<ProductId, 'amp' | 'zenith' | 'vitalis'>;
+
 interface ProductCanvas3DProps {
-  productId: ProductId;
+  productId: CanvasProductId;
   intensity?: number;
   className?: string;
 }
 
-const ACCENT_HEX: Record<ProductId, string> = {
+const ACCENT_HEX: Record<CanvasProductId, string> = {
   amp: '#C8FF00',
   zenith: '#A89BFF',
   vitalis: '#DFA16F',
