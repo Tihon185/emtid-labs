@@ -101,6 +101,9 @@ const COPY = {
     choose: 'Select at least one service to calculate a range.',
     inspect: 'Inspection required',
     from: 'From',
+    estimateRange: 'Estimated range',
+    dragCompare: 'Drag to compare',
+    chooseService: '{t.chooseService}',
     preview: 'Preview enquiry',
     previewReady: 'Demo enquiry prepared',
     sandbox: 'This is a portfolio sandbox. No enquiry is sent and no appointment is booked.',
@@ -130,6 +133,9 @@ const COPY = {
     choose: 'Wybierz co najmniej jedną usługę, aby obliczyć zakres ceny.',
     inspect: 'Wymaga oględzin',
     from: 'Od',
+    estimateRange: 'Szacowany zakres',
+    dragCompare: 'Przeciągnij, aby porównać',
+    chooseService: 'Wybierz kartę usługi, aby dodać ją do wyceny lub ją usunąć. Ceny zmieniają się wraz z klasą auta.',
     preview: 'Podgląd zapytania',
     previewReady: 'Zapytanie demonstracyjne gotowe',
     sandbox: 'To wersja demonstracyjna portfolio. Zapytanie nie zostanie wysłane i termin nie zostanie zarezerwowany.',
@@ -159,6 +165,9 @@ const COPY = {
     choose: 'Выберите хотя бы одну услугу, чтобы рассчитать диапазон.',
     inspect: 'Нужен осмотр',
     from: 'От',
+    estimateRange: 'Предварительный диапазон',
+    dragCompare: 'Переместите, чтобы сравнить',
+    chooseService: 'Нажимайте на карточки услуг, чтобы добавлять их в смету или убирать. Стоимость зависит от класса автомобиля.',
     preview: 'Предпросмотр заявки',
     previewReady: 'Демо-заявка подготовлена',
     sandbox: 'Это демо для портфолио. Заявка не отправляется, запись не создаётся.',
@@ -298,7 +307,7 @@ export const DetailingInteractiveDemo: React.FC = () => {
                 const rate = service.rates[vehicle];
                 const isSelected = selectedServices.includes(service.id);
                 const rateLabel = rate
-                  ? service.from ? `From ${money(rate.min, language)}` : rate.min === rate.max ? money(rate.min, language) : `${money(rate.min, language)} – ${money(rate.max, language)}`
+                  ? service.from ? `${t.from} ${money(rate.min, language)}` : rate.min === rate.max ? money(rate.min, language) : `${money(rate.min, language)} – ${money(rate.max, language)}`
                   : t.inspect;
                 return (
                   <button
@@ -357,7 +366,7 @@ export const DetailingInteractiveDemo: React.FC = () => {
             </div>
             <div className="mt-3 flex items-center justify-between gap-4 font-mono text-[8px] uppercase tracking-[0.14em] text-[#777E86]">
               <span>{t.before} / {Math.round(split)}%</span>
-              <span>Drag to compare</span>
+              <span>{t.dragCompare}</span>
               <span>{t.after} / {100-Math.round(split)}%</span>
             </div>
             <p className="mt-5 max-w-[760px] text-[9px] leading-[1.75] text-[#71777E]">The image pair is a visual example from the project's case gallery. The source content labels the BMW M3 correction as a demo case, not a verified customer result.</p>
@@ -423,7 +432,7 @@ export const DetailingInteractiveDemo: React.FC = () => {
                       <div className="font-display text-[clamp(30px,4vw,44px)] font-extrabold uppercase leading-[.94] tracking-[-.05em] text-white">{t.inspect}</div>
                     ) : (
                       <>
-                        <div className="font-mono text-[8px] uppercase tracking-[.14em] text-[#9399A1]">{quote.from?t.from:'Estimated range'}</div>
+                        <div className="font-mono text-[8px] uppercase tracking-[.14em] text-[#9399A1]">{quote.from?t.from:t.estimateRange}</div>
                         <div className="mt-2 font-display text-[clamp(34px,5vw,58px)] font-extrabold leading-none tracking-[-.06em] text-white tabular-nums">
                           {quote.from ? money(quote.min, language) : quote.range ? `${money(quote.min, language)} – ${money(quote.max, language)}` : money(quote.min, language)}
                         </div>
