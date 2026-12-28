@@ -60,7 +60,7 @@ const VALID_ROUTES: RoutePath[] = [
   '/work',
   '/work/amp',
   '/work/zenith',
-  '/work/vitalis',
+  '/work/detailing',
   '/capabilities',
   '/studio',
   '/contact',
@@ -182,7 +182,7 @@ export default function App() {
           {route === '/work' && <WorkPage onNavigate={navigate} />}
           {route === '/work/amp' && <ProductDetailPage productId="amp" onNavigate={navigate} />}
           {route === '/work/zenith' && <ProductDetailPage productId="zenith" onNavigate={navigate} />}
-          {route === '/work/vitalis' && <ProductDetailPage productId="vitalis" onNavigate={navigate} />}
+          {route === '/work/detailing' && <ProductDetailPage productId="detailing" onNavigate={navigate} />}
           {route === '/capabilities' && <CapabilitiesPage onNavigate={navigate} />}
           {route === '/studio' && <StudioPage onNavigate={navigate} />}
           {route === '/contact' && <ContactPage />}
