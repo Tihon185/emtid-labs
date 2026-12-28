@@ -69,11 +69,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <button type="button" onClick={() => onNavigate('/studio')} className="footer-link">Studio</button>
           </nav>
 
-          <nav aria-label="Products" className="flex flex-col gap-2.5">
-            <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">PRODUCTS</span>
+          <nav aria-label="Selected work" className="flex flex-col gap-2.5">
+            <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#666666] mb-1">SELECTED WORK</span>
             <button type="button" onClick={() => onNavigate('/work/amp')} className="footer-link">Amp</button>
+            <button type="button" onClick={() => onNavigate('/work/detailing')} className="footer-link">TWins Detailing</button>
             <button type="button" onClick={() => onNavigate('/work/zenith')} className="footer-link">Zenith</button>
-            <button type="button" onClick={() => onNavigate('/work/vitalis')} className="footer-link">Vitalis</button>
           </nav>
 
           <nav aria-label="Connect" className="flex flex-col gap-2.5">
