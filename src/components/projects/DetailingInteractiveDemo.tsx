@@ -208,7 +208,7 @@ export const DetailingInteractiveDemo: React.FC = () => {
       min,
       max,
       range,
-      from: !range && (picked.some((service) => service.from) || conditionRule.inspection),
+      from: conditionRule.inspection || (!range && picked.some((service) => service.from)),
     };
   }, [selectedServices, selectedAddons, vehicle, condition]);
 
