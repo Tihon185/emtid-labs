@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, Minus } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
+import { DetailingProjectCover } from '../components/projects/DetailingProjectCover';
 import { StudioMotionField } from '../components/brand/StudioMotionField';
 import { CAPABILITIES, ENGAGEMENTS, PRODUCTS, STARTING_BUDGETS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
@@ -29,8 +30,8 @@ const STUDIO_FACTS = [
   },
   {
     value: '03',
-    label: 'In-house products',
-    detail: 'Amp, Zenith, and Vitalis — each shown at its actual stage of development.',
+    label: 'Selected projects',
+    detail: 'Amp and Zenith are in-house product work; TWins Detailing is a client website project.',
   },
 ];
 
@@ -156,7 +157,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   const amp = PRODUCTS.find((p) => p.id === 'amp')!;
   const zenith = PRODUCTS.find((p) => p.id === 'zenith')!;
-  const vitalis = PRODUCTS.find((p) => p.id === 'vitalis')!;
+  const detailing = PRODUCTS.find((p) => p.id === 'detailing')!;
 
   return (
     <div>
@@ -496,13 +497,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="site-container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="eyebrow-rule">05 — Products in progress</span>
+              <span className="eyebrow-rule">05 — Products & client work</span>
               <h2 className="mt-4 font-display text-[clamp(40px,5.8vw,74px)] font-medium leading-[0.95] tracking-[-0.065em] text-[#EDEDED]">
-                Products I’m building.
+                Products & client work.
               </h2>
             </div>
             <p className="max-w-[370px] text-[12px] leading-[1.85] text-[#929292]">
-              Amp is in closed beta. Zenith and Vitalis are earlier product explorations. Each page shows what exists today and what is still being worked on.
+              Amp is in closed beta, Zenith is in development, and TWins Detailing is a client website MVP for a Polish automotive studio. Each case shows the work at its actual stage.
             </p>
           </div>
 
@@ -556,8 +557,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <div className="flex flex-col border-t border-[#2E2E2E]">
               {[
-                { product: zenith, idx: '02', accentClass: 'hover:text-[#A89BFF]' },
-                { product: vitalis, idx: '03', accentClass: 'hover:text-[#DFA16F]' },
+                { product: detailing, idx: '02', accentClass: 'hover:text-[#F0161D]' },
+                { product: zenith, idx: '03', accentClass: 'hover:text-[#A89BFF]' },
               ].map(({ product, idx, accentClass }) => (
                 <article key={product.id} className="flex flex-1 items-center border-b border-[#2E2E2E] py-5">
                   <button
@@ -565,8 +566,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate(product.route)}
                     className="group grid w-full cursor-pointer grid-cols-[120px_1fr] items-center gap-5 text-left sm:grid-cols-[150px_1fr]"
                   >
-                    <div className="aspect-[1.15] overflow-hidden rounded-[2px] border border-white/10 bg-[#131316]">
-                      <ProductCanvas3D productId={product.id} intensity={0.5} />
+                    <div className="relative aspect-[1.15] overflow-hidden rounded-[2px] border border-white/10 bg-[#131316]">
+                      {product.id === 'detailing' ? (
+                        <DetailingProjectCover />
+                      ) : (
+                        <ProductCanvas3D productId={product.id} intensity={0.5} />
+                      )}
                     </div>
                     <div>
                       <span className="block font-mono text-[8px] uppercase tracking-[0.14em] text-[#777777]">
@@ -577,7 +582,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       </h3>
                       <p className="mt-1 text-[11px] leading-[1.7] text-[#929292]">{product.tagline}</p>
                       <span className={`mt-3 inline-flex items-center gap-1.5 text-[10px] text-[#AAAAAA] transition-colors ${accentClass}`}>
-                        <span>See project</span>
+                        <span>{product.id === 'detailing' ? 'Try the interactive case' : 'See project'}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </span>
                     </div>
