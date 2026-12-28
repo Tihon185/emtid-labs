@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ProductSimulator } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
+import { DetailingProjectCover } from '../components/projects/DetailingProjectCover';
+import { DetailingInteractiveDemo } from '../components/projects/DetailingInteractiveDemo';
 import { PRODUCTS } from '../data/studioData';
 import { ProductId, RoutePath } from '../types/studio';
 
@@ -54,7 +56,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
   const [intensity, setIntensity] = useState(0.58);
   const product = PRODUCTS.find((p) => p.id === productId)!;
 
-  const order: ProductId[] = ['amp', 'zenith', 'vitalis'];
+  const order: ProductId[] = ['amp', 'detailing', 'zenith'];
   const currentIdx = order.indexOf(productId);
   const prevProduct = PRODUCTS.find((p) => p.id === order[(currentIdx + 2) % 3])!;
   const nextProduct = PRODUCTS.find((p) => p.id === order[(currentIdx + 1) % 3])!;
@@ -95,12 +97,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <div className="mt-10 border border-white/10 rounded-[4px] bg-[#0D0D0E] overflow-hidden h-[300px] sm:h-[410px] relative">
             {productId === 'amp' ? (
               <AmpProjectCover />
+            ) : productId === 'detailing' ? (
+              <DetailingProjectCover />
             ) : (
               <ProductCanvas3D productId={productId} intensity={intensity} />
             )}
             <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between pointer-events-none">
               <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#888888]">
-                {productId === 'amp' ? 'REAL APP SCREENS · ANDROID' : 'LIVE PROCEDURAL 3D GEOMETRY · LINKED TO STUDY BELOW'}
+                {productId === 'amp' ? 'REAL APP SCREENS · ANDROID' : productId === 'detailing' ? 'CLIENT WEBSITE · WARSAW, POLAND' : 'LIVE PROCEDURAL 3D GEOMETRY · LINKED TO STUDY BELOW'}
               </span>
               <span
                 className="font-mono text-[9px] tracking-[0.16em] uppercase"
@@ -130,9 +134,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           </aside>
 
           <div className="max-w-[660px] space-y-6">
-            <span className="eyebrow-rule">{productId === 'amp' ? '01 — Product overview' : '01 — Product architecture'}</span>
+            <span className="eyebrow-rule">{productId === 'amp' ? '01 — Product overview' : productId === 'detailing' ? '01 — Client project overview' : '01 — Product architecture'}</span>
             <h2 className="font-display font-medium text-[clamp(30px,4vw,46px)] leading-[0.98] tracking-[-0.06em] text-[#EDEDED]">
-              {productId === 'amp' ? 'A training record you can use while you train.' : `The product decisions behind ${product.name}.`}
+              {productId === 'amp' ? 'A training record you can use while you train.' : productId === 'detailing' ? 'A clearer route from service discovery to a vehicle-aware estimate.' : `The product decisions behind ${product.name}.`}
             </h2>
             <p className="text-[14px] leading-[1.9] text-[#AAAAAA]">{product.summary}</p>
             <div className="p-5 border-l border-[#666666] bg-white/[0.025] text-[12px] leading-[1.8] text-[#B0B0B0]">
@@ -183,6 +187,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
             </div>
           </div>
         </section>
+      ) : productId === 'detailing' ? (
+        <DetailingInteractiveDemo />
       ) : (
         <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
           <div className="site-container grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
@@ -211,7 +217,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         <div className="site-container">
           <span className="eyebrow-rule">03 — Design decisions</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
-            {productId === 'amp' ? 'Training context, not another dashboard.' : 'Precision pillars.'}
+            {productId === 'amp' ? 'Training context, not another dashboard.' : productId === 'detailing' ? 'Clarity from the first visit to the first estimate.' : 'Precision pillars.'}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -323,10 +329,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <div>
             <span className="eyebrow-rule">Have a similar challenge?</span>
             <h2 className="mt-5 max-w-[760px] font-display text-[clamp(34px,5vw,58px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#EDEDED]">
-              {productId === 'amp' ? 'Have a product idea that deserves the same care?' : 'Let’s shape the right solution for your product.'}
+              {productId === 'amp' ? 'Have a product idea that deserves the same care?' : productId === 'detailing' ? 'Need a clearer website for a service business?' : 'Let’s shape the right solution for your product.'}
             </h2>
             <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
-              {productId === 'amp' ? 'Tell me what you want to make easier. I’ll help shape a clear first version and work out what it takes to build it.' : 'Tell me about the users, the problem, and what you need to launch. We can start by clarifying the scope.'}
+              {productId === 'amp' ? 'Tell me what you want to make easier. I’ll help shape a clear first version and work out what it takes to build it.' : productId === 'detailing' ? 'Tell me where customers get stuck today. We can map the service journey, explain the offer and decide which online interactions will make the biggest difference.' : 'Tell me about the users, the problem, and what you need to launch. We can start by clarifying the scope.'}
             </p>
           </div>
           <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
