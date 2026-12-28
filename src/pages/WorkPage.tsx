@@ -128,6 +128,44 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {showDetailing && (
+              <article className="group">
+                <button
+                  type="button"
+                  onClick={() => onNavigate(detailing.route)}
+                  onPointerMove={handleSpotlightMove}
+                  onPointerLeave={handleSpotlightLeave}
+                  className="card-spotlight w-full text-left relative aspect-[1.42] border border-white/10 rounded-[4px] bg-[#08090A] overflow-hidden cursor-pointer"
+                >
+                  <DetailingProjectCover />
+                  <div className="relative z-10 h-full p-6 flex flex-col justify-between bg-gradient-to-b from-black/10 via-transparent to-black/65 pointer-events-none">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-white/85">02 / CLIENT PROJECT · POLAND</span>
+                      <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-[#FF666B]">WEBSITE ↗</span>
+                    </div>
+                    <span className="font-display text-[clamp(34px,5vw,58px)] font-black uppercase leading-[.86] tracking-[-.07em] text-white">TWins<br/><span className="text-[#F0161D]">Detailing.</span></span>
+                  </div>
+                </button>
+                <div className="pt-5">
+                  <span className="font-mono text-[8px] tracking-[0.14em] uppercase text-[#777777]">
+                    {detailing.category}
+                  </span>
+                  <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-[#EDEDED] mt-1.5">
+                    {detailing.name}
+                  </h2>
+                  <p className="mt-2 text-[12px] leading-[1.8] text-[#929292]">{detailing.summary}</p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(detailing.route)}
+                    className="mt-4 studio-button"
+                  >
+                    <span>Explore interactive case</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </article>
+            )}
+
             {showZenith && (
               <article className="group">
                 <button
@@ -142,7 +180,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   </div>
                   <div className="relative z-10 h-full p-6 flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/75 pointer-events-none">
                     <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-white/80">
-                      02 / {zenith.stage}
+                      03 / {zenith.stage}
                     </span>
                     <span className="font-display text-5xl font-medium tracking-[-0.07em] text-[#E1DEFF]">
                       ZENITH
@@ -169,43 +207,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
               </article>
             )}
 
-            {showDetailing && (
-              <article className="group">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(detailing.route)}
-                  onPointerMove={handleSpotlightMove}
-                  onPointerLeave={handleSpotlightLeave}
-                  className="card-spotlight w-full text-left relative aspect-[1.42] border border-white/10 rounded-[4px] bg-[#08090A] overflow-hidden cursor-pointer"
-                >
-                  <DetailingProjectCover />
-                  <div className="relative z-10 h-full p-6 flex flex-col justify-between bg-gradient-to-b from-black/10 via-transparent to-black/65 pointer-events-none">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-white/85">03 / CLIENT PROJECT · POLAND</span>
-                      <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-[#FF666B]">WEBSITE ↗</span>
-                    </div>
-                    <span className="font-display text-[clamp(34px,5vw,58px)] font-black uppercase leading-[.86] tracking-[-.07em] text-white">TWins<br/><span className="text-[#F0161D]">Detailing.</span></span>
-                  </div>
-                </button>
-                <div className="pt-5">
-                  <span className="font-mono text-[8px] tracking-[0.14em] uppercase text-[#777777]">
-                    {detailing.category}
-                  </span>
-                  <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-[#EDEDED] mt-1.5">
-                    {detailing.name}
-                  </h2>
-                  <p className="mt-2 text-[12px] leading-[1.8] text-[#929292]">{detailing.summary}</p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(detailing.route)}
-                    className="mt-4 studio-button"
-                  >
-                    <span>Explore interactive case</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </article>
-            )}
+
           </div>
         </div>
       </section>
