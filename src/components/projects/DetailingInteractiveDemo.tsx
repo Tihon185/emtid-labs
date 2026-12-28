@@ -71,6 +71,26 @@ const SERVICES = [
     rates: { S: { min: 450, max: 850 }, M: { min: 550, max: 980 }, L: { min: 650, max: 1150 }, XL: { min: 780, max: 1350 }, V: { min: 950, max: 1650 } } as Record<VehicleClass, Price>,
     from: false,
   },
+  {
+    id: 'sale',
+    group: 'complex',
+    image: '/assets/detailing/hero-workshop.webp',
+    title: { en: 'New car & pre-sale prep', pl: 'Nowe auto / przygotowanie do sprzedaży', ru: 'Новое авто / подготовка к продаже' },
+    desc: { en: 'A tailored exterior and interior checklist with a written scope after photo review or inspection.', pl: 'Indywidualny zakres prac dla nadwozia i wnętrza, potwierdzany po zdjęciach lub oględzinach.', ru: 'Индивидуальный план работ по кузову и салону после оценки фото или осмотра.' },
+    duration: { en: '1–3 days', pl: '1–3 dni', ru: '1–3 дня' },
+    rates: { S: null, M: null, L: null, XL: null, V: null } as Record<VehicleClass, Price>,
+    from: false,
+  },
+  {
+    id: 'zones',
+    group: 'protection',
+    image: '/assets/detailing/ppf-installation.webp',
+    title: { en: 'Glass, wheels & trim', pl: 'Szyby, felgi i plastiki', ru: 'Стёкла, диски и пластик' },
+    desc: { en: 'A practical add-on package with hydrophobic exterior glass, wheel-face sealant and UV trim dressing.', pl: 'Pakiet dodatkowy: hydrofobowa ochrona szyb, zabezpieczenie frontów felg i dressing UV na plastiki.', ru: 'Дополнительная защита стёкол, лицевой части дисков и внешнего пластика от UV.' },
+    duration: { en: '3–5 hours', pl: '3–5 godz.', ru: '3–5 часов' },
+    rates: { S: { min: 550, max: 550 }, M: { min: 650, max: 650 }, L: { min: 750, max: 750 }, XL: { min: 880, max: 880 }, V: { min: 980, max: 980 } } as Record<VehicleClass, Price>,
+    from: false,
+  },
 ] as const;
 
 const ADDONS = [
