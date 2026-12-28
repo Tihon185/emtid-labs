@@ -3,7 +3,7 @@ export type RoutePath =
   | '/work'
   | '/work/amp'
   | '/work/zenith'
-  | '/work/vitalis'
+  | '/work/detailing'
   | '/capabilities'
   | '/studio'
   | '/contact'
@@ -11,7 +11,7 @@ export type RoutePath =
   | '/terms'
   | '/cookies';
 
-export type ProductId = 'amp' | 'zenith' | 'vitalis';
+export type ProductId = 'amp' | 'zenith' | 'vitalis' | 'detailing';
 
 export interface ProductSpec {
   id: ProductId;
