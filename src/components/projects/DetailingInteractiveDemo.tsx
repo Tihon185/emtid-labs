@@ -1,15 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ArrowDownRight,
-  ArrowRight,
-  Check,
-  ChevronRight,
-  CircleHelp,
-  Clock3,
-  Languages,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Check, ChevronLeft, ChevronRight, CircleHelp } from 'lucide-react';
 
 type Language = 'en' | 'pl' | 'ru';
 type VehicleClass = 'S' | 'M' | 'L' | 'XL' | 'V';
