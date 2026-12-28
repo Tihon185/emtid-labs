@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
+import { DetailingProjectCover } from '../components/projects/DetailingProjectCover';
 import { PRODUCTS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
@@ -10,18 +11,18 @@ interface WorkPageProps {
   onNavigate: (route: RoutePath) => void;
 }
 
-type FilterKey = 'all' | 'android' | 'concepts';
+type FilterKey = 'all' | 'android' | 'web' | 'concepts';
 
 export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
   const [filter, setFilter] = useState<FilterKey>('all');
 
   const amp = PRODUCTS.find((p) => p.id === 'amp')!;
   const zenith = PRODUCTS.find((p) => p.id === 'zenith')!;
-  const vitalis = PRODUCTS.find((p) => p.id === 'vitalis')!;
+  const detailing = PRODUCTS.find((p) => p.id === 'detailing')!;
 
   const showAmp = filter === 'all' || filter === 'android';
   const showZenith = filter === 'all' || filter === 'concepts';
-  const showVitalis = filter === 'all' || filter === 'concepts';
+  const showDetailing = filter === 'all' || filter === 'web';
 
   return (
     <div>
@@ -43,7 +44,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             <span className="outline-stroke">for daily use.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
-            These are products I’m building inside the studio. Amp is in closed beta; Zenith and Vitalis are earlier explorations. Each project page shows what exists today, not just the original idea.
+            Selected work from inside and outside the studio. Amp is in closed beta, Zenith is a product concept in development, and TWins Detailing is a client website project for a Polish automotive studio.
           </p>
 
           {/* Architectural Filter Bar */}
@@ -51,8 +52,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
             {(
               [
                 { key: 'all', label: 'All projects (03)' },
-                { key: 'android', label: 'Android' },
-                { key: 'concepts', label: 'Product concepts' },
+                { key: 'android', label: 'Android app' },
+                { key: 'web', label: 'Client website' },
+                { key: 'concepts', label: 'Product concept' },
               ] as const
             ).map((tab) => (
               <button
@@ -167,41 +169,38 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
               </article>
             )}
 
-            {showVitalis && (
+            {showDetailing && (
               <article className="group">
                 <button
                   type="button"
-                  onClick={() => onNavigate(vitalis.route)}
+                  onClick={() => onNavigate(detailing.route)}
                   onPointerMove={handleSpotlightMove}
                   onPointerLeave={handleSpotlightLeave}
-                  className="card-spotlight w-full text-left relative aspect-[1.42] border border-white/10 rounded-[4px] bg-[#171310] overflow-hidden cursor-pointer"
+                  className="card-spotlight w-full text-left relative aspect-[1.42] border border-white/10 rounded-[4px] bg-[#08090A] overflow-hidden cursor-pointer"
                 >
-                  <div className="absolute inset-0">
-                    <ProductCanvas3D productId="vitalis" intensity={0.55} />
-                  </div>
-                  <div className="relative z-10 h-full p-6 flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/75 pointer-events-none">
-                    <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-white/80">
-                      03 / {vitalis.stage}
-                    </span>
-                    <span className="font-display text-5xl font-medium tracking-[-0.07em] text-[#F2D6B7]">
-                      vitalis
-                    </span>
+                  <DetailingProjectCover />
+                  <div className="relative z-10 h-full p-6 flex flex-col justify-between bg-gradient-to-b from-black/10 via-transparent to-black/65 pointer-events-none">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-white/85">03 / CLIENT PROJECT · POLAND</span>
+                      <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-[#FF666B]">WEBSITE ↗</span>
+                    </div>
+                    <span className="font-display text-[clamp(34px,5vw,58px)] font-black uppercase leading-[.86] tracking-[-.07em] text-white">TWins<br/><span className="text-[#F0161D]">Detailing.</span></span>
                   </div>
                 </button>
                 <div className="pt-5">
                   <span className="font-mono text-[8px] tracking-[0.14em] uppercase text-[#777777]">
-                    {vitalis.category}
+                    {detailing.category}
                   </span>
                   <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-[#EDEDED] mt-1.5">
-                    {vitalis.name}
+                    {detailing.name}
                   </h2>
-                  <p className="mt-2 text-[12px] leading-[1.8] text-[#929292]">{vitalis.summary}</p>
+                  <p className="mt-2 text-[12px] leading-[1.8] text-[#929292]">{detailing.summary}</p>
                   <button
                     type="button"
-                    onClick={() => onNavigate(vitalis.route)}
+                    onClick={() => onNavigate(detailing.route)}
                     className="mt-4 studio-button"
                   >
-                    <span>View project</span>
+                    <span>Explore interactive case</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
