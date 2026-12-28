@@ -15,6 +15,14 @@ type Language = 'en' | 'pl' | 'ru';
 type VehicleClass = 'S' | 'M' | 'L' | 'XL' | 'V';
 type Condition = 'light' | 'medium' | 'heavy' | 'unsure';
 
+const VEHICLE_MULTIPLIERS: Record<VehicleClass, number> = {
+  S: 1.0,
+  M: 1.15,
+  L: 1.3,
+  XL: 1.48,
+  V: 1.65,
+};
+
 type Price = { min: number; max: number } | null;
 
 const VEHICLES: { id: VehicleClass; label: Record<Language, string>; note: Record<Language, string> }[] = [
@@ -199,8 +207,11 @@ export const DetailingInteractiveDemo: React.FC = () => {
     if (hasMissingTariff) return { inspection: true, min: 0, max: 0, from: false, range: false };
 
     const conditionRule = CONDITIONS.find((item) => item.id === condition)!;
-    let min = conditionRule.add?.min ?? 0;
-    let max = conditionRule.add?.max ?? 0;
+    const classMultiplier = VEHICLE_MULTIPLIERS[vehicle];
+    const rawConditionMin = conditionRule.add?.min ?? 0;
+    const rawConditionMax = conditionRule.add?.max ?? 0;
+    let min = Math.round((rawConditionMin * classMultiplier) / 10) * 10;
+    let max = Math.round((rawConditionMax * classMultiplier) / 10) * 10;
     for (const service of picked) {
       const rate = service.rates[vehicle]!;
       min += rate.min;
