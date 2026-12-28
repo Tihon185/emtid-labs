@@ -14,7 +14,7 @@ const PAGES: Record<RoutePath, PageSeo> = {
   '/work': {
     title: 'Selected Work & Digital Product Builds | EMTID Labs',
     description:
-      'Explore Amp, Zenith and Vitalis — product work by EMTID Labs, from a working Android workout diary to productivity and nutrition concepts.',
+      'Explore Amp, Zenith and TWins Detailing — a native Android product, a focus concept and a client website for a Warsaw automotive detailing studio.',
   },
   '/work/amp': {
     title: 'Amp Workout Diary — Native Android App | EMTID Labs',
@@ -26,10 +26,10 @@ const PAGES: Record<RoutePath, PageSeo> = {
     description:
       'A productivity product exploration focused on single-task sessions, protected focus time and a clear next step.',
   },
-  '/work/vitalis': {
-    title: 'Vitalis Nutrition Tracking Prototype | EMTID Labs',
+  '/work/detailing': {
+    title: 'TWins Detailing — Automotive Website & Quote Estimator | EMTID Labs',
     description:
-      'An early product prototype exploring lighter meal logging and clear nutrition patterns over time.',
+      'A client website project for a Warsaw detailing studio, combining service information, before-and-after work and a vehicle-aware preliminary quote estimator.',
   },
   '/capabilities': {
     title: 'Website Development, Android Apps & AI Automation | EMTID Labs',
