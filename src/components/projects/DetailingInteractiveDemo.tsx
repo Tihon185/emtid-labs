@@ -121,7 +121,7 @@ const COPY = {
     from: 'From',
     estimateRange: 'Estimated range',
     dragCompare: 'Drag to compare',
-    chooseService: '{t.chooseService}',
+    chooseService: 'Select a service card to add or remove it from the estimate below. Prices change with the selected vehicle class.',
     preview: 'Preview enquiry',
     previewReady: 'Demo enquiry prepared',
     sandbox: 'This is a portfolio sandbox. No enquiry is sent and no appointment is booked.',
@@ -356,7 +356,7 @@ export const DetailingInteractiveDemo: React.FC = () => {
                 );
               })}
             </div>
-            <p className="mt-4 text-[9px] leading-[1.7] text-[#777E86]">Select a service card to add or remove it from the estimate below. Prices change with the selected vehicle class.</p>
+            <p className="mt-4 text-[9px] leading-[1.7] text-[#777E86]">{t.chooseService}</p>
           </section>
 
           <section id="detailing-demo-results" className="scroll-mt-24 border-b border-white/10 bg-[#070809] px-5 py-12 sm:px-8 sm:py-16">
