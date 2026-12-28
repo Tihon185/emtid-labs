@@ -85,38 +85,39 @@ export const PRODUCTS: ProductSpec[] = [
     ],
   },
   {
-    id: 'vitalis',
-    route: '/work/vitalis',
-    name: 'Vitalis',
-    tagline: 'Log meals with less effort and spot patterns in your everyday eating.',
-    category: 'Nutrition · Product prototype',
-    stage: 'Early prototype',
-    platform: 'Product exploration',
-    accentHex: '#DFA16F',
+    id: 'detailing',
+    route: '/work/detailing',
+    name: 'TWins Detailing',
+    tagline: 'A premium detailing website that turns service interest into a clearer quote.',
+    category: 'Automotive · Client website',
+    stage: 'Client project · MVP',
+    platform: 'Website · React, TypeScript & Vite',
+    accentHex: '#F0161D',
     summary:
-      'Vitalis is an early prototype for simpler meal logging. The idea is to make it easier to record what you eat and notice patterns over time, without turning every meal into a data-entry task.',
+      'A dark, editorial website for a Warsaw detailing studio. The experience brings paint correction, PPF, ceramic coating and interior care into a structured service catalogue, pairs the offer with before/after case material, and guides visitors through a vehicle-aware estimate instead of leaving them to ask for every price manually.',
     clientProof:
-      'An early product exploration in simplifying personal data and presenting AI-assisted insights in a more approachable interface.',
+      'Prepared for a Polish detailing studio and translated into English for this portfolio. The source project includes EN, PL and RU content. The current repository is an MVP/demo: calculator interactions and lead records are local to the browser; live server-side lead delivery, notifications and calendar booking are identified as future production work.',
     highlights: [
-      { label: 'Product focus', value: 'Lightweight nutrition tracking' },
-      { label: 'Design goal', value: 'Patterns over perfection' },
-      { label: 'Stage', value: 'Early prototype' },
+      { label: 'Market', value: 'Warsaw · Poland' },
+      { label: 'Languages', value: 'English · Polish · Russian' },
+      { label: 'Core interaction', value: 'Vehicle-aware quote estimator' },
+      { label: 'Stack', value: 'React · TypeScript · Vite' },
     ],
     architecturePillars: [
       {
-        title: 'Lightweight capture',
+        title: 'Make specialist services easy to compare',
         detail:
-          'The concept looks for ways to record meals with less effort than detailed manual food diaries.',
+          'The service catalogue separates paint correction, PPF, ceramic coating, interior detailing and add-ons. Each service explains who it is for, what is included and which limitations may affect the final scope.',
       },
       {
-        title: 'Patterns over single entries',
+        title: 'Turn interest into a useful estimate',
         detail:
-          'The experience is oriented around recurring habits and trends rather than judging an isolated meal.',
+          'The calculator combines vehicle class, paint condition, selected services and optional add-ons to produce a preliminary range or an inspection-led estimate.',
       },
       {
-        title: 'Understandable assistance',
+        title: 'Give the studio context with the enquiry',
         detail:
-          'AI-supported summaries should make their reasoning clear and remain grounded in the information a person has logged.',
+          'The MVP models a lead workflow with a service snapshot, vehicle details, preferred period and status tracking. In this portfolio preview, request submission remains disabled and no live enquiry is sent.',
       },
     ],
   },
