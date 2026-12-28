@@ -248,7 +248,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <a href="#services" className="text-[#AAAAAA] transition-colors hover:text-[#FFB7C5]">
             WHAT I CAN HELP WITH ↓
           </a>
-          <span className="hidden sm:inline">ONE SMALL STUDIO · FOUR SERVICES · THREE PRODUCTS</span>
+          <span className="hidden sm:inline">ONE SMALL STUDIO · FOUR SERVICES · THREE SELECTED PROJECTS</span>
         </div>
       </section>
 
