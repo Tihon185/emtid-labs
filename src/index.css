@@ -1469,3 +1469,226 @@ textarea.studio-field {
     transform: none !important;
   }
 }
+
+
+/* TWins Detailing case study — borrowed the client's own redline visual language. */
+.detailing-project-cover {
+  isolation: isolate;
+  background: #070809;
+}
+
+.detailing-project-cover__image {
+  filter: saturate(.58) contrast(1.14) brightness(.66);
+  transform: scale(1.035);
+  transition: transform 1.2s cubic-bezier(.16,1,.3,1), filter 900ms ease;
+}
+
+.card-spotlight:hover .detailing-project-cover__image {
+  filter: saturate(.78) contrast(1.12) brightness(.76);
+  transform: scale(1.075);
+}
+
+.detailing-project-cover__shade {
+  background:
+    linear-gradient(90deg, rgba(5,6,7,.96) 0%, rgba(5,6,7,.82) 37%, rgba(5,6,7,.3) 76%, rgba(5,6,7,.3) 100%),
+    linear-gradient(0deg, rgba(5,6,7,.9) 0%, transparent 58%),
+    radial-gradient(ellipse 42% 60% at 75% 38%, rgba(240,22,29,.22), transparent 76%);
+}
+
+.detailing-project-cover__grid {
+  opacity: .22;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 1px), rgba(255,255,255,.2) calc(100% - 1px)),
+    linear-gradient(0deg, transparent calc(100% - 1px), rgba(255,255,255,.08) calc(100% - 1px));
+  background-size: 12.5% 100%, 100% 25%;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 85%);
+}
+
+.detailing-project-cover__scan {
+  background: linear-gradient(105deg, transparent 35%, rgba(240,22,29,.14) 50%, transparent 62%);
+  transform: translateX(-120%);
+  animation: detailing-cover-scan 9s ease-in-out 1s infinite;
+}
+
+.detailing-project-cover__mark,
+.detailing-demo-brand-mark {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  background: #F0161D;
+  color: #fff;
+  font: 800 13px/1 var(--font-display);
+  transform: skew(-7deg);
+}
+
+.detailing-project-cover__outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.78);
+}
+
+@keyframes detailing-cover-scan {
+  0%, 28% { transform: translateX(-120%); opacity: 0; }
+  42% { opacity: 1; }
+  70%, 100% { transform: translateX(120%); opacity: 0; }
+}
+
+.detailing-demo-window {
+  isolation: isolate;
+  border-radius: 2px;
+  box-shadow: 0 35px 110px rgba(0,0,0,.42);
+}
+
+.detailing-demo-header {
+  position: relative;
+  z-index: 4;
+}
+
+.detailing-demo-brand-mark {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+}
+
+.detailing-demo-hero {
+  background: #070809;
+}
+
+.detailing-demo-cta,
+.detailing-demo-ghost {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 17px;
+  border: 1px solid #F0161D;
+  background: #F0161D;
+  color: #fff;
+  font: 700 9px/1 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 250ms cubic-bezier(.16,1,.3,1);
+}
+
+.detailing-demo-cta:hover {
+  border-color: #ff454b;
+  background: #ff454b;
+  transform: translateY(-2px);
+}
+
+.detailing-demo-ghost {
+  border-color: rgba(255,255,255,.32);
+  background: rgba(0,0,0,.15);
+  color: rgba(255,255,255,.92);
+}
+
+.detailing-demo-ghost:hover {
+  border-color: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.08);
+}
+
+.detailing-service-tile {
+  transform: translateY(0);
+  transition: transform 450ms cubic-bezier(.16,1,.3,1), border-color 250ms ease, background-color 250ms ease;
+}
+
+.detailing-service-tile:hover {
+  transform: translateY(-4px);
+}
+
+.detailing-before-after {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.detailing-before-after__range {
+  appearance: none;
+  height: 30px;
+  background: transparent;
+}
+
+.detailing-before-after__range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255,255,255,.72);
+}
+
+.detailing-before-after__range::-moz-range-track {
+  height: 2px;
+  background: rgba(255,255,255,.72);
+}
+
+.detailing-before-after__range::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -7.5px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #F0161D;
+  box-shadow: 0 0 0 5px rgba(240,22,29,.22);
+}
+
+.detailing-before-after__range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #F0161D;
+  box-shadow: 0 0 0 5px rgba(240,22,29,.22);
+}
+
+.detailing-estimate-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.detailing-estimate-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 180px;
+  height: 180px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(240,22,29,.18), transparent 70%);
+  transform: translate(35%,-35%);
+}
+
+.detailing-demo-section a:focus-visible,
+.detailing-demo-section button:focus-visible,
+.detailing-demo-section input:focus-visible {
+  outline: 2px solid #F0161D;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .detailing-project-cover__shade {
+    background:
+      linear-gradient(90deg, rgba(5,6,7,.94) 0%, rgba(5,6,7,.72) 70%, rgba(5,6,7,.42) 100%),
+      linear-gradient(0deg, rgba(5,6,7,.92) 0%, transparent 68%),
+      radial-gradient(ellipse 45% 45% at 78% 30%, rgba(240,22,29,.2), transparent 76%);
+  }
+
+  .detailing-project-cover__grid {
+    background-size: 25% 100%, 100% 25%;
+  }
+
+  .detailing-demo-window {
+    margin-inline: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailing-project-cover__image,
+  .detailing-project-cover__scan,
+  .detailing-service-tile,
+  .detailing-demo-cta,
+  .detailing-demo-ghost {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
