@@ -14,22 +14,134 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the site version to package
+      - name: Check out the reviewed EMTID site branch
         uses: actions/checkout@v4
         with:
-          # Keep the deploy artifact tied to the reviewed studio source branch.
-          ref: studio/detailing-case-study
+          ref: studio/detailing-real-prototype
+
+      - name: Check out the original TWins Detailing application
+        uses: actions/checkout@v4
+        with:
+          repository: Tihon185/Detailing-mvp
+          ref: main
+          path: detailing-source
+
+      - name: Set up Node for the original prototype
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install original prototype dependencies
+        working-directory: detailing-source
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare a safe, nested portfolio-demo build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          source = Path("detailing-source")
+
+          # Keep root-absolute project assets inside the nested demo app.
+          text_suffixes = {".ts", ".tsx", ".js", ".jsx", ".css", ".html"}
+          for root in (source / "src", source / "index.html"):
+              paths = [root] if root.is_file() else root.rglob("*")
+              for path in paths:
+                  if not path.is_file() or path.suffix not in text_suffixes:
+                      continue
+                  content = path.read_text(encoding="utf-8")
+                  content = content.replace("'/src/assets/", "'/demos/twins-detailing/src/assets/")
+                  content = content.replace('"/src/assets/', '"/demos/twins-detailing/src/assets/')
+                  content = content.replace("'/assets/", "'/demos/twins-detailing/assets/")
+                  content = content.replace('"/assets/', '"/demos/twins-detailing/assets/')
+                  content = content.replace("url(/src/assets/", "url(/demos/twins-detailing/src/assets/")
+                  content = content.replace("url(/assets/", "url(/demos/twins-detailing/assets/")
+                  path.write_text(content, encoding="utf-8")
+
+          # Anonymise the sample lead records shown in the owner workspace.
+          catalog_path = source / "src/data/catalog.ts"
+          catalog = catalog_path.read_text(encoding="utf-8")
+          replacements = {
+              "Marek Kowalski": "Demo Client 01",
+              "+48 512 409 882": "+48 000 000 001",
+              "Lukas Schneider": "Demo Client 02",
+              "+49 170 938 1124": "+48 000 000 002",
+              "Anna Nowak": "Demo Client 03",
+              "+48 604 718 220": "+48 000 000 003",
+              "Tomasz (Master)": "Demo Inspector",
+              "ul. Mokotowska 48, 00-543 Warsaw": "Warsaw, Poland · Portfolio demo",
+              "48500123456": "0000000000",
+              "+48 500 123 456": "Demo preview only",
+              "studio@twinsdetailing.eu": "demo@example.invalid",
+              "@twinsdetailing.eu": "@demo",
+              "@twinsdetailing": "@demo",
+          }
+          for old, new in replacements.items():
+              catalog = catalog.replace(old, new)
+          catalog_path.write_text(catalog, encoding="utf-8")
+
+          # The quote can still be calculated and saved locally, but this portfolio
+          # preview must never open an external WhatsApp or Telegram conversation.
+          calculator_path = source / "src/components/CalculatorStudio.tsx"
+          calculator = calculator_path.read_text(encoding="utf-8")
+          submitted = calculator.find("submittedLead ? (")
+          anchor_start = calculator.find(
+              "                    <a\n                      href={buildWhatsAppHref(",
+              submitted,
+          )
+          copy_button = calculator.find(
+              "                    <button\n                      type=\"button\"\n                      onClick={handleCopy}",
+              anchor_start,
+          )
+          if anchor_start < 0 or copy_button < 0:
+              raise SystemExit("Could not isolate outbound message buttons in CalculatorStudio.tsx")
+          demo_note = """                    <p className="max-w-[54ch] text-xs leading-[1.7] text-[#FF8A8D]">
+                      {language === 'pl'
+                        ? 'Tryb podglądu: zgłoszenie pozostaje w tej przeglądarce. Wiadomości zewnętrzne nie są wysyłane.'
+                        : language === 'ru'
+                          ? 'Режим предпросмотра: заявка сохранена только в этом браузере. Внешние сообщения не отправляются.'
+                          : 'Preview mode: this request stays in this browser. No external message is sent.'}
+                    </p>
+"""
+          calculator = calculator[:anchor_start] + demo_note + calculator[copy_button:]
+          calculator_path.write_text(calculator, encoding="utf-8")
+
+          # Do not let search engines index this embedded demo as a separate live business site.
+          index_path = source / "index.html"
+          index = index_path.read_text(encoding="utf-8")
+          index = index.replace('content="index, follow"', 'content="noindex, nofollow"')
+          index = index.replace('href="https://twinsdetailing.eu/"', 'href="/demos/twins-detailing/"')
+          index = index.replace('content="https://twinsdetailing.eu/"', 'content="/demos/twins-detailing/"')
+          index = index.replace(
+              "https://twinsdetailing.eu/src/assets/images/",
+              "/demos/twins-detailing/src/assets/images/",
+          )
+          index = index.replace('"+48 500 123 456"', '"+48 000 000 000"')
+          index = index.replace('studio@twinsdetailing.eu', 'demo@example.invalid')
+          index = index.replace('ul. Mokotowska 48', 'Online portfolio demo')
+          index = index.replace('00-543', '00000')
+          index_path.write_text(index, encoding="utf-8")
+          PY
+
+      - name: Build the original TWins Detailing application
+        working-directory: detailing-source
+        run: npm run build -- --base=/demos/twins-detailing/
+
+      - name: Place the original app inside the EMTID static build
+        run: |
+          mkdir -p public/demos/twins-detailing
+          cp -R detailing-source/dist/. public/demos/twins-detailing/
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Install locked dependencies
+      - name: Install locked EMTID dependencies
         run: bun install --frozen-lockfile
 
-      - name: Type check
+      - name: Type check EMTID
         run: bun run lint
 
-      - name: Build static site
+      - name: Build the complete Cloudflare Pages site
         run: bun run build
 
       - name: Package Cloudflare Pages files
