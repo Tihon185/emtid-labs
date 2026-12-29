@@ -33,7 +33,7 @@ jobs:
 
       - name: Install original prototype dependencies
         working-directory: detailing-source
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Prepare a safe, nested portfolio-demo build
         run: |
