@@ -39,6 +39,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import shutil
 
           source = Path("detailing-source")
 
@@ -79,6 +80,17 @@ jobs:
           for old, new in replacements.items():
               catalog = catalog.replace(old, new)
           catalog_path.write_text(catalog, encoding="utf-8")
+
+          # Replace the personal-looking form placeholder as well.
+          i18n_path = source / "src/data/i18n.ts"
+          i18n = i18n_path.read_text(encoding="utf-8")
+          i18n = i18n.replace("'Marek Kowalski'", "'Your name'")
+          i18n_path.write_text(i18n, encoding="utf-8")
+
+          # Design briefs and AI Studio working files are not part of the website.
+          aistudio_assets = source / "public/assets/aistudio"
+          if aistudio_assets.exists():
+              shutil.rmtree(aistudio_assets)
 
           # The quote can still be calculated and saved locally, but this portfolio
           # preview must never open an external WhatsApp or Telegram conversation.
