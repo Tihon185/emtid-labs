@@ -4,7 +4,7 @@ import { ProductSimulator } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
 import { DetailingProjectCover } from '../components/projects/DetailingProjectCover';
-import { DetailingInteractiveDemo } from '../components/projects/DetailingInteractiveDemo';
+import { DetailingPrototypeEmbed } from '../components/projects/DetailingPrototypeEmbed';
 import { PRODUCTS } from '../data/studioData';
 import { ProductId, RoutePath } from '../types/studio';
 
@@ -188,7 +188,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           </div>
         </section>
       ) : productId === 'detailing' ? (
-        <DetailingInteractiveDemo />
+        <DetailingPrototypeEmbed />
       ) : (
         <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
           <div className="site-container grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 items-center">
