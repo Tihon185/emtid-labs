@@ -102,7 +102,7 @@ jobs:
                           ? 'Режим предпросмотра: заявка сохранена только в этом браузере. Внешние сообщения не отправляются.'
                           : 'Preview mode: this request stays in this browser. No external message is sent.'}
                     </p>
-"""
+          """
           calculator = calculator[:anchor_start] + demo_note + calculator[copy_button:]
           calculator_path.write_text(calculator, encoding="utf-8")
 
