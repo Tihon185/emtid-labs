@@ -130,38 +130,82 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {showDetailing && (
               <article className="group">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(detailing.route)}
-                  onPointerMove={handleSpotlightMove}
-                  onPointerLeave={handleSpotlightLeave}
-                  className="card-spotlight w-full text-left relative aspect-[1.42] border border-white/10 rounded-[4px] bg-[#08090A] overflow-hidden cursor-pointer"
-                >
-                  <DetailingProjectCover />
-                  <div className="relative z-10 h-full p-6 flex flex-col justify-between bg-gradient-to-b from-black/10 via-transparent to-black/65 pointer-events-none">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-white/85">02 / CLIENT PROJECT · POLAND</span>
-                      <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-[#FF666B]">WEBSITE ↗</span>
-                    </div>
-                    <span className="font-display text-[clamp(34px,5vw,58px)] font-black uppercase leading-[.86] tracking-[-.07em] text-white">TWins<br/><span className="text-[#F0161D]">Detailing.</span></span>
-                  </div>
-                </button>
-                <div className="pt-5">
-                  <span className="font-mono text-[8px] tracking-[0.14em] uppercase text-[#777777]">
-                    {detailing.category}
-                  </span>
-                  <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-[#EDEDED] mt-1.5">
-                    {detailing.name}
-                  </h2>
-                  <p className="mt-2 text-[12px] leading-[1.8] text-[#929292]">{detailing.summary}</p>
+                <div className="overflow-hidden rounded-[6px] border border-white/10 bg-[#101011] transition-colors duration-300 hover:border-[#F0161D]/40">
                   <button
                     type="button"
                     onClick={() => onNavigate(detailing.route)}
-                    className="mt-4 studio-button"
+                    onPointerMove={handleSpotlightMove}
+                    onPointerLeave={handleSpotlightLeave}
+                    aria-label="Open TWins Detailing project and try the original prototype"
+                    className="card-spotlight relative block aspect-[1.42] w-full cursor-pointer overflow-hidden bg-[#08090A] text-left"
                   >
-                    <span>Explore interactive case</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <DetailingProjectCover />
+                    <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between bg-gradient-to-b from-black/20 via-transparent to-black/75 p-5 sm:p-7">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/85">
+                          02 / CLIENT WEBSITE
+                        </span>
+                        <span className="inline-flex items-center gap-2 border border-[#F0161D]/65 bg-black/45 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.15em] text-white">
+                          <i className="h-1.5 w-1.5 rounded-full bg-[#F0161D]" />
+                          Interactive prototype
+                        </span>
+                      </div>
+
+                      <div className="flex items-end justify-between gap-4">
+                        <span className="font-display text-[clamp(28px,4vw,48px)] font-bold uppercase leading-[0.84] tracking-[-0.075em] text-white">
+                          TWins<span className="text-[#F0161D]">.</span>
+                        </span>
+                        <span className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-white/85">
+                          Open case <ArrowUpRight className="h-3.5 w-3.5 text-[#F0161D]" />
+                        </span>
+                      </div>
+                    </div>
                   </button>
+
+                  <div className="p-5 sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#858585]">
+                          {detailing.category}
+                        </span>
+                        <h2 className="mt-1.5 font-display text-[25px] font-medium tracking-[-0.05em] text-[#EDEDED]">
+                          {detailing.name}
+                        </h2>
+                      </div>
+                      <span className="mt-0.5 border border-white/10 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-[#A7A7A7]">
+                        Warsaw · PL
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-[12px] leading-[1.85] text-[#9A9A9A]">
+                      {detailing.summary}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {['React + TypeScript', 'EN / PL / RU', 'Vehicle-aware estimator'].map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-white/[0.09] bg-white/[0.025] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-[#9B9B9B]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.09] pt-5">
+                      <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-[#777777]">
+                        Storefront · Quote flow · Owner workspace
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(detailing.route)}
+                        className="studio-button"
+                      >
+                        <span>Try the prototype</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </article>
             )}
