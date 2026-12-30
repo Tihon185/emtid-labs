@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Package the latest isolated review branch; main remains untouched. Build final reference-style transitions, split titles and responsive photo interludes.
+      # Package the latest isolated review branch; main remains untouched. Final compatibility pass: visible no-observer fallback for cinematic title transitions.
       - name: Check out the reviewed EMTID site branch
         uses: actions/checkout@v4
         with:
