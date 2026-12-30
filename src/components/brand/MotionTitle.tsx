@@ -60,10 +60,10 @@ export const MotionTitle: React.FC<MotionTitleProps> = ({
                 </span>
               );
             })}
+            {lineIndex === lines.length - 1 ? suffix : null}
           </span>
         ))}
       </span>
-      {suffix}
     </Tag>
   );
 };
