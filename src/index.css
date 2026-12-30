@@ -1899,10 +1899,11 @@ textarea.studio-field {
 .route-scene::before,
 .route-scene::after {
   content: "";
-  position: fixed;
+  position: absolute;
   z-index: 45;
-  top: 72px;
-  bottom: 0;
+  top: 0;
+  bottom: auto;
+  height: 100svh;
   width: 50.15%;
   pointer-events: none;
   background: #111111;
@@ -2175,7 +2176,8 @@ textarea.studio-field {
 
   .route-scene::before,
   .route-scene::after {
-    top: 72px;
+    top: 0;
+    height: 100svh;
     animation-duration: 620ms;
   }
 
