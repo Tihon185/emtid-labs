@@ -89,7 +89,7 @@ export const ProjectImageBand: React.FC<ProjectImageBandProps> = ({ variant }) =
               style={{ '--band-index': index } as React.CSSProperties}
             >
               <div className="project-image-band__media">
-                {visual.device ? (
+                {'device' in visual && visual.device ? (
                   <div className="project-image-band__device-shell">
                     <div className="project-image-band__device-screen">
                       <img src={visual.image} alt={visual.alt} loading="lazy" decoding="async" />
