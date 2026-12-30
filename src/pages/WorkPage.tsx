@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { MotionTitle } from '../components/brand/MotionTitle';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
@@ -38,11 +39,14 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
           </div>
 
           <span className="eyebrow-rule">Our work &amp; studio projects</span>
-          <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
-            Products shaped
-            <br />
-            <span className="outline-stroke">for daily use.</span>
-          </h1>
+          <MotionTitle
+            as="h1"
+            className="mt-5 max-w-[980px] font-display text-[clamp(40px,8vw,106px)] font-medium leading-[0.9] tracking-[-0.075em] text-[#EDEDED]"
+            lines={[
+              { text: 'Products shaped' },
+              { text: 'for daily use.', className: 'outline-stroke' },
+            ]}
+          />
           <p className="mt-6 max-w-[560px] text-[14px] leading-[1.9] text-[#999999]">
             Selected work from inside and outside the studio. Amp is in closed beta, Zenith is a product concept in development, and TWins Detailing is a client website project for a Polish automotive studio.
           </p>
