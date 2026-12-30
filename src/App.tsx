@@ -162,7 +162,6 @@ export default function App() {
         sceneImages.push(image);
       });
 
-      observer.observe(element);
     });
 
     const observer = new IntersectionObserver(
