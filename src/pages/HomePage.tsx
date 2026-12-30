@@ -4,7 +4,7 @@ import { handleSpotlightLeave, handleSpotlightMove } from '../components/interac
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
 import { DetailingHomePreview } from '../components/projects/DetailingHomePreview';
-import { StudioMotionField } from '../components/brand/StudioMotionField';
+import { HeroMotionBackdrop } from '../components/brand/HeroMotionBackdrop';
 import { CAPABILITIES, PRODUCTS, STARTING_BUDGETS } from '../data/studioData';
 import { RoutePath } from '../types/studio';
 
@@ -122,7 +122,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="home-hero relative isolate flex min-h-[min(960px,100svh)] flex-col overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           <div className="home-hero__ambient absolute inset-0" />
-          <StudioMotionField />
+          <HeroMotionBackdrop />
           <div className="home-hero__veil absolute inset-0" />
           <div className="home-hero__grid absolute inset-0" />
         </div>
