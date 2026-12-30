@@ -1,4 +1,5 @@
 import React from 'react';
+import { MotionTitle } from '../brand/MotionTitle';
 
 type VisualVariant = 'studio' | 'capabilities';
 
@@ -72,9 +73,11 @@ export const ProjectImageBand: React.FC<ProjectImageBandProps> = ({ variant }) =
             <span className="eyebrow-rule">
               {variant === 'studio' ? 'Selected work / 2026' : 'Work in context'}
             </span>
-            <h2 className="mt-4 font-display text-[clamp(34px,5.2vw,64px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]">
-              {title}
-            </h2>
+            <MotionTitle
+              as="h2"
+              className="mt-4 max-w-[740px] font-display text-[clamp(34px,5.2vw,64px)] font-medium leading-[0.94] tracking-[-0.065em] text-[#EDEDED]"
+              lines={[{ text: title }]}
+            />
           </div>
           <p className="max-w-[370px] text-[12px] leading-[1.85] text-[#929292]">
             {intro}
