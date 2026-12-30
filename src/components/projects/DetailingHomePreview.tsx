@@ -21,8 +21,11 @@ export const DetailingHomePreview: React.FC = () => (
       <span className="mb-1 block font-mono text-[7px] uppercase tracking-[0.14em] text-[#FF777B] sm:text-[8px]">
         Automotive / Client website
       </span>
-      <span className="block whitespace-nowrap font-display text-[clamp(13px,1.3vw,19px)] font-semibold leading-none tracking-[-0.055em] text-white">
-        TWins <span className="text-[#F0161D]">Detailing.</span>
+      <span className="block font-display text-[clamp(15px,1.7vw,22px)] font-semibold uppercase leading-[0.88] tracking-[-0.055em] text-white">
+        TWins<span className="text-[#F0161D]">.</span>
+      </span>
+      <span className="mt-1 block font-mono text-[7px] uppercase tracking-[0.17em] text-white/85 sm:text-[8px]">
+        Detailing
       </span>
     </div>
     <div className="pointer-events-none absolute inset-0 border border-white/10" />
