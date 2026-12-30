@@ -10,6 +10,8 @@ interface MotionTitleProps {
   as?: 'h1' | 'h2' | 'h3';
   className?: string;
   id?: string;
+  suffix?: React.ReactNode;
+  suffixText?: string;
 }
 
 const charDelay = (line: number, word: number, character: number) =>
@@ -20,9 +22,11 @@ export const MotionTitle: React.FC<MotionTitleProps> = ({
   as = 'h2',
   className = '',
   id,
+  suffix,
+  suffixText = '',
 }) => {
   const Tag = as;
-  const accessibleText = lines.map((line) => line.text).join(' ');
+  const accessibleText = lines.map((line) => line.text).join(' ') + suffixText;
 
   return (
     <Tag id={id} className={`motion-title ${className}`.trim()} aria-label={accessibleText}>
@@ -59,6 +63,7 @@ export const MotionTitle: React.FC<MotionTitleProps> = ({
           </span>
         ))}
       </span>
+      {suffix}
     </Tag>
   );
 };
