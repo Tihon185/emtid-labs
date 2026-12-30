@@ -31,6 +31,14 @@ export const HeroMotionBackdrop: React.FC = () => {
 
     let isVisible = false;
     let disposed = false;
+    let fallbackTimer: number | null = null;
+
+    const clearFallbackTimer = () => {
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+    };
 
     const playIfReady = async () => {
       if (disposed || !isVisible || document.hidden || motionPreference.matches) return;
@@ -38,9 +46,14 @@ export const HeroMotionBackdrop: React.FC = () => {
 
       try {
         await video.play();
-        if (!disposed) setVideoReady(true);
+        if (!disposed) {
+          clearFallbackTimer();
+          setVideoFailed(false);
+          setVideoReady(true);
+        }
       } catch {
         if (!disposed) {
+          clearFallbackTimer();
           setVideoReady(false);
           setVideoFailed(true);
         }
@@ -51,6 +64,9 @@ export const HeroMotionBackdrop: React.FC = () => {
       if (!video.getAttribute('src')) {
         video.src = MOTION_VIDEO_URL;
         video.load();
+        fallbackTimer = window.setTimeout(() => {
+          if (!disposed && !videoReady) setVideoFailed(true);
+        }, 6500);
       }
       void playIfReady();
     };
@@ -61,6 +77,7 @@ export const HeroMotionBackdrop: React.FC = () => {
 
     const handleVideoError = () => {
       if (!disposed) {
+        clearFallbackTimer();
         setVideoReady(false);
         setVideoFailed(true);
       }
@@ -110,6 +127,7 @@ export const HeroMotionBackdrop: React.FC = () => {
 
     return () => {
       disposed = true;
+      clearFallbackTimer();
       observer?.disconnect();
       video.removeEventListener('canplay', handleCanPlay);
       video.removeEventListener('error', handleVideoError);
