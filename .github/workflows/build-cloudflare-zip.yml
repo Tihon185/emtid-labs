@@ -151,6 +151,7 @@ jobs:
       - name: Install locked EMTID dependencies
         run: bun install --frozen-lockfile
 
+      # Keep the exported ZIP aligned with the latest reviewed source.
       - name: Type check EMTID
         run: bun run lint
 
