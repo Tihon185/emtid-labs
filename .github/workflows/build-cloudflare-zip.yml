@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Package the latest isolated review branch; main remains untouched. Procedural hero motion is built from source.
+      # Package the latest isolated review branch; main remains untouched. The hero ribbon is rendered by Canvas and uses no remote media.
       - name: Check out the reviewed EMTID site branch
         uses: actions/checkout@v4
         with:
