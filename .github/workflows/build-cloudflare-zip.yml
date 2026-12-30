@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Package the latest isolated review branch; main remains untouched. The site uses layered native scroll and route transitions with a minimal homepage hero.
+      # Package the latest isolated review branch; main remains untouched. Final transition pass: layered copy, masked imagery and responsive motion; homepage stays minimal.
       - name: Check out the reviewed EMTID site branch
         uses: actions/checkout@v4
         with:
