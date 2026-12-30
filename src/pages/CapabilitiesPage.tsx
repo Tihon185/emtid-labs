@@ -1,4 +1,6 @@
 import React from 'react';
+import { MotionTitle } from '../components/brand/MotionTitle';
+import { ProjectImageBand } from '../components/projects/ProjectImageBand';
 import { ArrowRight, ArrowUpRight, Check, Minus } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { CAPABILITIES, ENGAGEMENTS } from '../data/studioData';
@@ -61,11 +63,14 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
             <span className="text-[#A3A3A3]">Capabilities</span>
           </div>
           <span className="eyebrow-rule">What I can help with</span>
-          <h1 className="mt-5 max-w-[980px] font-display text-[clamp(39px,8.5vw,104px)] font-medium uppercase leading-[0.88] tracking-[-0.075em] text-[#EDEDED]">
-            Useful work.
-            <br />
-            <span className="outline-stroke">Clear boundaries.</span>
-          </h1>
+          <MotionTitle
+            as="h1"
+            className="mt-5 max-w-[980px] font-display text-[clamp(39px,8.5vw,104px)] font-medium uppercase leading-[0.88] tracking-[-0.075em] text-[#EDEDED]"
+            lines={[
+              { text: 'Useful work.' },
+              { text: 'Clear boundaries.', className: 'outline-stroke' },
+            ]}
+          />
           <div className="mt-7 flex flex-col gap-7 border-t border-white/15 pt-6 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-[570px] text-[13px] leading-[1.9] text-[#A6A6A6] sm:text-[14px]">
               Four focused services for founders and small businesses. Each starting price has a defined scope, a clear list of inclusions and an honest list of what sits outside it.
@@ -178,6 +183,8 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
           </p>
         </div>
       </section>
+
+      <ProjectImageBand variant="capabilities" />
 
       <section className="border-t border-[#262626] bg-[#0E0E0E] py-16 sm:py-20">
         <div className="site-container">
