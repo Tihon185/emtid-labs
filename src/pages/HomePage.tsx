@@ -492,23 +492,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
               </button>
 
-              <div className="flex items-start justify-between gap-4 pt-5">
-                <div>
-                  <h3 className="font-display text-xl font-medium tracking-[-0.035em] text-[#EDEDED]">amp.</h3>
-                  <p className="mt-1.5 max-w-[460px] text-[12px] leading-[1.7] text-[#888888]">{amp.tagline}</p>
-                  <button type="button" onClick={() => onNavigate(amp.route)} className="studio-text-link mt-3">
-                    <span>Explore Amp</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  aria-label="Open Amp detail page"
-                  onClick={() => onNavigate(amp.route)}
-                  className="studio-icon-button shrink-0"
-                >
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+              <div className="pt-5">
+                <h3 className="font-display text-xl font-medium tracking-[-0.035em] text-[#EDEDED]">amp.</h3>
+                <p className="mt-1.5 max-w-[460px] text-[12px] leading-[1.7] text-[#888888]">{amp.tagline}</p>
               </div>
             </article>
 
