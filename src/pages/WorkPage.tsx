@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { handleSpotlightLeave, handleSpotlightMove } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
@@ -94,7 +94,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                       01 / IN-HOUSE PRODUCT · {amp.stage}
                     </span>
                     <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#C8FF00]">
-                      CLOSED BETA · ANDROID ↗
+                      CLOSED BETA · ANDROID · OPEN CASE ↗
                     </span>
                   </div>
                   <div className="font-display font-medium text-[clamp(62px,11vw,140px)] leading-[0.8] tracking-[-0.085em] text-[#C8FF00]">
@@ -115,14 +115,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                     {amp.summary}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(amp.route)}
-                  className="studio-button shrink-0"
-                >
-                  <span>View project</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+
               </div>
             </article>
           )}
@@ -196,14 +189,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                       <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-[#777777]">
                         Storefront · Quote flow · Owner workspace
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(detailing.route)}
-                        className="studio-button"
-                      >
-                        <span>Try the prototype</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </button>
+
                     </div>
                   </div>
                 </div>
@@ -239,14 +225,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                     {zenith.name}
                   </h2>
                   <p className="mt-2 text-[12px] leading-[1.8] text-[#929292]">{zenith.summary}</p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(zenith.route)}
-                    className="mt-4 studio-button"
-                  >
-                    <span>View project</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+
                 </div>
               </article>
             )}
