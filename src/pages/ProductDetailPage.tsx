@@ -353,7 +353,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         <div className="site-container">
           <span className="eyebrow-rule">03 — Design decisions</span>
           <h2 className="font-display font-medium text-[clamp(34px,4.8vw,56px)] leading-[0.95] tracking-[-0.06em] text-[#EDEDED] mt-4 mb-12">
-            {productId === 'amp' ? 'Training context, not another dashboard.' : productId === 'detailing' ? 'Clarity from the first visit to the first estimate.' : 'Precision pillars.'}
+            {productId === 'amp' ? 'Training context, not another dashboard.' : 'Precision pillars.'}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
