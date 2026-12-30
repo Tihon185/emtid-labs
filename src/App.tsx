@@ -139,6 +139,9 @@ export default function App() {
     const sceneItems: HTMLElement[] = [];
     const sceneCards: HTMLElement[] = [];
     const sceneImages: HTMLElement[] = [];
+    const sceneHeadings: HTMLElement[] = [];
+    const sceneCopies: HTMLElement[] = [];
+    const sceneLabels: HTMLElement[] = [];
 
     targets.forEach((element, sectionIndex) => {
       element.classList.add('section-reveal');
@@ -160,6 +163,24 @@ export default function App() {
       element.querySelectorAll<HTMLImageElement>('img:not([data-no-reveal])').forEach((image) => {
         image.classList.add('scene-image');
         sceneImages.push(image);
+      });
+
+      element.querySelectorAll<HTMLElement>('h1, h2, h3').forEach((heading, headingIndex) => {
+        heading.classList.add('scene-heading');
+        heading.style.setProperty('--scene-delay', `${Math.min(headingIndex, 4) * 55}ms`);
+        sceneHeadings.push(heading);
+      });
+
+      element.querySelectorAll<HTMLElement>('p').forEach((copy, copyIndex) => {
+        copy.classList.add('scene-copy');
+        copy.style.setProperty('--scene-delay', `${Math.min(copyIndex, 5) * 45}ms`);
+        sceneCopies.push(copy);
+      });
+
+      element.querySelectorAll<HTMLElement>('.eyebrow-rule').forEach((label, labelIndex) => {
+        label.classList.add('scene-label');
+        label.style.setProperty('--scene-delay', `${labelIndex * 50}ms`);
+        sceneLabels.push(label);
       });
 
     });
@@ -192,6 +213,18 @@ export default function App() {
         card.style.removeProperty('--scene-delay');
       });
       sceneImages.forEach((image) => image.classList.remove('scene-image'));
+      sceneHeadings.forEach((heading) => {
+        heading.classList.remove('scene-heading');
+        heading.style.removeProperty('--scene-delay');
+      });
+      sceneCopies.forEach((copy) => {
+        copy.classList.remove('scene-copy');
+        copy.style.removeProperty('--scene-delay');
+      });
+      sceneLabels.forEach((label) => {
+        label.classList.remove('scene-label');
+        label.style.removeProperty('--scene-delay');
+      });
     };
   }, [route]);
 
