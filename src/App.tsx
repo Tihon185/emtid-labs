@@ -135,6 +135,36 @@ export default function App() {
     const targets = Array.from(main.querySelectorAll<HTMLElement>('section:not(.home-hero) > div.site-container')).filter(
       (element) => !Array.from(element.querySelectorAll<HTMLElement>('*')).some((child) => child.classList.contains('sticky'))
     );
+
+    const sceneItems: HTMLElement[] = [];
+    const sceneCards: HTMLElement[] = [];
+    const sceneImages: HTMLElement[] = [];
+
+    targets.forEach((element, sectionIndex) => {
+      element.classList.add('section-reveal');
+      element.style.setProperty('--reveal-delay', `${(sectionIndex % 3) * 55}ms`);
+
+      Array.from(element.children).forEach((child, itemIndex) => {
+        if (!(child instanceof HTMLElement)) return;
+        child.classList.add('scene-item');
+        child.style.setProperty('--scene-delay', `${itemIndex * 95}ms`);
+        sceneItems.push(child);
+      });
+
+      element.querySelectorAll<HTMLElement>('article, .home-service-card, .home-process-card').forEach((card, cardIndex) => {
+        card.classList.add('scene-card');
+        card.style.setProperty('--scene-delay', `${(cardIndex % 8) * 78}ms`);
+        sceneCards.push(card);
+      });
+
+      element.querySelectorAll<HTMLImageElement>('img:not([data-no-reveal])').forEach((image) => {
+        image.classList.add('scene-image');
+        sceneImages.push(image);
+      });
+
+      observer.observe(element);
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -143,14 +173,10 @@ export default function App() {
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
 
-    targets.forEach((element, index) => {
-      element.classList.add('section-reveal');
-      element.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
-      observer.observe(element);
-    });
+    targets.forEach((element) => observer.observe(element));
 
     return () => {
       observer.disconnect();
@@ -158,6 +184,15 @@ export default function App() {
         element.classList.remove('section-reveal', 'is-visible');
         element.style.removeProperty('--reveal-delay');
       });
+      sceneItems.forEach((item) => {
+        item.classList.remove('scene-item');
+        item.style.removeProperty('--scene-delay');
+      });
+      sceneCards.forEach((card) => {
+        card.classList.remove('scene-card');
+        card.style.removeProperty('--scene-delay');
+      });
+      sceneImages.forEach((image) => image.classList.remove('scene-image'));
     };
   }, [route]);
 
@@ -178,17 +213,19 @@ export default function App() {
 
       <main ref={mainRef} className="flex-1">
         <ViewErrorBoundary onReset={() => navigate('/')}>
-          {route === '/' && <HomePage onNavigate={navigate} />}
-          {route === '/work' && <WorkPage onNavigate={navigate} />}
-          {route === '/work/amp' && <ProductDetailPage productId="amp" onNavigate={navigate} />}
-          {route === '/work/zenith' && <ProductDetailPage productId="zenith" onNavigate={navigate} />}
-          {route === '/work/detailing' && <ProductDetailPage productId="detailing" onNavigate={navigate} />}
-          {route === '/capabilities' && <CapabilitiesPage onNavigate={navigate} />}
-          {route === '/studio' && <StudioPage onNavigate={navigate} />}
-          {route === '/contact' && <ContactPage />}
-          {route === '/privacy' && <LegalPage kind="privacy" onNavigate={navigate} />}
-          {route === '/terms' && <LegalPage kind="terms" onNavigate={navigate} />}
-          {route === '/cookies' && <LegalPage kind="cookies" onNavigate={navigate} />}
+          <div key={route} className="route-scene">
+            {route === '/' && <HomePage onNavigate={navigate} />}
+            {route === '/work' && <WorkPage onNavigate={navigate} />}
+            {route === '/work/amp' && <ProductDetailPage productId="amp" onNavigate={navigate} />}
+            {route === '/work/zenith' && <ProductDetailPage productId="zenith" onNavigate={navigate} />}
+            {route === '/work/detailing' && <ProductDetailPage productId="detailing" onNavigate={navigate} />}
+            {route === '/capabilities' && <CapabilitiesPage onNavigate={navigate} />}
+            {route === '/studio' && <StudioPage onNavigate={navigate} />}
+            {route === '/contact' && <ContactPage />}
+            {route === '/privacy' && <LegalPage kind="privacy" onNavigate={navigate} />}
+            {route === '/terms' && <LegalPage kind="terms" onNavigate={navigate} />}
+            {route === '/cookies' && <LegalPage kind="cookies" onNavigate={navigate} />}
+          </div>
         </ViewErrorBoundary>
       </main>
 
