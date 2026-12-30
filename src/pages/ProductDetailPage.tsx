@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { MotionTitle } from '../components/brand/MotionTitle';
 import { ProductSimulator } from '../components/interactive/ProductSimulators';
 import { ProductCanvas3D } from '../components/three/ProductCanvas3D';
 import { AmpProjectCover } from '../components/projects/AmpProjectCover';
@@ -86,10 +87,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           <span className="eyebrow-rule">
             {product.stage} · {product.platform}
           </span>
-          <h1 className="font-display font-medium text-[clamp(40px,8vw,108px)] leading-[0.89] tracking-[-0.075em] text-[#EDEDED] mt-5">
-            {product.name}
-            <span style={{ color: product.accentHex }}>.</span>
-          </h1>
+          <MotionTitle
+            as="h1"
+            className="mt-5 font-display text-[clamp(40px,8vw,108px)] font-medium leading-[0.89] tracking-[-0.075em] text-[#EDEDED]"
+            lines={[{ text: product.name }]}
+            suffix={<span style={{ color: product.accentHex }}>.</span>}
+            suffixText="."
+          />
           <p className="mt-6 max-w-[580px] text-[15px] leading-[1.85] text-[#A8A8A8]">
             {product.tagline}
           </p>
