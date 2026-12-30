@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       </nav>
 
       {mobileOpen && (
-        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="lg:hidden absolute top-full inset-x-0 bg-[#0A0A0A] border-b border-[#262626] px-5 py-3 flex flex-col">
+        <nav id="mobile-primary-navigation" aria-label="Mobile navigation" className="mobile-nav-panel lg:hidden absolute top-full inset-x-0 bg-[#0A0A0A] border-b border-[#262626] px-5 py-3 flex flex-col">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             return (
