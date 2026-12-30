@@ -15,11 +15,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Package the latest isolated review branch; main remains untouched. The hero ribbon is rendered by Canvas and uses no remote media.
+      # Package the latest isolated review branch; main remains untouched. The site uses layered native scroll and route transitions with a minimal homepage hero.
       - name: Check out the reviewed EMTID site branch
         uses: actions/checkout@v4
         with:
-          ref: studio/agent-wave-motion-test
+          ref: studio/transition-story-study
 
       - name: Check out the original TWins Detailing application
         uses: actions/checkout@v4
