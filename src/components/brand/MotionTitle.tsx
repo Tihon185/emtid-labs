@@ -32,8 +32,8 @@ export const MotionTitle: React.FC<MotionTitleProps> = ({
             key={`${lineIndex}-${line.text}`}
             className={`motion-title__line ${line.className || ''}`.trim()}
           >
-            {line.text.split(/(\\s+)/).map((token, tokenIndex) => {
-              if (/^\\s+$/.test(token)) {
+            {line.text.split(/(\s+)/).map((token, tokenIndex) => {
+              if (/^\s+$/.test(token)) {
                 return <span key={`space-${tokenIndex}`}> </span>;
               }
               return (
