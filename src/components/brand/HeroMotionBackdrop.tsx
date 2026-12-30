@@ -65,7 +65,7 @@ export const HeroMotionBackdrop: React.FC = () => {
         video.src = MOTION_VIDEO_URL;
         video.load();
         fallbackTimer = window.setTimeout(() => {
-          if (!disposed && !videoReady) setVideoFailed(true);
+          if (!disposed && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) setVideoFailed(true);
         }, 6500);
       }
       void playIfReady();
@@ -93,6 +93,7 @@ export const HeroMotionBackdrop: React.FC = () => {
 
     const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
+        clearFallbackTimer();
         video.pause();
         setVideoReady(false);
         setVideoFailed(true);
