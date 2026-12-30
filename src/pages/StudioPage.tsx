@@ -1,4 +1,6 @@
 import React from 'react';
+import { MotionTitle } from '../components/brand/MotionTitle';
+import { ProjectImageBand } from '../components/projects/ProjectImageBand';
 import { ArrowRight } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studioData';
 import { RoutePath } from '../types/studio';
@@ -22,11 +24,14 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           </div>
 
           <span className="eyebrow-rule">About EMTID Labs</span>
-          <h1 className="font-display font-medium text-[clamp(40px,8vw,106px)] leading-[0.9] tracking-[-0.075em] text-[#EDEDED] mt-5 max-w-[980px]">
-            A small studio.
-            <br />
-            <span className="outline-stroke">Close to the work.</span>
-          </h1>
+          <MotionTitle
+            as="h1"
+            className="mt-5 max-w-[980px] font-display text-[clamp(40px,8vw,106px)] font-medium leading-[0.9] tracking-[-0.075em] text-[#EDEDED]"
+            lines={[
+              { text: 'A small studio.' },
+              { text: 'Close to the work.', className: 'outline-stroke' },
+            ]}
+          />
           <p className="mt-6 max-w-[580px] text-[14px] leading-[1.9] text-[#999999]">
             EMTID Labs is an independent software studio founded by {STUDIO_INFO.founder}. I work with founders and small teams to plan and build websites, mobile apps, and practical AI automations.
           </p>
@@ -70,6 +75,8 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigate }) => {
           </div>
         </div>
       </section>
+
+      <ProjectImageBand variant="studio" />
 
       {/* Studio Principles */}
       <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
