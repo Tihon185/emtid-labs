@@ -5,6 +5,7 @@ on:
     branches:
       - tooling/export-deploy-zip
       - studio/lead-focused-refresh-clean
+      - tooling/agent-wave-build
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ jobs:
       - name: Check out the reviewed EMTID site branch
         uses: actions/checkout@v4
         with:
-          ref: studio/detailing-real-prototype
+          ref: studio/agent-wave-motion-test
 
       - name: Check out the original TWins Detailing application
         uses: actions/checkout@v4
