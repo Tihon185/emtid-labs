@@ -1977,8 +1977,7 @@ textarea.studio-field {
   transition-delay: var(--char-delay, 0ms);
 }
 
-.section-reveal.is-visible .motion-title__char,
-.route-scene .motion-title__char {
+.section-reveal.is-visible .motion-title__char {
   opacity: 1;
   filter: blur(0);
   transform: translate3d(0, 0, 0) rotate(0);
@@ -2228,4 +2227,9 @@ textarea.studio-field {
     translate: none !important;
     scale: none !important;
   }
+}
+
+.project-image-band__index,
+.project-image-band__caption {
+  z-index: 3;
 }
