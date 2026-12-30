@@ -346,6 +346,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
         </>
       )}
 
+      {productId !== 'detailing' && (
+        <>
       {/* Architecture Pillars */}
       <section className="py-20 sm:py-24 border-t border-[#262626]">
         <div className="site-container">
@@ -372,6 +374,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           </div>
         </div>
       </section>
+
+
+        </>
+      )}
 
       {productId === 'amp' && (
         <>
@@ -456,25 +462,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId,
           </section>
         </>
       )}
-
-      {/* Project-to-inquiry bridge */}
-      <section className="py-20 sm:py-24 border-t border-[#262626] bg-white/[0.012]">
-        <div className="site-container grid grid-cols-1 md:grid-cols-[1fr_auto] items-end gap-8">
-          <div>
-            <span className="eyebrow-rule">Have a similar challenge?</span>
-            <h2 className="mt-5 max-w-[760px] font-display text-[clamp(34px,5vw,58px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#EDEDED]">
-              {productId === 'amp' ? 'Have a product idea that deserves the same care?' : productId === 'detailing' ? 'Need a clearer website for a service business?' : 'Let’s shape the right solution for your product.'}
-            </h2>
-            <p className="mt-5 max-w-[560px] text-[13px] leading-[1.85] text-[#999999]">
-              {productId === 'amp' ? 'Tell me what you want to make easier. I’ll help shape a clear first version and work out what it takes to build it.' : productId === 'detailing' ? 'Tell me where customers get stuck today. We can map the service journey, explain the offer and decide which online interactions will make the biggest difference.' : 'Tell me about the users, the problem, and what you need to launch. We can start by clarifying the scope.'}
-            </p>
-          </div>
-          <button type="button" onClick={() => onNavigate('/contact')} className="studio-button">
-            <span>Discuss a project</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </section>
 
       {/* Product Navigation */}
       <section className="py-12 border-t border-[#262626]">
